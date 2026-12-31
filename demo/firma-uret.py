@@ -27,8 +27,9 @@ for n in ('harita.js', 'turkiye.js', 'iller.js', 'zemin.js'):
 (s / 'index.html').write_text(t.replace(iller, ayar + '\n' + iller))
 
 g = {f'gorsel/{p.name}': 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((s / 'gorsel').glob('*.webp'))}
-gom = f'''<script>{{const G={js(g)},c=m=>{{const s=m.getAttribute('src');if(G[s])m.src=G[s]}};
-new MutationObserver(l=>l.forEach(x=>{{if(x.type==='attributes')c(x.target);x.addedNodes.forEach(n=>{{if(n.tagName==='IMG')c(n);else n.querySelectorAll?.('img').forEach(c)}})}})).observe(document,{{subtree:true,childList:true,attributes:true,attributeFilter:['src']}})}}</script>'''
+film = {f'gorsel/{p.name}': base64.b64encode(p.read_bytes()).decode() for p in sorted((s / 'gorsel').glob('*.mp4'))}
+gom = f'''<script>{{const G={js(g)},F={js(film)},c=m=>{{const s=m.getAttribute('src');if(F[s])m.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(F[s]),x=>x.charCodeAt(0))],{{type:'video/mp4'}}));else if(G[s])m.src=G[s]}};
+new MutationObserver(l=>l.forEach(x=>{{if(x.type==='attributes')c(x.target);x.addedNodes.forEach(n=>{{if(n.tagName==='IMG'||n.tagName==='VIDEO')c(n);else n.querySelectorAll?.('img').forEach(c)}})}})).observe(document,{{subtree:true,childList:true,attributes:true,attributeFilter:['src']}})}}</script>'''
 ic = '\n'.join(f'<script>{(demo / n).read_text()}</script>' for n in ('harita.js', 'turkiye.js', 'iller.js'))
 tek = t.replace('<title>', gom + '\n<title>', 1).replace(iller, ayar + '\n' + ic).replace('<script src="zemin.js"></script>', f"<script>{(demo / 'zemin.js').read_text()}</script>")
 (k / 'site.html').write_text(tek)
@@ -44,14 +45,14 @@ for n in ('sunucu.js', 'Dockerfile', 'docker-compose.yml', 'Caddyfile', 'KURULUM
 v = f['veri']
 asil = [p for p in v['proje'] if not p.get('or')]
 (y / 'baslangic.json').write_text(json.dumps({'firma': f['ad'], 'vit': f['vit'], 'proje': asil, 'konum': {}, 'kayit': [], 'kod': {}}, ensure_ascii=False, indent=1))
-acik = {a: f[a] for a in ('ad', 'logo', 'hakGor', 'aksam', 'vit') if a in f}
+acik = {a: f[a] for a in ('ad', 'logo', 'hakGor', 'vit') if a in f}
 acik['not'] = f.get('yayinNot', '')
 e = html.escape
 bas = f"""<title>{e(f['ad'])}</title>
 <meta name="description" content="{e(f['vit']['metin'])}">
 <link rel="canonical" href="%ADRES%/">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="%ADRES%/">
-<meta property="og:title" content="{e(f['ad'])}"><meta property="og:description" content="{e(f['vit']['metin'])}"><meta property="og:image" content="%ADRES%/{e(f['vit']['gor'])}">
+<meta property="og:title" content="{e(f['ad'])}"><meta property="og:description" content="{e(f['vit']['metin'])}"><meta property="og:image" content="%ADRES%/{e(f['vit']['gor'] or f['hakGor'])}">
 <link rel="manifest" href="site.webmanifest"><link rel="icon" href="gorsel/firma-simge-192.png"><link rel="apple-touch-icon" href="gorsel/firma-simge-180.png">
 <meta name="apple-mobile-web-app-title" content="{e(f['ad'])}">"""
 g = (demo / 'index.html').read_text()

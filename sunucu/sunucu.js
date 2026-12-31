@@ -124,14 +124,14 @@ const YOL = {
 };
 
 /* ---- dosyalar */
-const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.webp': 'image/webp', '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const DOSYALAR = new Map(), dolas = (k, o = '') => fs.readdirSync(k, { withFileTypes: true }).forEach(d => { const y = path.join(k, d.name); if (d.isDirectory()) return dolas(y, o + d.name + '/'); const b = fs.readFileSync(y), u = path.extname(d.name); DOSYALAR.set(o + d.name, { b, tur: TUR[u] || 'application/octet-stream', et: `"${ozet(b).slice(0, 20)}"`, gz: /js|css|html|json|text/.test(TUR[u] || '') ? zlib.gzipSync(b) : null }); });
 dolas(SITE);
 const SAYFA = DOSYALAR.get('index.html').b.toString('utf8').replaceAll('%ADRES%', ADRES); DOSYALAR.delete('index.html');
 if (!SAYFA.includes('<!--VERI-->')) throw new Error('site/index.html bu sunucu için üretilmemiş.');
 const BETIK = [...SAYFA.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`).join(' ');
 const BASLIK = {
-  'Content-Security-Policy': `default-src 'none'; script-src 'self' ${BETIK}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
+  'Content-Security-Policy': `default-src 'none'; script-src 'self' ${BETIK}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
   ...(GUVENLI ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}), ...(YAYIN ? {} : { 'X-Robots-Tag': 'noindex, nofollow' }),
 };
@@ -165,6 +165,14 @@ async function cevapla(i, c) {
   c.setHeader('Content-Type', d.tur); c.setHeader('ETag', d.et); c.setHeader('Cache-Control', 'public, max-age=3600'); if (d.gz) c.setHeader('Vary', 'Accept-Encoding');
   if (i.headers['if-none-match'] === d.et) { c.statusCode = 304; return c.end(); }
   if (d.gz && sikistir) { c.setHeader('Content-Encoding', 'gzip'); return c.end(d.gz); }
+  if (d.tur === 'video/mp4') { // iPhone filmi ancak parça parça isteyerek oynatır
+    c.setHeader('Accept-Ranges', 'bytes'); const m = /^bytes=(\d*)-(\d*)$/.exec(i.headers.range || ''), n = d.b.length;
+    if (m && (m[1] || m[2])) {
+      const a = m[1] ? +m[1] : Math.max(0, n - +m[2]), z = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+      if (a > z) { c.statusCode = 416; c.setHeader('Content-Range', `bytes */${n}`); return c.end(); }
+      c.statusCode = 206; c.setHeader('Content-Range', `bytes ${a}-${z}/${n}`); return c.end(d.b.subarray(a, z + 1));
+    }
+  }
   c.end(d.b);
 }
 

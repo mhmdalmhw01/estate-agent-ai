@@ -32,13 +32,14 @@ header .in{display:flex;align-items:center;gap:32px;min-height:76px}header{borde
 @media(max-width:860px){header nav{display:none}}
 
 #acilis{position:relative;padding:0;min-height:clamp(620px,100svh - 62px,960px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
-#v-bina{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;top:84px;width:min(64%,1000px);z-index:-1}#v-bina img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:100% 100%}
-#v-bina:before{content:"";position:absolute;inset:38% -12% -14% -6%;background:radial-gradient(50% 50% at 54% 58%,#d6b26c33,transparent)}#v-bina .isik{opacity:0;transition:opacity 2.4s ease-in-out}#v-bina.yandi .isik{opacity:1}#v-bina.yandi .isik:nth-of-type(2){transition-delay:.5s}#v-bina.yandi .isik:nth-of-type(3){transition-delay:1.7s}#v-bina.yandi .isik:nth-of-type(4){transition-delay:2.9s}
-#v-bina.duz{top:77px;width:62%;right:0}#v-bina.duz:before{display:none}#v-bina.duz img{object-fit:cover;object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+#v-bina{position:absolute;inset:0;z-index:-1}#v-bina img,#v-bina video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 62%}
+#v-bina:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a08cc,#0b0a0833 17%,transparent 30%),linear-gradient(90deg,#0b0a08f5,#0b0a08d1 27%,#0b0a0859 45%,transparent 60%),linear-gradient(transparent 78%,#0b0a08d9)}
+#v-bina.foto{inset:77px 0 0 38%}#v-bina.foto:after,#v-bina.foto video{display:none}#v-bina.foto img{object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+#v-kont{position:absolute;right:max(20px,calc(50% - 620px));bottom:26px;display:flex;align-items:center;gap:14px;font-size:14px;color:#e4ddd0}#v-kont[hidden]{display:none}#v-dur{min-height:44px;padding:0 16px;border:1px solid #ffffff4d;border-radius:8px;background:#0b0a08a6;color:inherit;font:inherit;font-weight:600;cursor:pointer}#v-dur:hover{border-color:var(--gold2)}
 #acilis .in{padding-block:clamp(130px,19vh,190px) 24px;display:grid;gap:26px;align-content:start}#acilis h1{font-size:clamp(44px,5.8vw,96px);line-height:.98;max-width:7.6em}#acilis .soz{max-width:25em;font-size:19px;color:#dfd8cb}
 #acilis .in.alt{padding-block:0 44px}#sayilar{display:flex;flex-wrap:wrap;gap:18px 40px;max-width:31%}
 #sayilar dt{font-size:15px;color:#d2cabb}#sayilar dd{font:600 32px/1.15 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.02em}
-@media(max-width:760px){#acilis{min-height:0;grid-template-rows:none}#v-bina,#v-bina.duz{position:relative;inset:auto;width:auto;aspect-ratio:1412/1180;margin:0 -7% 0 -3%}#v-bina.duz{margin:0}#v-bina.duz img{mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent)}#acilis .in{padding-block:112px 14px;gap:18px}#acilis .in.alt{padding-block:26px 36px}#acilis:after{display:none}#acilis .row{gap:10px;flex-wrap:nowrap}#acilis .btn{padding-inline:16px;white-space:nowrap}#sayilar{max-width:none}#sayilar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#sayilar dt{font-size:14px;line-height:1.35}#sayilar dd{font-size:24px;margin-top:4px}#acilis .soz{font-size:17px}}
+@media(max-width:760px){#acilis{min-height:0;grid-template-rows:none}#v-bina,#v-bina.foto{position:relative;inset:auto;aspect-ratio:8/9}#v-bina img{object-position:81% 50%}#v-bina.foto{aspect-ratio:6/5}#v-bina.foto img{mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent)}#v-bina video{object-position:50% 50%}#v-bina:after{background:linear-gradient(#0b0a08,transparent 24%,transparent 84%,#0b0a08)}#v-kont{position:static;justify-content:space-between;margin-bottom:22px}#acilis .in{padding-block:112px 14px;gap:18px}#acilis .in.alt{padding-block:26px 36px}#acilis:after{display:none}#acilis .row{gap:10px;flex-wrap:nowrap}#acilis .btn{padding-inline:16px;white-space:nowrap}#sayilar{max-width:none}#sayilar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#sayilar dt{font-size:14px;line-height:1.35}#sayilar dd{font-size:24px;margin-top:4px}#acilis .soz{font-size:17px}}
 
 .bas{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,52px)}.bas h2{max-width:13em}
 .sec{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg2);border-radius:8px;padding:4px}.sec button{min-height:44px;padding:6px 18px;border:0;border-radius:8px;background:none;color:var(--soft);font-weight:500;cursor:pointer}.sec button[aria-pressed=true]{background:var(--ink);color:#0b0a08}
@@ -151,7 +152,7 @@ summary:after{transition:transform .35s}
 <h1 id="v-bas">Eski binanız, yeni eviniz olsun</h1>
 <p class="soz" id="v-metin"></p>
 <div class="row"><a class="btn r" href="#basvuru" data-git>Ücretsiz keşif iste</a><a class="btn" href="#projeler" data-git>Projeleri gör</a></div>
-</div><div id="v-bina" class="duz"><img id="v-gor" src="gorsel/acilis.webp" alt="Firmanın yaptığı bina" fetchpriority="high"></div><div class="in alt"><dl id="sayilar"></dl></div></section>
+</div><div id="v-bina"><img id="v-gor" src="gorsel/insaat-ilk.webp" alt="Ustaların çalıştığı şantiyede kat kat yükselen bina" fetchpriority="high"><video id="v-film" muted playsinline preload="none" tabindex="-1" aria-hidden="true" hidden></video></div><div class="in alt"><p id="v-kont"><span>Temsili canlandırma</span><button type="button" id="v-dur" hidden>Durdur</button></p><dl id="sayilar"></dl></div></section>
 
 <section id="projeler"><div class="in"><div class="bas"><h2>Projelerimiz</h2><div class="row"><select id="il-suz" aria-label="İle göre süz"></select><div class="sec" id="suzgec" role="group" aria-label="Projeleri süz"></div></div></div><div id="liste"></div></div></section>
 
@@ -231,7 +232,7 @@ summary:after{transition:transform .35s}
 
 <dialog id="w-pencere" aria-labelledby="w-baslik"><form id="f-vitrin"><h2 id="w-baslik">Vitrin sayfası</h2>
 <fieldset><legend>Açılış</legend><label>Başlık<input id="w-bas" required maxlength="70"></label><label>Açıklama<textarea id="w-metin" maxlength="260"></textarea></label>
-<img id="w-gor" alt="Açılış görseli"><div class="row"><label class="btn s dosya">Görseli değiştir<input type="file" id="w-foto" accept="image/*"></label><button type="button" class="btn s" id="w-eski">Örnek görsele dön</button></div><p class="small soft" id="w-not" role="status"></p></fieldset>
+<img id="w-gor" alt="Açılış görseli"><div class="row"><label class="btn s dosya">Görseli değiştir<input type="file" id="w-foto" accept="image/*"></label><button type="button" class="btn s" id="w-eski">İnşaat filmine dön</button></div><p class="small soft" id="w-not" role="status"></p></fieldset>
 <fieldset><legend>Hakkımızda</legend><label>Firma tanıtımı<textarea id="w-hak" maxlength="900" style="min-height:170px"></textarea></label><label>Slogan<input id="w-slogan" maxlength="80"></label><label>Çalışma alanları<input id="w-hizmet" maxlength="160" placeholder="Konut, ticari yapı, kentsel dönüşüm"></label><p class="small soft">Yazarsanız açılışta proje sayıları yerine bunlar görünür.</p></fieldset>
 <fieldset><legend>KVKK aydınlatma metni</legend><label>Metin<textarea id="w-kvkk" maxlength="8000" style="min-height:220px"></textarea></label><p class="small soft">{firma}, {adres}, {tel} ve {eposta} yerine bilgileriniz kendiliğinden yazılır. Yayına almadan önce metni bir hukukçuya gösterin.</p></fieldset>
 <fieldset><legend>Projelerin sırası</legend><p class="small soft">İşaretini kaldırdığınız proje vitrinde görünmez.</p><ul id="w-sira"></ul></fieldset>
@@ -326,7 +327,8 @@ else try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&k.kayit){D={...
  if('bitti'in k){const y=ilk(),ek=(a,b)=>[...a.map(x=>({p:'cinar',...x})),...b.filter(x=>x.p!=='cinar')];D.kayit=ek(k.kayit,y.kayit);D.soru=ek(k.soru,y.soru);D.proje=D.proje.map(x=>x.id==='cinar'?{...x,bitti:k.bitti}:x);delete D.bitti}
  /* eski sürüm: bütün projeler Güngören'deydi */
  if(!D.proje.some(x=>x.il)){const y=ilk(),yeni=y.proje.filter(x=>x.il!=='İstanbul'),var_=i=>yeni.some(x=>x.id===i);D.proje=[...D.proje.map(x=>({...x,il:'İstanbul',ilce:'Güngören'})),...yeni];D.kayit=[...D.kayit.filter(x=>!var_(x.p)),...y.kayit.filter(x=>var_(x.p))];D.konum={...Object.fromEntries(yeni.map(x=>[x.id,y.konum[x.id]])),...D.konum}}
- D.vit={...VIT(),...D.vit};D.proje=D.proje.map(({f,...x})=>x.gal?x:{...x,gal:f?[f,...ornekGal(x.id)]:ornekGal(x.id)})}}catch{}
+ D.vit={...VIT(),...D.vit};if(D.vit.gor===F.hakGor)D.vit.gor=''; /* eski giriş görseli, artık film var */
+ D.proje=D.proje.map(({f,...x})=>x.gal?x:{...x,gal:f?[f,...ornekGal(x.id)]:ornekGal(x.id)})}}catch{}
 /* il ve ilçe seçimi */
 const ilSec=(a,b,il='İstanbul',ilce='Güngören')=>{const s=(l,d)=>l.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join(''),I=window.ILLER||{İstanbul:['Güngören']};$(a).innerHTML=s(Object.keys(I),il);$(b).innerHTML=s(I[il]||[],ilce);$(a).onchange=()=>$(b).innerHTML=s(I[$(a).value],'')};
 ilSec('b-il','b-ilce');
@@ -358,13 +360,23 @@ const ASG=b=>`gorsel/asama${b}.webp`,GORSEL=(p,b=p.bitti)=>p.gal?.[0]?esc(p.gal[
 const USTGOR=p=>{const o=ORNEK.find(x=>x.id===p.id),g=p.gal?.[0]||'';return o&&!g.startsWith('data:')&&(p.id==='cinar'||o.bitti!==p.bitti)?ASG(p.bitti):GORSEL(p)};
 
 let suz='hepsi',ilS='';
-/* giriş görseli. Firma sürümünde akşam hâli hazırlanmışsa bina tek başına durur, pencereleri bir kez yanar; yoksa fotoğraf sade gösterilir */
-function acilisCiz(g){const k=$('v-bina');if(k.dataset.g===g)return;k.dataset.g=g;const a=F.aksam?.[g],i=$('v-gor');k.querySelectorAll('.isik').forEach(x=>x.remove());k.classList.remove('yandi');k.classList.toggle('duz',!a);i.src=a?a[0]:g;if(!a)return;
- const l=a.slice(1).map(s=>{const m=document.createElement('img');m.className='isik';m.alt='';m.src=s;k.append(m);return m});const yak=()=>k.dataset.g===g&&k.classList.add('yandi');setTimeout(()=>Promise.allSettled(l.map(m=>m.decode())).then(yak),700)}
+/* giriş: ustaların binayı yükselttiği film bir kez oynar, akşam ışıkları yanınca durur. Yönetici kendi fotoğrafını koyarsa film yerine o görünür */
+const ILK='gorsel/insaat-ilk.webp',SONK='gorsel/insaat-son.webp',film=$('v-film'),dur=$('v-dur');let filmElle=false,filmGor=false;
+const filmYaz=()=>{dur.textContent=film.ended?'Yeniden izle':film.paused?'Devam et':'Durdur'};
+const filmSon=()=>{film.hidden=true;$('v-gor').src=SONK};
+const filmOyna=()=>film.play().then(()=>{film.hidden=false},e=>{if(e.name==='NotAllowedError'){filmElle=true;filmSon();dur.textContent='Filmi izle'}});
+function acilisCiz(g){const k=$('v-bina');if(k.dataset.g===(g||'film'))return;k.dataset.g=g||'film';k.classList.toggle('foto',!!g);$('v-kont').hidden=!!g;
+ if(g){film.pause();$('v-gor').src=g;return}
+ if(film.src){$('v-gor').src=SONK;return}
+ const az=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;$('v-gor').src=az?SONK:ILK;filmElle=az;dur.hidden=false;dur.textContent=az?'Filmi izle':'Durdur';
+ film.src=`gorsel/insaat${innerWidth>760?'':'-dar'}.mp4`;
+ for(const o of['play','pause','ended'])film.addEventListener(o,filmYaz);film.addEventListener('error',()=>{if(!film.src)return;filmSon();dur.hidden=true});
+ new IntersectionObserver(l=>{filmGor=l.at(-1).isIntersecting;if(!filmGor)film.pause();else if(!filmElle&&!film.ended&&k.dataset.g==='film')filmOyna()},{threshold:.15}).observe(k)}
+dur.addEventListener('click',()=>{if(film.paused){filmElle=false;filmOyna()}else{filmElle=true;film.pause()}});
 function siteCiz(){
  const V=D.vit,gor=D.proje.filter(p=>!V.gizli.includes(p.id)),asil=gor.filter(p=>!p.or);
  $('v-slogan').textContent=V.slogan;if(F.not)$('v-not').textContent=F.not;if(F.hakGor&&$('v-hakgor').getAttribute('src')!==F.hakGor)$('v-hakgor').src=F.hakGor;
- $('v-bas').textContent=V.bas;$('v-metin').textContent=V.metin;acilisCiz(V.gor||'gorsel/acilis.webp');
+ $('v-bas').textContent=V.bas;$('v-metin').textContent=V.metin;acilisCiz(V.gor);
  BOLUM.forEach(([k])=>{const y=V.kapali.includes(k)||k==='haritada'&&!asil.some(p=>D.konum[p.id]);$(k).hidden=y;document.querySelectorAll(`#v-site a[href="#${k}"]`).forEach(a=>a.hidden=y)});
  const sj=JSON.stringify(V.sss);if($('v-sss').dataset.j!==sj){$('v-sss').dataset.j=sj;$('v-sss').innerHTML=V.sss.map((q,i)=>`<details${i?'':' open'}><summary>${esc(q.s)}</summary><p style="white-space:pre-line">${esc(q.c)}</p></details>`).join('')}
  const adr=V.adres.replace(/^Merkez:\s*/,''),belge=[V.grup,V.no].filter(Boolean).join(', ');
@@ -580,7 +592,7 @@ $('a-firma').addEventListener('input',e=>{D.firma=e.target.value.trim();sakla();
 let vT,vS;
 const vSira=()=>$('w-sira').innerHTML=vS.map((p,i)=>`<li><label class="onay"><input type="checkbox" data-gor="${esc(p.id)}"${vT.gizli.includes(p.id)?'':' checked'}>${esc(p.ad)}</label><button type="button" data-yon="-1" data-i="${i}" aria-label="${esc(p.ad)}: yukarı al"${i?'':' disabled'}>↑</button><button type="button" data-yon="1" data-i="${i}" aria-label="${esc(p.ad)}: aşağı al"${i<vS.length-1?'':' disabled'}>↓</button></li>`).join('');
 const vSss=()=>$('w-sss').innerHTML=vT.sss.map((q,i)=>`<li><label>Soru<input data-s="${i}" maxlength="120" value="${esc(q.s)}"></label><label>Cevap<textarea data-c="${i}" maxlength="600">${esc(q.c)}</textarea></label><button type="button" class="btn s" data-at="${i}">Soruyu çıkar</button></li>`).join('');
-const vGor=m=>{$('w-gor').src=vT.gor||'gorsel/acilis.webp';$('w-eski').hidden=!vT.gor;$('w-not').textContent=m||''};
+const vGor=m=>{$('w-gor').src=vT.gor||SONK;$('w-eski').hidden=!vT.gor;$('w-not').textContent=m||''};
 $('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak','slogan','hizmet','insta','kvkk'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
 $('w-sira').addEventListener('click',e=>{const b=e.target.closest('[data-yon]');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.yon;[vS[i],vS[j]]=[vS[j],vS[i]];vSira();const l=$('w-sira').querySelectorAll(`[data-i="${j}"]`);(l[b.dataset.yon==='1'?1:0].disabled?l[b.dataset.yon==='1'?0:1]:l[b.dataset.yon==='1'?1:0]).focus()});
 $('w-sira').addEventListener('change',e=>{const id=e.target.dataset.gor;vT.gizli=vT.gizli.filter(x=>x!==id);if(!e.target.checked)vT.gizli.push(id)});

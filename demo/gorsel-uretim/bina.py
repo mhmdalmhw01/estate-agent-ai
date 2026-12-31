@@ -30,7 +30,8 @@ def mat(n,renk,ruh=.6,metal=0,isi=0,gurultu=0,olcek=4,kabart=0,ruhg=0):
             t.links.new(k.outputs[0],b.inputs['Height']);t.links.new(b.outputs[0],p.inputs['Normal'])
     return m
 STIL={'cinar':((.045,.047,.052),(.62,.57,.49),(.30,.155,.075)),'defne':((.60,.56,.49),(.07,.065,.06),(.24,.13,.07)),
-      'mercan':((.16,.165,.17),(.70,.68,.64),(.36,.14,.075)),'yonca':((.30,.26,.21),(.72,.70,.65),(.05,.05,.055))}[A['stil']]
+      'mercan':((.16,.165,.17),(.70,.68,.64),(.36,.14,.075)),'yonca':((.30,.26,.21),(.72,.70,.65),(.05,.05,.055)),
+      'kose':((.60,.59,.56),(.045,.05,.06),(.40,.135,.04))}[A['stil']]
 M=dict(duvar=mat('duvar',STIL[0],.55,gurultu=.12,olcek=2,kabart=.05),bant=mat('bant',STIL[1],.5,gurultu=.06,olcek=3),ahsap=mat('ahsap',STIL[2],.5,gurultu=.3,olcek=6),
  cer=mat('cer',(.015,.015,.017),.35,.6),beton=mat('beton',(.36,.35,.33),.85,gurultu=.22,olcek=1.6,kabart=.25),tugla=mat('tugla',(.42,.15,.075),.9,gurultu=.3,olcek=9,kabart=.4),
  ic=mat('ic',(.68,.62,.54),.9),parke=mat('parke',(.28,.15,.08),.4),perde=mat('perde',(.75,.70,.62),.95),mob=mat('mob',(.12,.09,.07),.7),
