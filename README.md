@@ -21,7 +21,11 @@ Panelde, daire sahibi ekranında, proje sayfasında ve pencerelerde geri düğme
 
 ## Hareketler
 
-`demo/index.html` sonundaki "hareketler" bölümündedir, ek kütüphane kullanmaz. Bölümler kaydırdıkça belirir, bina temelden yükselir, yazı şeridi kaydırmayla akar. Cihazında hareketi azaltmayı seçenlerde kapalıdır. İçerik her zaman sayfadadır, yalnızca belirişi canlandırılır.
+Hepsi `demo/index.html` içindedir, ek kütüphane kullanmaz.
+
+- **Zemin:** Güngören'in gerçek sokakları eğik bir düzlemde çizilir, üstünde ışıklar gezer. Veri `demo/zemin.js`, `node demo/harita-uretim/zemin.js` ile üretilir (© OpenStreetMap katkıcıları). Renk vitrinde bölüme, proje ekranlarında inşaatın aşamasına göre değişir.
+- **Çizimden binaya:** her fotoğrafın teknik çizimi tarayıcıda çıkarılır (`planCiz`), bina çizimin üstüne temelden çatıya örülür. Panelden eklenen fotoğraflarda da çalışır. Fareyle gezince mercek altında çizim görünür.
+- Cihazında hareketi azaltmayı seçenlerde kapalıdır; yavaş cihazda ışıklar kendiliğinden durur. `index.html` dosya olarak açılırsa tarayıcı fotoğrafı okutmaz, çizim yerine sade belirme olur.
 
 ## Harita
 

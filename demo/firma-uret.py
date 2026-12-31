@@ -22,7 +22,7 @@ s = k / 'site'
 shutil.rmtree(s, ignore_errors=True)
 shutil.copytree(demo / 'gorsel', s / 'gorsel')
 shutil.copytree(k / 'gorsel', s / 'gorsel', dirs_exist_ok=True)
-for n in ('harita.js', 'turkiye.js', 'iller.js'):
+for n in ('harita.js', 'turkiye.js', 'iller.js', 'zemin.js'):
     shutil.copy(demo / n, s / n)
 (s / 'index.html').write_text(t.replace(iller, ayar + '\n' + iller))
 
@@ -30,7 +30,7 @@ g = {f'gorsel/{p.name}': 'data:image/webp;base64,' + base64.b64encode(p.read_byt
 gom = f'''<script>{{const G={js(g)},c=m=>{{const s=m.getAttribute('src');if(G[s])m.src=G[s]}};
 new MutationObserver(l=>l.forEach(x=>{{if(x.type==='attributes')c(x.target);x.addedNodes.forEach(n=>{{if(n.tagName==='IMG')c(n);else n.querySelectorAll?.('img').forEach(c)}})}})).observe(document,{{subtree:true,childList:true,attributes:true,attributeFilter:['src']}})}}</script>'''
 ic = '\n'.join(f'<script>{(demo / n).read_text()}</script>' for n in ('harita.js', 'turkiye.js', 'iller.js'))
-tek = t.replace('<title>', gom + '\n<title>', 1).replace(iller, ayar + '\n' + ic)
+tek = t.replace('<title>', gom + '\n<title>', 1).replace(iller, ayar + '\n' + ic).replace('<script src="zemin.js"></script>', f"<script>{(demo / 'zemin.js').read_text()}</script>")
 (k / 'site.html').write_text(tek)
 
 # ---- gerçek site: kayıtlar sunucuda
@@ -61,6 +61,6 @@ g, n3 = re.subn(r'<!-- Yayınlanan sayfa[^\n]*\n<script type="module">.*?</scrip
 assert n1 == n2 == n3 == 1
 g = g.replace(iller, f'<!--VERI-->\n<script>window.SUNUCU=1;window.FIRMA={js(acik)}</script>\n{iller}')
 (y / 'site' / 'index.html').write_text(g)
-(y / 'site' / 'site.webmanifest').write_text(json.dumps({'name': f['ad'], 'short_name': f.get('kisa', f['ad']), 'lang': 'tr', 'start_url': '/', 'display': 'standalone', 'background_color': '#0c0d0f', 'theme_color': '#0c0d0f', 'icons': [{'src': f'gorsel/firma-simge-{b}.png', 'sizes': f'{b}x{b}', 'type': 'image/png'} for b in (192, 512)]}, ensure_ascii=False))
+(y / 'site' / 'site.webmanifest').write_text(json.dumps({'name': f['ad'], 'short_name': f.get('kisa', f['ad']), 'lang': 'tr', 'start_url': '/', 'display': 'standalone', 'background_color': '#0a2529', 'theme_color': '#0a2529', 'icons': [{'src': f'gorsel/firma-simge-{b}.png', 'sizes': f'{b}x{b}', 'type': 'image/png'} for b in (192, 512)]}, ensure_ascii=False))
 shutil.make_archive(str(k / 'yayin-paketi'), 'zip', k, 'yayin')
 print('tamam', round(len(tek) / 1e6, 1), 'MB')
