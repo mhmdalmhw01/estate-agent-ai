@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kentsel dönüşüm demosu</title>
-<meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve şantiye ekranı. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Koyu ve altın renkli tasarım, akşam ışığında yeni bir bina ve kaydırınca kat kat yükselen inşaat gösterir. İnşaat takip paneli, müteahhit web sitesi örneği.">
+<meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve yönetici paneli. Panelden her projenin konumu haritada işaretlenir. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Koyu ve altın renkli tasarım, akşam ışığında yeni bir bina ve kaydırınca kat kat yükselen inşaat gösterir. İnşaat takip paneli, müteahhit web sitesi örneği.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c0d0f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&display=swap">
@@ -73,13 +73,22 @@ footer{padding-block:44px;border-top:1px solid var(--line)}footer .in{display:fl
 @media(max-width:760px){.ust{min-height:0}.ust .res{height:360px}.ust:after{background:linear-gradient(transparent 130px,#0c0d0fd9 270px,var(--bg) 360px)}.ust .soz{padding-block:250px 12px}}
 .bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:8px}.bilgi dt{font-size:14px;color:#cfc9be}.bilgi dd{font-weight:600;font-size:18px;line-height:1.35}
 .cub{display:flex;gap:4px}.cub i{flex:1;height:5px;border-radius:3px;background:#ffffff3d}.cub i.v{background:var(--gold)}
-main>section.dar{padding-block:44px 72px}.iki-s{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 72px;align-items:start}@media(max-width:900px){.iki-s{grid-template-columns:minmax(0,1fr)}}
+main>section.dar,#proje>section.dar{padding-block:44px 72px}.iki-s{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 72px;align-items:start}@media(max-width:900px){.iki-s{grid-template-columns:minmax(0,1fr)}}
 .iki-s h2{font-size:clamp(26px,2.8vw,34px)}.akis{display:grid;gap:44px;margin-top:24px}.akis li{display:grid;gap:12px}.akis figure{border-radius:14px;overflow:hidden}.akis img{width:100%;max-height:520px;object-fit:cover}.akis p{max-width:62ch;overflow-wrap:anywhere;white-space:pre-line;color:#dcd7cd}
 .yeni{background:var(--gold);color:var(--ongold);font-size:13px;font-weight:600;padding:2px 10px;border-radius:11px}
 .asama{margin-top:18px}.asama li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:8px 0;align-items:center;color:var(--soft)}.asama i{width:12px;height:12px;border:1.5px solid #7d7a73;border-radius:50%;margin-left:3px}
 .asama .v{color:var(--ink)}.asama .v i{background:var(--gold);border-color:var(--gold)}.asama .s{color:var(--gold2);font-weight:600}.asama .s i{border-color:var(--gold2);box-shadow:0 0 0 4px #d6b26c40}
 .yan{display:grid;gap:52px}.mesaj{display:grid;gap:12px;margin-block:18px}.mesaj>li{background:var(--bg2);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}.mesaj .cev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 #foto-sec{border:1.5px dashed #7d7a73;border-radius:14px;min-height:190px;display:grid;place-items:center;text-align:center;padding:18px;position:relative;overflow:hidden;background:var(--bg2)}#foto-sec input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}#foto-sec:focus-within{outline:2px solid var(--gold2)}#foto-sec img{max-height:280px;border-radius:10px;margin:0 auto 8px}
+.harita{position:relative;height:clamp(300px,42vw,440px);border-radius:14px;overflow:hidden;background:#15171a}.harita canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}.harita canvas:active{cursor:grabbing}.harita canvas:focus-visible{outline-offset:-3px}
+.harita .yak{position:absolute;right:12px;top:12px;display:grid;gap:6px}.harita .yak button{width:44px;height:44px;border:1px solid #6b665c;border-radius:12px;background:#0c0d0f;font-size:22px;line-height:1;cursor:pointer}
+.harita .kay{position:absolute;left:0;bottom:0;background:#0c0d0fd9;color:var(--soft);font-size:12px;padding:3px 10px;border-radius:0 8px 0 0}
+.konum{display:grid;gap:18px}.konum .row{justify-content:space-between;gap:16px 28px}.konum .adr{font-size:19px;overflow-wrap:anywhere;flex:1 1 240px}
+.yer li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.yer li>div{flex:1 1 200px;overflow-wrap:anywhere}.yer{margin-top:14px}
+dialog{width:min(860px,100% - 24px);max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);padding:clamp(16px,3vw,30px);overflow:auto}dialog::backdrop{background:#000c}
+dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{height:clamp(240px,44dvh,440px)}dialog .harita canvas{touch-action:none;cursor:crosshair}
+#h-bul{position:relative}#h-oneri{position:absolute;z-index:2;inset:100% 0 auto;margin-top:4px;background:var(--bg3);border:1px solid #6b6e73;border-radius:10px;overflow:auto;max-height:240px}#h-oneri button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer}#h-oneri button:hover,#h-oneri button:focus-visible{background:#33373d;outline-offset:-2px}
+#h-hata{color:#ffb4a2}
 #bildir{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:10;width:min(480px,100% - 28px);background:var(--ink);color:#0c0d0f;border-radius:14px;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px #000a}#bildir button{border:0;background:none;font-weight:600;text-decoration:underline;min-height:44px;cursor:pointer;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -130,25 +139,32 @@ main>section.dar{padding-block:44px 72px}.iki-s{display:grid;grid-template-colum
 <main id="v-malik" hidden>
 <header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Daire 7 sahibi</span></div></header>
 <div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd>Çınar Apartmanı</dd></div><div><dt>Daireniz</dt><dd>3. kat, no 7</dd></div><div><dt>Hedef teslim</dt><dd>Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
-<section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Şantiye ekranından gerçek fotoğraf eklenir.</p></div>
+<section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Yönetici panelinden gerçek fotoğraf eklenir.</p></div>
 <div class="yan"><div><h2>Aşamalar</h2><ol class="asama" id="m-asama"></ol></div>
 <div><h2>Firmaya sorun</h2><ul class="mesaj" id="m-mesaj"></ul><form id="f-soru"><label>Sorunuz<textarea id="s-metin" required maxlength="400"></textarea></label><button class="btn">Soruyu gönder</button></form></div></div></div></section>
 </main>
 
 <main id="v-santiye" hidden>
-<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Şantiye ekranı</span></div></header>
+<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Yönetici paneli</span></div></header>
 <section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Çınar Apartmanı, Haznedar. Paylaştığınız kayıt daire sahibi ekranında görünür.</p>
 <form id="f-kayit"><div id="foto-sec"><div id="foto-on"><strong>Fotoğraf çek veya seç</strong><br><span class="soft">İsterseniz fotoğrafsız da paylaşabilirsiniz</span></div><input type="file" id="k-foto" accept="image/*" aria-label="Fotoğraf çek veya seç"></div>
 <label>Son biten aşama<select id="k-asama"></select></label>
 <label>Kısa not<textarea id="k-not" required maxlength="500" placeholder="Örnek: 4. katın demirleri bağlandı, beton yarın dökülecek."></textarea></label>
-<button class="btn r">Daire sahipleriyle paylaş</button></form></div>
+<button class="btn r">Daire sahipleriyle paylaş</button></form>
+<div style="margin-top:56px"><h2>Projelerin konumu</h2><p class="soft" style="margin-top:8px">Seçtiğiniz yer, projenin sayfasındaki haritada görünür.</p><ul class="yer" id="k-yer"></ul></div></div>
 <div class="yan"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
 <div><h2>Keşif isteyenler</h2><ul class="mesaj" id="k-bas"></ul></div>
 <div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div></div></div></section>
 </main>
 
+<dialog id="h-pencere" aria-labelledby="h-bas"><form id="f-yer"><h2 id="h-bas"></h2>
+<div id="h-bul"><label>Sokak ara<input id="h-ara" type="search" autocomplete="off" placeholder="Sokak adı veya Google Haritalar bağlantısı"></label><div id="h-oneri" hidden></div></div>
+<p class="soft small">Binanın yerine dokunun. Haritayı sürükleyebilir, yakınlaştırabilirsiniz.</p><div class="harita" id="h-harita"></div>
+<label>Adres<input id="h-adres" maxlength="140" placeholder="Haritaya dokununca kendiliğinden yazılır"></label><p id="h-hata" role="alert" hidden></p>
+<div class="row"><button class="btn r">Konumu kaydet</button><button class="btn" type="button" id="h-vazgec">Vazgeç</button><button class="btn" type="button" id="h-sil">Konumu kaldır</button></div></form></dialog>
+
 <div id="bildir" role="status" hidden><span></span><button type="button"></button></div>
-<nav id="gecis" aria-label="Demo ekranları"><a href="#site" data-v="site">Tanıtım sitesi</a><a href="#malik" data-v="malik">Daire sahibi</a><a href="#santiye" data-v="santiye">Şantiye<b id="rozet" hidden></b></a></nav>
+<nav id="gecis" aria-label="Demo ekranları"><a href="#site" data-v="site">Tanıtım sitesi</a><a href="#malik" data-v="malik">Daire sahibi</a><a href="#santiye" data-v="santiye">Yönetici<b id="rozet" hidden></b></a></nav>
 
 <script>
 {
@@ -162,6 +178,7 @@ const PROJE=[
  {id:'mercan',ad:'Mercan Apartmanı',mah:'Merkez',daire:18,dukkan:3,bitti:12,bas:'Ocak 2023',tes:'Nisan 2024'}];
 const ANAHTAR='donusum-demo-2';
 const ilk=()=>({firma:'Örnek Yapı',bitti:6,
+ konum:{cinar:{e:41.01026,b:28.86996,a:'Haznedar Mahallesi, Güngören'},yonca:{e:41.01637,b:28.86955,a:'Akıncılar Mahallesi, Güngören'},defne:{e:41.01222,b:28.87435,a:'Güven Mahallesi, Güngören'},mercan:{e:41.02158,b:28.87346,a:'Merkez Mahallesi, Güngören'}},
  kayit:[{t:'28 Aralık 2026',a:6,g:'kat6',n:'3. katın betonu döküldü. Beton numuneleri laboratuvara gitti, sonuç gelince 4. kata geçeceğiz.'},
   {t:'9 Aralık 2026',a:5,g:'kat5',n:'2. kat tamam. Hafta sonu yağmur beklendiği için 3. katın demirine pazartesi başlıyoruz.'},
   {t:'18 Kasım 2026',a:4,g:'kat4',n:'1. katın kolonları ve döşemesi bitti.'}],
@@ -181,13 +198,15 @@ function siteCiz(){
  const bit=PROJE.filter(p=>bittiMi(p)>=12);
  $('sayilar').innerHTML=[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',PROJE.length-bit.length],['Yetki belgesi','E grubu']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
- $('liste').innerHTML=PROJE.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><figure><img src="${GORSEL(p)}" alt="${p.ad}" loading="lazy"></figure><div class="alt"><h3>${p.ad}</h3><span style="color:var(--gold2)">${b>=12?`Teslim edildi, ${p.tes}`:`${ASAMA[b-1]} bitti`}</span></div><p class="soft">${p.mah}, ${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}${b>=12?'':`, hedef teslim ${p.tes}`}</p></a>`}).join('')}
+ $('liste').innerHTML=PROJE.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><figure><img src="${GORSEL(p)}" alt="${p.ad}" loading="lazy"></figure><div class="alt"><h3>${p.ad}</h3><span style="color:var(--gold2)">${b>=12?`Teslim edildi, ${p.tes}`:`${ASAMA[b-1]} bitti`}</span></div><p class="soft">${D.konum[p.id]?esc(D.konum[p.id].a):p.mah}<br>${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}${b>=12?'':`, hedef teslim ${p.tes}`}</p></a>`}).join('')}
 const cubuk=b=>`<div class="cub" role="img" aria-label="12 aşamanın ${b} tanesi bitti">${ASAMA.map((_,i)=>`<i class="${i<b?'v':''}"></i>`).join('')}</div>`;
 const asamalar=b=>ASAMA.map((a,i)=>`<li class="${i<b?'v':i===b?'s':''}"><i></i><span>${a}${i===b?' (sırada)':''}</span></li>`).join('');
 const plan=`<svg viewBox="0 0 520 370" role="img" aria-label="Örnek 1+1 daire planı"><g fill="var(--bg2)" stroke="var(--ink)" stroke-width="8"><path d="M10 10h500v350H10z"/></g><g fill="none" stroke="var(--ink)" stroke-width="5"><path d="M300 10v90M300 150v60h-55M10 210h180M190 210v45M190 305v55M300 210h210M390 210v55M390 315v45M300 100"/></g><g stroke="var(--gold)" stroke-width="8"><path d="M70 10h150M350 10h110M50 360h90M410 360h70"/></g><g fill="var(--ink)" font-size="19" font-weight="700" text-anchor="middle"><text x="152" y="100">Salon</text><text x="405" y="100">Yatak odası</text><text x="100" y="280">Mutfak</text><text x="290" y="285">Antre</text><text x="450" y="280">Banyo</text></g><g fill="var(--soft)" font-size="17" text-anchor="middle"><text x="152" y="124">24 m²</text><text x="405" y="124">15 m²</text><text x="100" y="304">11 m²</text><text x="290" y="309">8 m²</text><text x="450" y="304">5 m²</text></g></svg>`;
 function projeCiz(id){const p=PROJE.find(x=>x.id===id)||PROJE[0],b=bittiMi(p);
  $('proje').innerHTML=`<div class="ust"><div class="res"><img src="${GORSEL(p)}" alt="${p.ad}"></div><div class="in"><div class="soz"><h1>${p.ad}</h1><p style="font-size:18px">${b>=12?'Teslim edildi, iskânı alındı.':`${ASAMA[b-1]} bitti, sırada ${ASAMA[b].toLocaleLowerCase('tr')} var.`}</p><dl class="bilgi"><div><dt>Mahalle</dt><dd>${p.mah}, Güngören</dd></div><div><dt>Bağımsız bölüm</dt><dd>${p.daire} daire${p.dukkan?`, ${p.dukkan} dükkân`:''}</dd></div><div><dt>Başlangıç</dt><dd>${p.bas}</dd></div><div><dt>${b>=12?'Teslim':'Hedef teslim'}</dt><dd>${p.tes}</dd></div></dl></div></div></div>
- <section class="dar" style="padding-top:44px"><div class="in iki-s"><div><h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>`}
+ <section class="dar" style="padding-top:44px"><div class="in iki-s"><div><h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>${konumBolumu(p)}`;
+ const k=D.konum[p.id];if(k)haritaKur($('p-harita'),{pin:k,ad:p.ad})}
+const konumBolumu=p=>{const k=D.konum[p.id];return k?`<section class="dar"><div class="in konum"><h2 style="font-size:clamp(26px,2.8vw,34px)">Konum</h2><div class="harita" id="p-harita"></div><div class="row"><p class="adr">${esc(k.a)}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${k.e},${k.b}">Yol tarifi al</a></div></div></section>`:''};
 function malikCiz(){const b=D.bitti;
  $('m-bas').textContent=b>=12?'Eviniz hazır':`${ASAMA[b-1]} bitti`;
  $('m-alt').textContent=`12 aşamanın ${b} tanesi tamamlandı.`;
@@ -200,6 +219,7 @@ function santiyeCiz(){
  const bek=D.soru.map((q,i)=>[q,i]).filter(([q])=>!q.c);
  $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>Daire 7:</strong> ${esc(q.m)}</p><form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
  $('k-bas').innerHTML=D.bas.map(x=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}</span></li>`).join('');
+ $('k-yer').innerHTML=PROJE.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${p.ad}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${p.ad}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></li>`}).join('');
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
 function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||'Örnek Yapı');const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n;$('rozet').textContent=n}
 function ciz(){ortak();siteCiz();malikCiz();santiyeCiz()}
@@ -222,6 +242,76 @@ function git(){const h=location.hash.slice(1),pr=h.startsWith('proje-');
 let zaman;
 function bildir(m,d,f){const b=$('bildir');b.children[0].textContent=m;b.children[1].textContent=d||'Tamam';b.children[1].onclick=()=>{b.hidden=true;f&&f()};b.hidden=false;clearTimeout(zaman);zaman=setTimeout(()=>b.hidden=true,9000)}
 
+/* harita: veriyi ilk gerektiğinde yükler, çizimi tuvale yapar */
+let HV;
+const veri=()=>HV??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='harita.js';s.onerror=()=>{HV=null;no()};s.onload=()=>{const h=window.HARITA;
+ const coz=m=>{const a=m.split(' ').map(Number);for(let i=2;i<a.length;i++)a[i]+=a[i-2];return a};
+ const ekle=(p,a,kapa)=>{p.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)p.lineTo(a[i],a[i+1]);if(kapa)p.closePath()};
+ const hucre=new Map;for(const m of h.bina.split(';')){const a=coz(m),k=Math.floor(a[0]/300)+','+Math.floor(a[1]/300);if(!hucre.has(k))hucre.set(k,new Path2D);ekle(hucre.get(k),a,1)}
+ const yesil=new Path2D;h.yesil.forEach(m=>ekle(yesil,coz(m),1));const sinir=new Path2D;ekle(sinir,coz(h.sinir),1);
+ const yol=[0,1,2,3].map(()=>new Path2D),ad=[];h.yol.forEach(([s,n,m])=>{const a=coz(m);ekle(yol[s],a);if(n)ad.push({s,n,a})});
+ const mah=h.mah.map(([n,m])=>{const a=coz(m);let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1]}return{n,a,x:x/a.length*2,y:y/a.length*2}});
+ const icinde=(a,x,y)=>{let r=false;for(let i=0,j=a.length-2;i<a.length;j=i,i+=2)if((a[i+1]>y)!==(a[j+1]>y)&&x<(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])+a[i])r=!r;return r};
+ const V={c:h.c,hucre,yesil,sinir,yol,ad,mah,xy:k=>[(k.b-h.lon)*h.kx,(h.lat-k.e)*h.ky],eb:(x,y)=>({e:+(h.lat-y/h.ky).toFixed(6),b:+(h.lon+x/h.kx).toFixed(6)}),mahalle:(x,y)=>mah.find(m=>icinde(m.a,x,y))?.n,
+  adres(x,y){let en=60,s='';for(const{n,a}of ad)for(let i=0;i<a.length-2;i+=2){const dx=a[i+2]-a[i],dy=a[i+3]-a[i+1],t=Math.max(0,Math.min(1,((x-a[i])*dx+(y-a[i+1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(x-a[i]-t*dx,y-a[i+1]-t*dy);if(d<en){en=d;s=n}}
+   const m=V.mahalle(x,y);return[m&&m+' Mahallesi',s,m&&'Güngören'].filter(Boolean).join(', ')}};
+ const sk=new Map;for(const{n,a}of ad){const i=a.length>>2<<1,x=a[i],y=a[i+1],m=V.mahalle(x,y);if(m){const k=n+'|'+m;if(!sk.has(k)||sk.get(k).u<a.length)sk.set(k,{n,m,x,y,u:a.length})}}
+ V.sokak=[...sk.values()].sort((a,b)=>a.n.localeCompare(b.n,'tr'));ok(V)};document.head.append(s)});
+async function haritaKur(kap,{pin,ad,sec}){kap.innerHTML='<p class="soft" style="padding:20px">Harita yükleniyor</p>';let V;
+ try{V=await veri()}catch{kap.innerHTML='<p class="soft" style="padding:20px">Harita yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>';return}
+ kap.innerHTML=`<canvas tabindex="0" role="img" aria-label="${sec?'Konum seçme haritası. Ok tuşlarıyla gezin, Enter ile ortadaki noktayı seçin.':esc(ad||'')+' konum haritası'}"></canvas><div class="yak"><button type="button" aria-label="Yakınlaştır">+</button><button type="button" aria-label="Uzaklaştır">−</button></div><span class="kay">© OpenStreetMap, Overture Maps</span>`;
+ const c=kap.firstChild,g=c.getContext('2d');let p=pin&&V.xy(pin),[x,y]=p||[-700,200],o=p?1.5:.42,w,h,bek=0;
+ const kis=()=>{o=Math.max(.16,Math.min(5,o));x=Math.max(V.c[0],Math.min(V.c[2],x));y=Math.max(V.c[1],Math.min(V.c[3],y))};
+ const ciz1=()=>{bek=0;const d=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);g.fillStyle='#15171a';g.fillRect(0,0,w,h);g.setTransform(d*o,0,0,d*o,d*(w/2-x*o),d*(h/2-y*o));
+  g.fillStyle='#1b2a21';g.fill(V.yesil);g.lineJoin=g.lineCap='round';
+  if(o>.3){g.fillStyle='#2a2d32';const u=w/2/o+300,v=h/2/o+300;for(const[k,b]of V.hucre){const[i,j]=k.split(',').map(n=>n*300+150);if(Math.abs(i-x)<u&&Math.abs(j-y)<v)g.fill(b)}}
+  [['#3b3e44',3,1],['#484b51',6,1.2],['#6b6048',9,1.6],['#8f7a4c',13,2.2]].forEach(([r,m,e],i)=>{const s=3-i;if(o<.35&&s>1&&s>2)return;g.strokeStyle=r;g.lineWidth=Math.max(m*.8,e/o);g.stroke(V.yol[s])});
+  g.setLineDash([10/o,8/o]);g.strokeStyle='#d6b26c80';g.lineWidth=1.5/o;g.stroke(V.sinir);g.setLineDash([]);
+  g.setTransform(d,0,0,d,0,0);g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;g.strokeStyle='#15171a';const kutu=[],cak=(a,b,r,s)=>kutu.some(k=>Math.abs(k[0]-a)<k[2]+r&&Math.abs(k[1]-b)<k[3]+s);
+  if(p)kutu.push([(p[0]-x)*o+w/2,(p[1]-y)*o+h/2-22,46,40]);
+  const yaz=(m,a,b,ac,r,f,yr)=>{g.font=f;const u=g.measureText(m).width/2,rx=Math.abs(Math.cos(ac))*u+8,ry=Math.abs(Math.sin(ac))*u+9;if(a<-u||a>w+u||b<0||b>h||cak(a,b,rx,ry))return;kutu.push([a,b,rx,ry]);g.save();g.translate(a,b);g.rotate(ac);g.strokeText(m,0,0);g.fillStyle=r;g.fillText(m,0,0);g.restore()};
+  if(o<1.1)V.mah.forEach(m=>yaz(m.n,(m.x-x)*o+w/2,(m.y-y)*o+h/2,0,'#f3efe7','600 14px "Instrument Sans",Arial,sans-serif'));
+  if(o>.55){g.font='500 12px "Instrument Sans",Arial,sans-serif';const son={};for(const s of o>1?[0,1,2,3]:[0,1])for(const q of V.ad){if(q.s!==s)continue;const a=q.a;let en=0,k=0;for(let i=0;i<a.length-2;i+=2){const mx=((a[i]+a[i+2])/2-x)*o+w/2,my=((a[i+1]+a[i+3])/2-y)*o+h/2;if(mx<30||mx>w-30||my<12||my>h-12)continue;const l=Math.hypot(a[i+2]-a[i],a[i+3]-a[i+1]);if(l>en){en=l;k=i}}
+    if(!en||en*o<g.measureText(q.n).width*.8)continue;const mx=((a[k]+a[k+2])/2-x)*o+w/2,my=((a[k+1]+a[k+3])/2-y)*o+h/2;if((son[q.n]||[]).some(e=>Math.hypot(e[0]-mx,e[1]-my)<260))continue;let ac=Math.atan2(a[k+3]-a[k+1],a[k+2]-a[k]);if(ac>Math.PI/2)ac-=Math.PI;if(ac<-Math.PI/2)ac+=Math.PI;const once=kutu.length;yaz(q.n,mx,my,ac,s<2?'#ecd4a0':'#c9c3b7','500 12px "Instrument Sans",Arial,sans-serif');if(kutu.length>once)(son[q.n]??=[]).push([mx,my])}}
+  if(p){const a=(p[0]-x)*o+w/2,b=(p[1]-y)*o+h/2;g.fillStyle='#0008';g.beginPath();g.ellipse(a,b,9,4,0,0,7);g.fill();g.beginPath();g.moveTo(a,b);g.bezierCurveTo(a-6,b-14,a-19,b-20,a-19,b-33);g.arc(a,b-33,19,Math.PI,0);g.bezierCurveTo(a+19,b-20,a+6,b-14,a,b);g.fillStyle='#ecd4a0';g.fill();g.fillStyle='#1a140a';g.fillRect(a-8,b-37,7,13);g.fillRect(a+1,b-43,7,19)}};
+ const ciz=()=>{kis();bek||=requestAnimationFrame(ciz1)};
+ const yakin=(k,a=w/2,b=h/2)=>{const mx=x+(a-w/2)/o,my=y+(b-h/2)/o;o*=k;kis();x=mx-(a-w/2)/o;y=my-(b-h/2)/o;ciz()};
+ const koy=(a,b)=>{p=[a,b];ciz();sec?.(V.eb(a,b),V.adres(a,b))};
+ const [art,eks]=kap.querySelectorAll('.yak button');art.onclick=()=>yakin(1.6);eks.onclick=()=>yakin(1/1.6);
+ const par=new Map;let yol=0;const yer=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.onpointerdown=e=>{if(!par.size)yol=0;par.set(e.pointerId,yer(e));c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{const a=par.get(e.pointerId);if(!a)return;const n=yer(e),d=[n[0]-a[0],n[1]-a[1]];yol+=Math.hypot(...d);
+  if(par.size===2){const q=[...par].find(([i])=>i!==e.pointerId)[1],eski=Math.hypot(a[0]-q[0],a[1]-q[1]),yeni=Math.hypot(n[0]-q[0],n[1]-q[1]);x-=d[0]/2/o;y-=d[1]/2/o;if(eski>5)yakin(yeni/eski,(n[0]+q[0])/2,(n[1]+q[1])/2)}
+  else if(yol>5){x-=d[0]/o;y-=d[1]/o}par.set(e.pointerId,n);ciz()};
+ c.onpointerup=e=>{const n=par.get(e.pointerId);if(n&&par.size===1&&yol<=5&&sec)koy(x+(n[0]-w/2)/o,y+(n[1]-h/2)/o);if(par.size>1)yol=99;par.delete(e.pointerId)};c.onpointercancel=e=>par.delete(e.pointerId);
+ if(sec)c.addEventListener('wheel',e=>{e.preventDefault();yakin(Math.exp(-e.deltaY*.0015),...yer(e))},{passive:false});
+ c.onkeydown=e=>{const a={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(a){x+=a[0]/o;y+=a[1]/o;ciz()}else if(e.key==='+')yakin(1.4);else if(e.key==='-')yakin(1/1.4);else if(e.key==='Enter'&&sec)koy(x,y);else return;e.preventDefault()};
+ const ro=new ResizeObserver(()=>c.isConnected?ciz():ro.disconnect());ro.observe(c);document.fonts?.ready.then(ciz);ciz();
+ return{git(a,b,k=2){x=a;y=b;o=k;ciz()},koy(a,b){x=a;y=b;o=2;koy(a,b)},V}}
+
+/* yönetici: projenin konumunu seç */
+let yerP,yerK,yerH;
+const hata=m=>{$('h-hata').textContent=m||'';$('h-hata').hidden=!m};
+$('k-yer').addEventListener('click',async e=>{const id=e.target.dataset.yer;if(!id)return;yerP=PROJE.find(p=>p.id===id);yerK=D.konum[id]&&{...D.konum[id]};
+ $('h-bas').textContent=yerP.ad+' nerede?';$('h-adres').value=yerK?.a||'';$('h-ara').value='';$('h-oneri').hidden=true;$('h-sil').hidden=!yerK;hata();$('bildir').hidden=true;$('h-pencere').showModal();$('h-pencere').scrollTop=0;
+ yerH=null;const hh=await haritaKur($('h-harita'),{pin:yerK,sec:(k,a)=>{yerK=k;if(a)$('h-adres').value=a;hata()}});if(yerP.id===id)yerH=hh});
+const sade=m=>m.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('h-ara').addEventListener('input',()=>{const m=$('h-ara').value.trim(),k=$('h-oneri');hata();k.hidden=true;if(!yerH||m.length<2)return;
+ if(/goo\.gl/i.test(m))return hata('Kısa bağlantının içinde konum yazmıyor. Bağlantıyı tarayıcıda açıp adres çubuğundaki uzun halini yapıştırın.');
+ const s=m.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||m.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||m.match(/(-?\d{1,2}\.\d{3,})\s*(?:,|%2C)\s*(-?\d{1,3}\.\d{3,})/i);
+ if(s){const[a,b]=yerH.V.xy({e:+s[1],b:+s[2]}),c=yerH.V.c;if(a<c[0]||a>c[2]||b<c[1]||b>c[3])return hata('Bu konum haritanın dışında. Demo haritası yalnızca Güngören çevresini gösteriyor.');return yerH.koy(a,b)}
+ if(/^https?:/i.test(m))return hata('Bu bağlantıda konum bulunamadı. Haritaya dokunarak seçebilirsiniz.');
+ const q=sade(m).split(/\s+/),l=yerH.V.sokak.filter(z=>{const t=sade(z.n+' '+z.m);return q.every(w=>t.includes(w))}).sort((a,b)=>sade(b.n).startsWith(q[0])-sade(a.n).startsWith(q[0])).slice(0,8);
+ k.innerHTML=l.map(z=>`<button type="button" data-x="${z.x}" data-y="${z.y}" data-n="${esc(z.n)}">${esc(z.n)} <span class="soft">${esc(z.m)}</span></button>`).join('')||'<p class="soft" style="padding:12px 14px">Bu adla sokak bulunamadı.</p>';k.hidden=false});
+$('h-ara').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('h-oneri').hidden||$('h-oneri').querySelector('button')?.click()}});
+$('h-oneri').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('h-ara').value=b.dataset.n;$('h-oneri').hidden=true;yerH.git(+b.dataset.x,+b.dataset.y)});
+$('h-harita').addEventListener('pointerdown',()=>$('h-oneri').hidden=true);
+$('h-vazgec').addEventListener('click',()=>$('h-pencere').close());
+const yerYaz=(k,m)=>{const id=yerP.id,eski=D.konum[id];const koy=v=>{D.konum={...D.konum,[id]:v};sakla();ciz()};koy(k);$('h-pencere').close();if(k)bildir(m,'Sayfada gör',()=>location.hash='proje-'+id);else bildir(m,'Geri al',()=>koy(eski))};
+$('f-yer').addEventListener('submit',e=>{e.preventDefault();if(!yerK)return hata('Önce haritada binanın yerine dokunun.');yerYaz({e:yerK.e,b:yerK.b,a:$('h-adres').value.trim()||yerP.mah+' Mahallesi, Güngören'},yerP.ad+' konumu kaydedildi.')});
+$('h-sil').addEventListener('click',()=>yerYaz(null,yerP.ad+' konumu kaldırıldı.'));
+
 /* fotoğrafı küçült: telefondaki büyük dosya hafızayı doldurmasın */
 let foto='';
 const FOTO0=$('foto-on').innerHTML;
@@ -235,9 +325,9 @@ $('f-kayit').addEventListener('submit',e=>{e.preventDefault();const once=D.bitti
  D.kayit.unshift(yeni);D.bitti=a;const tamam=sakla();$('k-not').value='';fotoTemizle();ciz();
  const geri=()=>{D.kayit.splice(D.kayit.indexOf(yeni),1);D.bitti=once;sakla();ciz();$('k-not').value=yeni.n;foto=yeni.f;if(foto)$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`};
  location.hash='malik';bildir(tamam?'Kayıt daire sahibi ekranında.':'Kayıt görünüyor, ama sayfa kapanınca silinir.','Geri al',()=>{geri();location.hash='santiye'})});
-$('f-soru').addEventListener('submit',e=>{e.preventDefault();const m=$('s-metin').value.trim();if(!m)return;D.soru.push({m,c:''});sakla();$('s-metin').value='';ciz();bildir('Sorunuz şantiye ekranına düştü.','Şantiyeye geç',()=>location.hash='santiye')});
+$('f-soru').addEventListener('submit',e=>{e.preventDefault();const m=$('s-metin').value.trim();if(!m)return;D.soru.push({m,c:''});sakla();$('s-metin').value='';ciz();bildir('Sorunuz yönetici paneline düştü.','Panele geç',()=>location.hash='santiye')});
 $('k-soru').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=f.querySelector('input').value.trim();if(!c)return;D.soru[+f.dataset.c].c=c;sakla();ciz();bildir('Cevap daire sahibi ekranında.','Gör',()=>location.hash='malik')});
-$('f-basvuru').addEventListener('submit',e=>{e.preventDefault();D.bas.unshift({ad:$('b-ad').value.trim(),tel:$('b-tel').value.trim(),mah:$('b-mah').value,d:$('b-daire').value});sakla();e.target.reset();ciz();bildir('Keşif isteğiniz şantiye ekranına düştü.','Gör',()=>location.hash='santiye')});
+$('f-basvuru').addEventListener('submit',e=>{e.preventDefault();D.bas.unshift({ad:$('b-ad').value.trim(),tel:$('b-tel').value.trim(),mah:$('b-mah').value,d:$('b-daire').value});sakla();e.target.reset();ciz();bildir('Keşif isteğiniz yönetici paneline düştü.','Gör',()=>location.hash='santiye')});
 $('f-ayar').addEventListener('submit',e=>e.preventDefault());
 $('a-firma').addEventListener('input',e=>{D.firma=e.target.value.trim();sakla();ortak()});
 $('sifirla').addEventListener('click',()=>{const eski=D;D={...ilk(),firma:D.firma};sakla();fotoTemizle();ciz();bildir('Demo başa döndü, firma adı korundu.','Geri al',()=>{D=eski;sakla();ciz()})});
@@ -249,6 +339,6 @@ ciz();git();
 }
 </script>
 <!-- Yayınlanan sayfa güncellenince yarım kalan form yazılarını geri koyar -->
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='file'&&e.id!=='a-firma')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;if(e.value!==b)e.value=c}})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='file'&&e.id!=='a-firma'&&!e.closest('dialog'))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;if(e.value!==b)e.value=c}})})</script>
 </body>
 </html>
