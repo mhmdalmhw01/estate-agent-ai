@@ -45,7 +45,7 @@ for n in ('sunucu.js', 'Dockerfile', 'docker-compose.yml', 'Caddyfile', 'KURULUM
 v = f['veri']
 asil = [p for p in v['proje'] if not p.get('or')]
 (y / 'baslangic.json').write_text(json.dumps({'firma': f['ad'], 'vit': f['vit'], 'proje': asil, 'konum': {}, 'kayit': [], 'kod': {}}, ensure_ascii=False, indent=1))
-acik = {a: f[a] for a in ('ad', 'logo', 'hakGor', 'vit') if a in f}
+acik = {a: f[a] for a in ('ad', 'logo', 'hakGor', 'vit', 'imza') if a in f}
 acik['not'] = f.get('yayinNot', '')
 e = html.escape
 bas = f"""<title>{e(f['ad'])}</title>
