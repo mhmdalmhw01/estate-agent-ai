@@ -24,7 +24,8 @@ Panelde, daire sahibi ekranında, proje sayfasında ve pencerelerde geri düğme
 Hepsi `demo/index.html` içindedir, ek kütüphane kullanmaz.
 
 - **Zemin:** Güngören'in gerçek sokakları eğik bir düzlemde çizilir, üstünde ışıklar gezer. Veri `demo/zemin.js`, `node demo/harita-uretim/zemin.js` ile üretilir (© OpenStreetMap katkıcıları). Siyah zeminin tonu vitrinde bölüme, proje ekranlarında inşaatın aşamasına göre değişir.
-- **Giriş:** fotoğraf temelden yükselen beş kolona bölünür, silüet oluşturur (`KOLON`). Kolon yüksekliği yazıya göre hesaplanır, yazının üstüne binmez.
+- **Giriş:** firma sürümünde bina fotoğraftan ayrılır, akşam görünümünde sokakların üstünde durur ve pencereleri bir kez yavaşça yanar (`firma.json` içinde `aksam`: fotoğraf → gece görseli ve ışık katmanları). Akşam hâli olmayan fotoğraf sade gösterilir.
+- **Yönetici paneli** bilerek hareketsizdir.
 - **Çizimden binaya:** her fotoğrafın teknik çizimi tarayıcıda çıkarılır (`planCiz`), bina çizimin üstüne temelden çatıya örülür. Panelden eklenen fotoğraflarda da çalışır.
 - Cihazında hareketi azaltmayı seçenlerde kapalıdır; yavaş cihazda ışıklar kendiliğinden durur. `index.html` dosya olarak açılırsa tarayıcı fotoğrafı okutmaz, çizim yerine sade belirme olur.
 
