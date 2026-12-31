@@ -14,7 +14,7 @@ Yeniden üretmek için `pip install bpy` kurup `demo/gorsel-uretim/uret.sh CIKTI
 ## Ekranlar
 
 - **Tanıtım sitesi:** projeler, süreç, yetki belgesi, sorular, keşif formu
-- **Daire sahibi:** binanın aşaması, şantiye haberleri, firmaya soru
+- **Daire sahibi:** her proje için ayrı ekran; binanın aşaması, şantiye haberleri, firmaya soru
 - **Yönetici:** fotoğraf ve not paylaşma, proje ekleme, düzenleme ve silme, konumu haritada seçme, soruları cevaplama, keşif isteyenler, firma adını değiştirme
 
 ## Harita
