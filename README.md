@@ -33,6 +33,10 @@ Gerçek üründe bütün ülkede sokak gösteren bir harita hizmeti bağlanmalı
 Giriş ana sayfanın en altındaki küçük bağlantıdan veya kodla gönderilen mesajdaki `#giris` adresinden açılır. Adres, vitrin ayarlarındaki **Site adresi** ile kurulur. Yönetici panelindeki **Giriş kodları** her daireye 8 haneli ayrı kod verir; kod yalnızca o projeyi ve o dairenin sorularını açar.
 Demoda kodlar tarayıcıda saklanır ve denetim de orada yapılır, yani gerçek bir güvenlik sağlamaz. Gerçek üründe kod denetimi, deneme sınırı ve yönetici şifresi sunucuda olmalı.
 
+## Yönetici girişi
+
+Panel ilk açılışta şifre belirletir, sonra şifre ister. Şifre açık yazıyla saklanmaz, oturum sekme kapanınca biter. Denetim tarayıcıda olduğu için gerçek güvenlik sağlamaz.
+
 ## Firmaya özel sürüm
 
 `firma-ozel/ADI/firma.json` ve `firma-ozel/ADI/gorsel/` hazırlanıp `python3 demo/firma-uret.py firma-ozel/ADI` çalıştırılır. `site/` klasörü ve tek dosyalık `site.html` çıkar.

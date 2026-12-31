@@ -91,7 +91,7 @@ main>section.dar,#proje>section.dar{padding-block:44px 72px}.iki-s{display:grid;
 .harita .kay{position:absolute;left:0;bottom:0;background:#0c0d0fd9;color:var(--soft);font-size:12px;padding:3px 10px;border-radius:0 8px 0 0}
 .konum{display:grid;gap:18px}.konum .row{justify-content:space-between;gap:16px 28px}.konum .adr{font-size:19px;overflow-wrap:anywhere;flex:1 1 240px}
 .yer li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.yer li>div{flex:1 1 200px;overflow-wrap:anywhere}.yer{margin-top:14px}.yer li>.dug{flex:0 1 auto;gap:8px}
-#m-giris{display:grid;place-items:center;min-height:calc(100dvh - 150px);padding:40px 16px}#m-giris form{width:min(420px,100%);display:grid;gap:18px}#g-kod{font-size:26px;letter-spacing:.12em;text-align:center;font-variant-numeric:tabular-nums}#g-hata{color:var(--gold2)}#m-ic>section{padding-top:clamp(44px,6vw,72px)}
+#m-giris,#y-giris{display:grid;place-items:center;min-height:calc(100dvh - 150px);padding:40px 16px}#m-giris form,#y-giris form{width:min(420px,100%);display:grid;gap:18px}#g-kod{font-size:26px;letter-spacing:.12em;text-align:center;font-variant-numeric:tabular-nums}#g-hata,#y-hata,#y-dhata{color:var(--gold2)}#m-ic>section{padding-top:clamp(44px,6vw,72px)}
 #kod-liste li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#kod-liste li>div{flex:1 1 130px}#kod-liste b{display:block;font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}#kod-durum{overflow-wrap:anywhere;user-select:text}#kod-durum:empty{display:none}
 #liste a:last-child:nth-child(odd){grid-column:1/-1}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}.gal li{display:grid;gap:6px;align-content:start}.gal img{width:100%;height:96px;object-fit:cover;border-radius:10px}.gal .iki{gap:6px}.gal .btn{min-height:44px;padding:4px 6px;font-size:14px;border-radius:10px}.gal strong{display:grid;place-items:center;font-size:14px;color:var(--gold2)}
 .dosya{position:relative;display:inline-flex;cursor:pointer}.dosya input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0}.dosya:focus-within{outline:2px solid var(--gold2);outline-offset:3px}
@@ -160,7 +160,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <main id="v-malik" hidden>
 <header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="m-cikis" hidden>Çıkış yap</button></div></header>
-<section id="m-giris"><form id="f-giris"><div><h1 style="font-size:clamp(32px,6vw,44px)">Daire sahibi girişi</h1><p class="soft" style="margin-top:12px">Firmanızın size verdiği 8 haneli kodu yazın. Yalnızca kendi binanızı görürsünüz.</p></div><label>Giriş kodu<input id="g-kod" required inputmode="numeric" autocomplete="off" maxlength="12" placeholder="0000 0000"></label><p id="g-hata" role="alert"></p><button class="btn r">Giriş yap</button><p class="small soft">Kodunuz yoksa veya çalışmıyorsa firmanızı arayın.</p></form></section>
+<section id="m-giris"><form id="f-giris"><div><h1 style="font-size:clamp(32px,6vw,44px)">Daire sahibi girişi</h1><p class="soft" style="margin-top:12px">Firmanızın size verdiği 8 haneli kodu yazın. Yalnızca kendi binanızı görürsünüz.</p></div><label>Giriş kodu<input id="g-kod" required inputmode="numeric" autocomplete="off" placeholder="0000 0000"></label><p id="g-hata" role="alert"></p><button class="btn r">Giriş yap</button><p class="small soft">Kodunuz yoksa veya çalışmıyorsa firmanızı arayın.</p></form></section>
 <div id="m-ic" hidden>
 <div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd id="m-bina"></dd></div><div><dt>Daireniz</dt><dd id="m-daire"></dd></div><div><dt>Hedef teslim</dt><dd id="m-tes">Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
 <section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Yönetici panelinden gerçek fotoğraf eklenir. </p></div>
@@ -169,7 +169,9 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 </div></main>
 
 <main id="v-santiye" hidden>
-<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Yönetici paneli</span></div></header>
+<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="y-cikis" hidden>Çıkış yap</button></div></header>
+<section id="y-giris"><form id="f-yonetici"><div><h1 id="y-bas" style="font-size:clamp(32px,6vw,44px)"></h1><p class="soft" id="y-acik" style="margin-top:12px"></p></div><label>Şifre<input id="y-sif" type="password" required maxlength="64" autocapitalize="off"></label><label id="y-tekrar">Şifre tekrar<input id="y-sif2" type="password" maxlength="64" autocapitalize="off" autocomplete="new-password"></label><label class="onay"><input type="checkbox" id="y-goster">Şifreyi göster</label><p id="y-hata" role="alert"></p><button class="btn r" id="y-gir"></button><div id="y-unut"><button type="button" class="btn s" id="y-sifirla">Şifremi unuttum</button><div id="y-onay" hidden style="margin-top:12px;display:grid;gap:12px"><p class="small soft">Demoda şifre geri alınamaz. Demoyu baştan başlatınca bu cihazdaki bütün projeler, fotoğraflar, kodlar ve şifre silinir.</p><button type="button" class="btn s" id="y-sil" style="justify-self:start">Hepsini sil ve baştan başla</button></div></div></form></section>
+<div id="y-ic" hidden>
 <section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Paylaştığınız kayıt, yalnızca seçtiğiniz projenin daire sahiplerine görünür.</p>
 <form id="f-kayit"><label>Proje<select id="k-proje"></select></label><div id="foto-sec"><div id="foto-on"><strong>Fotoğraf çek veya seç</strong><br><span class="soft">İsterseniz fotoğrafsız da paylaşabilirsiniz</span></div><input type="file" id="k-foto" accept="image/*" aria-label="Fotoğraf çek veya seç"></div>
 <label>Son biten aşama<select id="k-asama"></select></label>
@@ -179,7 +181,8 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <div style="margin-top:56px"><div class="row" style="justify-content:space-between"><h2>Projeler</h2><button type="button" class="btn r s" id="p-yeni">Yeni proje ekle</button></div><ul class="yer" id="k-yer"></ul></div></div>
 <div class="yan"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
 <div><h2>Keşif isteyenler</h2><ul class="mesaj" id="k-bas"></ul></div>
-<div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div></div></div></section>
+<div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div>
+<div><h2>Yönetici şifresi</h2><form id="f-sifre" style="margin-top:16px"><label>Şimdiki şifre<input id="y-eski" type="password" required maxlength="64" autocomplete="current-password"></label><label>Yeni şifre<input id="y-yeni" type="password" required maxlength="64" autocomplete="new-password"></label><p id="y-dhata" class="small" role="status"></p><button class="btn s" style="justify-self:start">Şifreyi değiştir</button></form></div></div></div></section></div>
 </main>
 
 <dialog id="p-pencere" aria-labelledby="p-bas"><form id="f-proje"><h2 id="p-bas"></h2>
@@ -192,7 +195,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <div style="display:grid;gap:12px"><strong style="font-size:15px">Görseller</strong><ul class="gal" id="p-gal"></ul><p class="small soft" id="p-foto-not"></p><label class="btn s dosya" style="justify-self:start">Görsel ekle<input type="file" id="p-foto" accept="image/*" multiple></label></div>
 <div class="row son"><button class="btn r" id="p-kaydet"></button><button class="btn" type="button" id="p-vazgec">Vazgeç</button><button class="btn" type="button" id="p-sil">Projeyi sil</button></div></form></dialog>
 
-<dialog id="kod-pencere" aria-labelledby="kod-baslik"><h2 id="kod-baslik"></h2><p class="soft" style="margin:10px 0 14px">Her dairenin kodu ayrıdır. Mesajı kopyalayıp daire sahibine gönderin. Kodu yenilerseniz eskisi çalışmaz.</p><ul id="kod-liste"></ul>
+<dialog id="kod-pencere" aria-labelledby="kod-baslik"><h2 id="kod-baslik"></h2><p class="soft" style="margin:10px 0 14px">Her dairenin kodu ayrıdır. Yalnızca kodu veya hazır mesajı kopyalayıp daire sahibine gönderin. Kodu yenilerseniz eskisi çalışmaz.</p><ul id="kod-liste"></ul>
 <div class="son"><p class="small" id="kod-durum" role="status" style="margin-bottom:12px"></p><div class="row"><button type="button" class="btn r" id="kod-kapat">Kapat</button><button type="button" class="btn" id="kod-giris">Giriş ekranını aç</button></div></div></dialog>
 
 <dialog id="w-pencere" aria-labelledby="w-baslik"><form id="f-vitrin"><h2 id="w-baslik">Vitrin sayfası</h2>
@@ -325,14 +328,27 @@ function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:D.oturum?kodBul(D.oturu
  $('m-akis').innerHTML=kay.map(k=>`<li><figure>${k.f?`<img src="${esc(k.f)}" alt="Şantiyeden fotoğraf">`:k.g?`<img src="gorsel/${esc(k.g)}.webp" alt="${ASAMA[k.a-1]} aşaması" loading="lazy">`:''}</figure><div class="row"><h3>${ASAMA[k.a-1]}</h3>${k.y?'<span class="yeni">Yeni</span>':''}<span class="small soft">${esc(k.t)}</span></div><p>${esc(k.n)}</p></li>`).join('').replaceAll('<figure></figure>','')||'<li class="soft">Henüz kayıt yok. Şantiyeden ilk haber gelince burada görünecek.</li>';
  $('m-mesaj').innerHTML=so.map(q=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}</li>`).join('')}
 const kAsama=()=>$('k-asama').innerHTML=ASAMA.map((a,i)=>`<option value="${i+1}"${i+1===bul($('k-proje').value).bitti?' selected':''}>${a}</option>`).join('');
-function santiyeCiz(sec=$('k-proje').value){
+/* yönetici şifresi. Demoda denetim tarayıcıdadır; gerçek üründe sunucuda olmalı */
+const OTR=ANAHTAR+'-yonetici';let acik=false,yanlis=0,bekle=0;try{acik=sessionStorage.getItem(OTR)==='1'}catch{}
+const kilit=v=>{acik=v;try{v?sessionStorage.setItem(OTR,'1'):sessionStorage.removeItem(OTR)}catch{}};
+const onalti=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function ozet(s,tuz){const e=new TextEncoder();
+ if(globalThis.crypto?.subtle){const k=await crypto.subtle.importKey('raw',e.encode(s),'PBKDF2',false,['deriveBits']);return 'p'+onalti(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(tuz),iterations:150000},k,256)))}
+ let a=0xdeadbeef,b=0x41c6ce57;for(let n=0;n<2000;n++)for(const c of e.encode(tuz+s+n)){a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>13;b^=a>>>16}return 'c'+(a>>>0).toString(16)+(b>>>0).toString(16)}
+const sifreYap=async s=>{const t=onalti(crypto.getRandomValues(new Uint8Array(16)));return{t,h:await ozet(s,t)}};
+const sifreDogru=async s=>!!D.sif&&await ozet(s,D.sif.t)===D.sif.h;
+function yoneticiCiz(){const ilkKez=!D.sif;$('y-giris').hidden=acik;$('y-ic').hidden=$('y-cikis').hidden=!acik;if(acik)return;
+ $('y-bas').textContent=ilkKez?'Yönetici şifresi belirleyin':'Yönetici girişi';$('y-acik').textContent=ilkKez?'Panel ilk kez açılıyor. En az 6 karakterlik bir şifre seçin, sonraki girişlerde bu şifre istenir.':'Paneli açmak için yönetici şifresini yazın.';
+ $('y-tekrar').hidden=!ilkKez;$('y-sif2').required=ilkKez;$('y-sif').autocomplete=ilkKez?'new-password':'current-password';$('y-gir').textContent=ilkKez?'Şifreyi kaydet ve gir':'Giriş yap';$('y-unut').hidden=ilkKez;$('y-onay').style.display=$('y-onay').hidden?'none':'grid'}
+function santiyeCiz(sec=$('k-proje').value){yoneticiCiz();
+ if(!acik){for(const i of['k-soru','k-bas','k-yer','k-proje','kod-liste'])$(i).textContent='';return}
  $('k-proje').innerHTML=D.proje.map(p=>`<option value="${esc(p.id)}"${p===bul(sec)?' selected':''}>${esc(p.ad)}</option>`).join('');kAsama();
  const bek=D.soru.map((q,i)=>[q,i]).filter(([q])=>!q.c);
  $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>${esc(bul(q.p).ad)}, daire ${soruD(q)}</strong><br>${esc(q.m)}</p><form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
  $('k-bas').innerHTML=D.bas.map(x=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}</span></li>`).join('');
  $('k-yer').innerHTML=D.proje.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${esc(p.ad)}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><div class="row dug">${p.daire?`<button type="button" class="btn s" data-kod="${esc(p.id)}" aria-label="${esc(p.ad)}: giriş kodları">Giriş kodları</button>`:''}<button type="button" class="btn s" data-on="${esc(p.id)}" aria-label="${esc(p.ad)}: daire sahibi ekranı">Sahip ekranı</button><button type="button" class="btn s" data-duz="${p.id}" aria-label="${esc(p.ad)}: düzenle">Düzenle</button><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${esc(p.ad)}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></div></li>`}).join('');
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
-function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||F.ad||'Örnek Yapı');const lg=F.logo&&(D.firma||F.ad)===F.ad;document.querySelectorAll('.logo').forEach(e=>{let m=e.querySelector('img');if(lg&&!m){m=new Image();m.src=F.logo;m.alt=F.ad;e.append(m)}if(m)m.hidden=!lg;e.querySelector('svg').style.display=e.querySelector('[data-firma]').style.display=lg?'none':''});const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n;$('rozet').textContent=n}
+function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||F.ad||'Örnek Yapı');const lg=F.logo&&(D.firma||F.ad)===F.ad;document.querySelectorAll('.logo').forEach(e=>{let m=e.querySelector('img');if(lg&&!m){m=new Image();m.src=F.logo;m.alt=F.ad;e.append(m)}if(m)m.hidden=!lg;e.querySelector('svg').style.display=e.querySelector('[data-firma]').style.display=lg?'none':''});const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n||!acik;$('rozet').textContent=n}
 function ciz(){ortak();siteCiz();malikCiz();santiyeCiz()}
 
 /* kaydırınca yükselen bina */
@@ -500,31 +516,44 @@ const buyut=i=>{bN=(i+bG.length)%bG.length;$('buyuk-img').src=bG[bN];$('buyuk-im
 $('proje').addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(b){buyut(+b.dataset.foto);$('buyuk').showModal()}});
 $('buyuk-geri').addEventListener('click',()=>buyut(bN-1));$('buyuk-ileri').addEventListener('click',()=>buyut(bN+1));$('buyuk-kapat').addEventListener('click',()=>$('buyuk').close());
 $('buyuk').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')buyut(bN-1);if(e.key==='ArrowRight')buyut(bN+1)});
-$('sifirla').addEventListener('click',()=>{const eski=D;D={...ilk(),firma:D.firma};sakla();fotoTemizle();ciz();bildir('Demo başa döndü, firma adı korundu.','Geri al',()=>{D=eski;sakla();ciz()})});
+$('sifirla').addEventListener('click',()=>{const eski=D;D={...ilk(),firma:D.firma,sif:D.sif};sakla();fotoTemizle();ciz();bildir('Demo başa döndü, firma adı korundu.','Geri al',()=>{D=eski;sakla();ciz()})});
 $('suzgec').addEventListener('click',e=>{const s=e.target.dataset.s;if(s){suz=s;siteCiz();$('suzgec').querySelector(`[data-s=${s}]`).focus()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-git]');if(a&&a.hash===location.hash)git()});
 $('k-proje').addEventListener('change',kAsama);
 $('il-suz').addEventListener('change',e=>{ilS=e.target.value;siteCiz();$('il-suz').focus()});
+/* mesajın tamamı yapıştırılsa da kodu bulur */
+$('g-kod').addEventListener('input',e=>{const m=e.target.value.match(/(?:^|\D)(\d{4})\s?(\d{4})(?!\d)/);if(m)e.target.value=m[1]+' '+m[2];$('g-hata').textContent=''});
 $('f-giris').addEventListener('submit',e=>{e.preventDefault();const k=$('g-kod').value.replace(/\D/g,'');if(!kodBul(k)){$('g-hata').textContent=k.length===8?'Bu kod geçerli değil. Rakamları kontrol edip yeniden deneyin.':'Kod 8 rakamdan oluşur.';return $('g-kod').focus()}
  D.oturum=k;sakla();$('g-kod').value='';$('g-hata').textContent='';malikCiz();scrollTo({top:0,behavior:'instant'})});
 $('m-cikis').addEventListener('click',()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';D.oturum='';sakla();malikCiz();$('g-kod').focus()});
 /* yönetici: giriş kodları */
 let kP;
 const girisAdresi=()=>D.vit.site?`https://${D.vit.site}/#giris`:'sitemizin en altındaki Daire sahibi girişi.';
-const kodCiz=()=>{const o=kodlar(kP);$('kod-liste').innerHTML=Array.from({length:kP.daire||1},(_,i)=>i+1).map(d=>`<li><div><span class="small soft">Daire ${d}</span><b>${kodYaz(o[d])}</b></div><button type="button" class="btn s" data-kopya="${d}" aria-label="Daire ${d}: mesajı kopyala">Mesajı kopyala</button><button type="button" class="btn s" data-yenile="${d}" aria-label="Daire ${d}: kodu yenile">Yenile</button></li>`).join('')};
+const kodCiz=()=>{const o=kodlar(kP);$('kod-liste').innerHTML=Array.from({length:kP.daire||1},(_,i)=>i+1).map(d=>`<li><div><span class="small soft">Daire ${d}</span><b>${kodYaz(o[d])}</b></div><button type="button" class="btn s" data-kopya="${d}" aria-label="Daire ${d}: kodu kopyala">Kodu kopyala</button><button type="button" class="btn s" data-mesaj="${d}" aria-label="Daire ${d}: mesajı kopyala">Mesajı kopyala</button><button type="button" class="btn s" data-yenile="${d}" aria-label="Daire ${d}: kodu yenile">Yenile</button></li>`).join('')};
 async function kopyala(m){try{await navigator.clipboard.writeText(m);return true}catch{}
  const a=document.createElement('textarea');a.value=m;$('kod-pencere').append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}
 $('k-yer').addEventListener('click',e=>{const{kod,on}=e.target.dataset;if(on)onizle(on);if(kod){kP=bul(kod);kodCiz();const tamam=sakla();$('kod-baslik').textContent=kP.ad+' giriş kodları';$('kod-durum').textContent=tamam?'':'Kodlar kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden açın.';$('bildir').hidden=true;$('kod-pencere').showModal();$('kod-pencere').scrollTop=0}});
-$('kod-liste').addEventListener('click',async e=>{const{kopya,yenile}=e.target.dataset;
- if(kopya){const m=`Sayın daire sahibi, ${kP.ad} daire ${kopya} için giriş kodunuz: ${kodYaz(D.kod[kP.id][kopya])}. Kodu buraya yazın: ${girisAdresi()} Kodu başkasıyla paylaşmayın.`;$('kod-durum').textContent=await kopyala(m)?`Daire ${kopya} mesajı kopyalandı.`:m;e.target.focus()}
+$('kod-liste').addEventListener('click',async e=>{const{kopya,mesaj,yenile}=e.target.dataset;
+ if(kopya){const k=kodYaz(D.kod[kP.id][kopya]);$('kod-durum').textContent=await kopyala(k)?`Daire ${kopya} kodu kopyalandı: ${k}`:`Kopyalanamadı. Daire ${kopya} kodu: ${k}`;e.target.focus()}
+ if(mesaj){const m=`Sayın daire sahibi, ${kP.ad} daire ${mesaj} için giriş kodunuz: ${kodYaz(D.kod[kP.id][mesaj])}. Kodu buraya yazın: ${girisAdresi()} Kodu başkasıyla paylaşmayın.`;$('kod-durum').textContent=await kopyala(m)?`Daire ${mesaj} mesajı kopyalandı.`:m;e.target.focus()}
  if(yenile){D.kod[kP.id][yenile]=yeniKod();const tamam=sakla();kodCiz();malikCiz();$('kod-durum').textContent=tamam?`Daire ${yenile} için yeni kod hazır. Eski kod artık çalışmaz.`:'Yeni kod kaydedilemedi, telefonun hafızası doldu.';$('kod-liste').querySelector(`[data-yenile="${yenile}"]`).focus()}});
 $('kod-kapat').addEventListener('click',()=>$('kod-pencere').close());$('kod-giris').addEventListener('click',()=>{$('kod-pencere').close();location.hash='giris'});
+$('f-yonetici').addEventListener('submit',async e=>{e.preventDefault();const s=$('y-sif').value,h=m=>{$('y-hata').textContent=m;$('y-sif').focus()},kalan=Math.ceil((bekle-Date.now())/1000);
+ if(kalan>0)return h(`Çok fazla yanlış deneme. ${kalan} saniye sonra yeniden deneyin.`);$('y-gir').disabled=true;
+ try{if(!D.sif){if(s.length<6)return h('Şifre en az 6 karakter olmalı.');if(s!==$('y-sif2').value)return h('İki şifre aynı değil.');D.sif=await sifreYap(s);sakla()}
+  else if(!await sifreDogru(s)){if(++yanlis>=5){yanlis=0;bekle=Date.now()+30000}return h('Şifre yanlış.')}
+  yanlis=0;for(const i of['y-sif','y-sif2'])$(i).value='';$('y-hata').textContent='';$('y-onay').hidden=true;kilit(true);ciz();scrollTo({top:0,behavior:'instant'})}finally{$('y-gir').disabled=false}});
+$('y-goster').addEventListener('change',e=>{for(const i of['y-sif','y-sif2'])$(i).type=e.target.checked?'text':'password'});
+$('y-cikis').addEventListener('click',()=>{kilit(false);fotoTemizle();$('k-not').value='';$('f-sifre').reset();$('y-dhata').textContent='';$('bildir').hidden=true;$('y-goster').checked=false;for(const i of['y-sif','y-sif2'])$(i).type='password';ciz();$('y-sif').focus()});
+$('y-sifirla').addEventListener('click',()=>{$('y-onay').hidden=!$('y-onay').hidden;yoneticiCiz()});
+$('y-sil').addEventListener('click',()=>{D=ilk();sakla();yanlis=bekle=0;$('y-onay').hidden=true;$('y-hata').textContent='';ciz();$('y-sif').focus()});
+$('f-sifre').addEventListener('submit',async e=>{e.preventDefault();const y=$('y-yeni').value,h=m=>$('y-dhata').textContent=m;if(y.length<6)return h('Yeni şifre en az 6 karakter olmalı.');if(!await sifreDogru($('y-eski').value))return h('Şimdiki şifre yanlış.');D.sif=await sifreYap(y);const tamam=sakla();e.target.reset();h(tamam?'Şifre değişti.':'Şifre kaydedilemedi, telefonun hafızası doldu.')});
 $('gecis').addEventListener('click',()=>$('bildir').hidden=true);
 addEventListener('hashchange',git);
 ciz();git();
 }
 </script>
 <!-- Yayınlanan sayfa güncellenince yarım kalan form yazılarını geri koyar -->
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='file'&&e.id!=='a-firma'&&!e.closest('dialog'))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;if(e.value!==b)e.value=c}})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(!/file|password/.test(e.type)&&e.id!=='a-firma'&&!e.closest('dialog'))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b;if(e.value!==b)e.value=c}})})</script>
 </body>
 </html>
