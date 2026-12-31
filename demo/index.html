@@ -300,6 +300,7 @@ Veri sorumlusu
 Hangi bilgileri, neden alıyoruz?
 Keşif formunda adınızı, telefon numaranızı, binanızın bulunduğu il ve ilçeyi ve daire sayısını, sizi aramak ve keşif randevusu vermek için alıyoruz.
 Daire sahibi ekranında giriş kodunuzu, dairenizin numarasını ve bize yazdığınız soruları, binanızla ilgili bilgi vermek ve sorularınızı cevaplamak için işliyoruz.
+Şifre ve kod denemelerini sınırlamak için internet adresinizi (IP) en çok 1 gün geçici bellekte tutarız, kaydetmeyiz.
 
 Hukuki sebep ve toplama yöntemi
 Bilgiler bu sitedeki formlarla elektronik ortamda toplanır. Sözleşmenin kurulması veya ifası (madde 5/2-c) ile meşru menfaat (madde 5/2-f) sebeplerine dayanır.
@@ -308,7 +309,7 @@ Kimlerle paylaşıyoruz?
 Bilgileriniz satılmaz ve reklam için kullanılmaz. Yalnızca siteyi barındıran hizmet sağlayıcıyla ve kanunen yetkili kurumlarla paylaşılabilir.
 
 Ne kadar saklıyoruz?
-Keşif istekleri en geç 1 yıl sonra silinir. Daire sahibi bilgileri proje ve yasal saklama süreleri boyunca tutulur.
+Keşif istekleri en geç 1 yıl sonra silinir. Daire sahibi bilgileri proje ve yasal saklama süreleri boyunca tutulur. Daire sahibi, yazdığı soruyu kendi ekranından silebilir. Silinen bilgiler yedeklerden de en geç 15 gün içinde çıkar.
 
 Çerezler
 Site yalnızca giriş yapanların oturumunu açık tutmak için zorunlu çerez kullanır.
@@ -345,10 +346,12 @@ else try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&k.kayit){D={...
 const ilSec=(a,b,il='İstanbul',ilce='Güngören')=>{const s=(l,d)=>l.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join(''),I=window.ILLER||{İstanbul:['Güngören']};$(a).innerHTML=s(Object.keys(I),il);$(b).innerHTML=s(I[il]||[],ilce);$(a).onchange=()=>$(b).innerHTML=s(I[$(a).value],'')};
 ilSec('b-il','b-ilce');
 async function panelYukle(){const j=await api('panel');surum=j.surum;D={...D,...j.icerik,vit:{...VIT(),...j.icerik.vit},soru:j.soru,bas:j.bas};acik=true;ciz()}
+/* oturum bitince kodlar, telefonlar ve sorular bu cihazın belleğinde kalmaz */
+function panelBosalt(){acik=false;D={...D,kayit:[],soru:[],bas:[],kod:{}};document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
 const sahipYukle=()=>api('sahip').then(j=>{SH=j;malikCiz()}).catch(e=>{if(e.durum===401){SH=null;malikCiz()}});
 /* art arda değişiklikleri sırayla tek tek gönderir */
 function kaydet(){kirli=true;yazan??=(async()=>{await null;try{while(kirli){kirli=false;const{firma,vit,proje,konum,kayit,kod}=D;surum=(await api('panel',{surum,icerik:{firma,vit,proje,konum,kayit,kod}},'PUT')).surum}}
- catch(e){if(e.durum===409){await panelYukle().catch(()=>{});bildir('Panel başka bir cihazda değişmiş. Güncel hâli açıldı, son değişikliğinizi yeniden yapın.')}else if(e.durum===401){acik=false;ciz();bildir('Oturum kapandı, son değişiklik kaydedilmedi. Yeniden giriş yapın.')}else{kirli=true;bildir('Kaydedilemedi. '+e.message,'Yeniden dene',kaydet)}}finally{yazan=null}})()}
+ catch(e){if(e.durum===409){await panelYukle().catch(()=>{});bildir('Panel başka bir cihazda değişmiş. Güncel hâli açıldı, son değişikliğinizi yeniden yapın.')}else if(e.durum===401){panelBosalt();ciz();bildir('Oturum kapandı, son değişiklik kaydedilmedi. Yeniden giriş yapın.')}else{kirli=true;bildir('Kaydedilemedi. '+e.message,'Yeniden dene',kaydet)}}finally{yazan=null}})()}
 addEventListener('beforeunload',e=>{if(SRV&&(kirli||yazan))e.preventDefault()});
 const sakla=()=>{if(SRV){if(acik)kaydet();return true}try{localStorage.setItem(ANAHTAR,JSON.stringify(D));return true}catch{return false}};
 const bugun=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
@@ -421,7 +424,7 @@ function projeCiz(id){const p=bul(id),b=bittiMi(p);
 const konumBolumu=p=>{const k=D.konum[p.id];return k?`<section class="dar"><div class="in konum"><h2 style="font-size:clamp(26px,2.8vw,34px)">Konum</h2><div class="harita" id="p-harita"></div><div class="row"><p class="adr">${esc(k.a)}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${k.e},${k.b}">Yol tarifi al</a></div></div></section>`:''};
 function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:SRV?SH:D.oturum?kodBul(D.oturum):null,uz=SRV&&!onz;
  $('m-giris').hidden=!!kim;$('m-ic').hidden=$('m-cikis').hidden=!kim;$('m-cikis').textContent=onz?'Panele dön':'Çıkış';document.querySelector('#v-malik [data-geri]').hidden=!!onz;$('f-soru').hidden=!!onz;
- if(!kim){for(const i of['m-akis','m-mesaj','m-res','m-bina','m-daire','m-bas'])$(i).textContent='';return}
+ if(!kim){for(const i of['m-akis','m-mesaj','m-res','m-bina','m-daire','m-bas','m-alt','m-tes','m-sira','m-cub','m-asama'])$(i).textContent='';$('s-metin').value='';return}
  const{p,d}=kim,b=p.bitti,kay=uz?SH.kayit:D.kayit.filter(k=>k.p===p.id),so=uz?SH.soru:D.soru.filter(q=>q.p===p.id&&soruD(q)===d);
  $('m-bina').textContent=p.ad;$('m-daire').textContent='No '+d;$('m-tes').textContent=p.tes||'Belirtilmedi';
  $('m-bas').textContent=b>=12?'Eviniz hazır':`${ASAMA[b-1]} bitti`;
@@ -429,7 +432,7 @@ function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:SRV?SH:D.oturum?kodBul(
  $('m-sira').textContent=ASAMA[b]||'Anahtar teslimi yapıldı';
  $('m-res').innerHTML=`<img src="${USTGOR(p)}" alt="${esc(p.ad)}, ${ASAMA[b-1]} aşaması">`;$('m-cub').innerHTML=cubuk(b);$('m-asama').innerHTML=asamalar(b);
  $('m-akis').innerHTML=kay.map(k=>`<li><figure>${k.f?`<img src="${esc(k.f)}" alt="Şantiyeden fotoğraf">`:k.g?`<img src="gorsel/${esc(k.g)}.webp" alt="${ASAMA[k.a-1]} aşaması" loading="lazy">`:''}</figure><div class="row"><h3>${ASAMA[k.a-1]}</h3>${k.y?'<span class="yeni">Yeni</span>':''}<span class="small soft">${esc(k.t)}</span></div><p>${esc(k.n)}</p></li>`).join('').replaceAll('<figure></figure>','')||'<li class="soft">Henüz kayıt yok. Şantiyeden ilk haber gelince burada görünecek.</li>';
- $('m-mesaj').innerHTML=so.map(q=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}</li>`).join('')}
+ $('m-mesaj').innerHTML=so.map((q,i)=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}${onz?'':`<button type="button" class="bag" data-ssil="${i}" aria-label="Soruyu sil: ${esc(q.m.slice(0,60))}">Sil</button>`}</li>`).join('')}
 const kAsama=()=>$('k-asama').innerHTML=ASAMA.map((a,i)=>`<option value="${i+1}"${i+1===bul($('k-proje').value).bitti?' selected':''}>${a}</option>`).join('');
 /* yönetici şifresi. Demoda denetim tarayıcıdadır; gerçek üründe sunucuda olmalı */
 const OTR=ANAHTAR+'-yonetici';let acik=false,yanlis=0,bekle=0;if(!SRV)try{acik=sessionStorage.getItem(OTR)==='1'}catch{}
@@ -447,7 +450,7 @@ function santiyeCiz(sec=$('k-proje').value){yoneticiCiz();
  if(!acik){for(const i of['k-soru','k-bas','k-yer','k-proje','kod-liste'])$(i).textContent='';return}
  $('k-proje').innerHTML=D.proje.map(p=>`<option value="${esc(p.id)}"${p===bul(sec)?' selected':''}>${esc(p.ad)}</option>`).join('');kAsama();
  const bek=D.soru.map((q,i)=>[q,i]).filter(([q])=>!q.c);
- $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>${esc(bul(q.p).ad)}, daire ${soruD(q)}</strong><br>${esc(q.m)}</p><form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
+ $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>${esc(bul(q.p).ad)}, daire ${soruD(q)}</strong><br>${esc(q.m)}</p>${q.eski?'<p class="small soft">Bu dairenin kodu yenilendi. Cevabınız soruyu yazana ulaşmaz.</p>':''}<form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button><button type="button" class="btn s" data-qsil="${i}" aria-label="Soruyu sil">Sil</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
  $('k-bas').innerHTML=D.bas.map((x,i)=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}${x.t?`<br>${esc(x.t)}`:''}</span><div style="margin-top:8px"><button type="button" class="btn s" data-sil="${i}" aria-label="${esc(x.ad)}: keşif isteğini sil">Sil</button></div></li>`).join('')||'<li>Bekleyen istek yok.</li>';
  $('k-yer').innerHTML=D.proje.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${esc(p.ad)}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><div class="row dug">${p.daire?`<button type="button" class="btn s" data-kod="${esc(p.id)}" aria-label="${esc(p.ad)}: giriş kodları">Giriş kodları</button>`:''}<button type="button" class="btn s" data-on="${esc(p.id)}" aria-label="${esc(p.ad)}: daire sahibi ekranı">Sahip ekranı</button><button type="button" class="btn s" data-duz="${p.id}" aria-label="${esc(p.ad)}: düzenle">Düzenle</button><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${esc(p.ad)}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></div></li>`}).join('');
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
@@ -598,6 +601,10 @@ $('f-kayit').addEventListener('submit',e=>{e.preventDefault();const pr=bul($('k-
  const geri=()=>{D.kayit.splice(D.kayit.indexOf(yeni),1);{const q=D.proje.find(x=>x.id===pr.id);if(q)q.bitti=once}sakla();ciz();$('k-not').value=yeni.n;foto=yeni.f;if(foto)$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`};
  onizle(pr.id);bildir(tamam?pr.ad+' daire sahipleri artık görüyor.':'Kayıt görünüyor, ama sayfa kapanınca silinir.','Geri al',()=>{geri();location.hash='santiye'})});
 $('f-soru').addEventListener('submit',e=>{e.preventDefault();const m=$('s-metin').value.trim();if(!m)return;if(SRV)return onz||api('soru',{m}).then(j=>{SH=j;$('s-metin').value='';malikCiz();bildir('Sorunuz firmaya iletildi.')}).catch(x=>bildir(x.message));const kim=!onz&&D.oturum&&kodBul(D.oturum);if(!kim)return malikCiz();D.soru.push({p:kim.p.id,d:kim.d,m,c:''});sakla();$('s-metin').value='';ciz();bildir('Sorunuz yönetici paneline düştü.','Panele geç',()=>location.hash='santiye')});
+const soruSil=async(q,liste)=>{if(SRV){try{await api('soru-sil',{id:q.id})}catch(x){return bildir(x.message)}liste.splice(liste.indexOf(q),1);ciz();return bildir('Soru silindi.')}
+ const eski=[...D.soru];D.soru=D.soru.filter(x=>x!==q);sakla();ciz();bildir('Soru silindi.','Geri al',()=>{D.soru=eski;sakla();ciz()})};
+$('k-soru').addEventListener('click',e=>{const i=e.target.dataset.qsil;if(i!==undefined)soruSil(D.soru[+i],D.soru)});
+$('m-mesaj').addEventListener('click',e=>{const i=e.target.dataset.ssil;if(i===undefined)return;if(SRV)return soruSil(SH.soru[+i],SH.soru);const k=kodBul(D.oturum);if(k)soruSil(D.soru.filter(q=>q.p===k.p.id&&soruD(q)===k.d)[+i],D.soru)});
 $('k-soru').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=f.querySelector('input').value.trim();if(!c)return;const q=D.soru[+f.dataset.c],son=()=>{q.c=c;if(!SRV)sakla();ciz();bildir('Cevap daire sahibi ekranında.','Gör',()=>onizle(q.p,soruD(q)))};if(SRV)api('cevap',{id:q.id,c}).then(son).catch(x=>bildir(x.message));else son()});
 $('k-bas').addEventListener('click',e=>{const i=e.target.dataset.sil;if(i===undefined)return;const x=D.bas[+i],cikar=()=>{D.bas=D.bas.filter(y=>y!==x);ciz()};if(SRV)api('kesif-sil',{id:x.id}).then(()=>{cikar();bildir('Keşif isteği silindi.')}).catch(h=>bildir(h.message));else{const eski=D.bas;cikar();sakla();bildir('Keşif isteği silindi.','Geri al',()=>{D.bas=eski;sakla();ciz()})}});
 $('f-basvuru').addEventListener('submit',e=>{e.preventDefault();const y={ad:$('b-ad').value.trim(),tel:$('b-tel').value.trim(),mah:$('b-ilce').value+', '+$('b-il').value,d:$('b-daire').value};
@@ -638,10 +645,10 @@ $('f-giris').addEventListener('submit',async e=>{e.preventDefault();const k=$('g
  if(SRV&&k.length===8){try{SH=await api('sahip',{kod:k})}catch(x){$('g-hata').textContent=x.message;return $('g-kod').focus()}}
  else if(!kodBul(k)){$('g-hata').textContent=k.length===8?'Bu kod geçerli değil. Rakamları kontrol edip yeniden deneyin.':'Kod 8 rakamdan oluşur.';return $('g-kod').focus()}
  if(!SRV){D.oturum=k;sakla()}$('g-kod').value='';$('g-hata').textContent='';malikCiz();scrollTo({top:0,behavior:'instant'})});
-$('m-cikis').addEventListener('click',()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';if(SRV){SH=null;api('cikis',{tur:'sahip'}).catch(()=>{})}else{D.oturum='';sakla()}malikCiz();$('g-kod').focus()});
+$('m-cikis').addEventListener('click',async()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';if(SRV){try{await api('cikis',{tur:'sahip'})}catch(x){return bildir('Çıkış yapılamadı, bilgileriniz bu cihazda açık kaldı. '+x.message)}SH=null}else{D.oturum='';sakla()}malikCiz();$('g-kod').focus()});
 /* yönetici: giriş kodları */
 let kP;
-const girisAdresi=()=>D.vit.site?`https://${D.vit.site}/#giris`:'sitemizin en altındaki Daire sahibi girişi.';
+const girisAdresi=()=>SRV?location.origin+'/#giris':D.vit.site?`https://${D.vit.site}/#giris`:'sitemizin en altındaki Daire sahibi girişi.';
 const kodCiz=()=>{const o=kodlar(kP);$('kod-liste').innerHTML=Array.from({length:kP.daire||1},(_,i)=>i+1).map(d=>`<li><div><span class="small soft">Daire ${d}</span><b>${kodYaz(o[d])}</b></div><button type="button" class="btn s" data-kopya="${d}" aria-label="Daire ${d}: kodu kopyala">Kodu kopyala</button><button type="button" class="btn s" data-mesaj="${d}" aria-label="Daire ${d}: mesajı kopyala">Mesajı kopyala</button><button type="button" class="btn s" data-yenile="${d}" aria-label="Daire ${d}: kodu yenile">Yenile</button></li>`).join('')};
 async function kopyala(m){try{await navigator.clipboard.writeText(m);return true}catch{}
  const a=document.createElement('textarea');a.value=m;$('kod-pencere').append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}
@@ -649,7 +656,7 @@ $('k-yer').addEventListener('click',e=>{const{kod,on}=e.target.dataset;if(on)oni
 $('kod-liste').addEventListener('click',async e=>{const{kopya,mesaj,yenile}=e.target.dataset;
  if(kopya){const k=kodYaz(D.kod[kP.id][kopya]);$('kod-durum').textContent=await kopyala(k)?`Daire ${kopya} kodu kopyalandı: ${k}`:`Kopyalanamadı. Daire ${kopya} kodu: ${k}`;e.target.focus()}
  if(mesaj){const m=`Sayın daire sahibi, ${kP.ad} daire ${mesaj} için giriş kodunuz: ${kodYaz(D.kod[kP.id][mesaj])}. Kodu buraya yazın: ${girisAdresi()} Kodu başkasıyla paylaşmayın.`;$('kod-durum').textContent=await kopyala(m)?`Daire ${mesaj} mesajı kopyalandı.`:m;e.target.focus()}
- if(yenile){D.kod[kP.id][yenile]=yeniKod();const tamam=sakla();kodCiz();malikCiz();$('kod-durum').textContent=tamam?`Daire ${yenile} için yeni kod hazır. Eski kod artık çalışmaz.`:'Yeni kod kaydedilemedi, telefonun hafızası doldu.';$('kod-liste').querySelector(`[data-yenile="${yenile}"]`).focus()}});
+ if(yenile){D.kod[kP.id][yenile]=yeniKod();const tamam=sakla();kodCiz();malikCiz();$('kod-durum').textContent=tamam?`Daire ${yenile} için yeni kod hazır. Eski kod artık çalışmaz${SRV?', eski yazışmalar yeni kodla görünmez':''}.`:'Yeni kod kaydedilemedi, telefonun hafızası doldu.';$('kod-liste').querySelector(`[data-yenile="${yenile}"]`).focus()}});
 $('kod-kapat').addEventListener('click',()=>$('kod-pencere').close());$('kod-giris').addEventListener('click',()=>{$('kod-pencere').close();location.hash='giris'});
 $('f-yonetici').addEventListener('submit',async e=>{e.preventDefault();const s=$('y-sif').value,h=m=>{$('y-hata').textContent=m;$('y-sif').focus()},kalan=Math.ceil((bekle-Date.now())/1000);
  if(kalan>0)return h(`Çok fazla yanlış deneme. ${kalan} saniye sonra yeniden deneyin.`);$('y-gir').disabled=true;
@@ -657,7 +664,7 @@ $('f-yonetici').addEventListener('submit',async e=>{e.preventDefault();const s=$
   else if(!await sifreDogru(s)){if(++yanlis>=5){yanlis=0;bekle=Date.now()+30000}return h('Şifre yanlış.')}
   yanlis=0;for(const i of['y-sif','y-sif2'])$(i).value='';$('y-hata').textContent='';$('y-onay').hidden=true;kilit(true);ciz();scrollTo({top:0,behavior:'instant'})}finally{$('y-gir').disabled=false}});
 $('y-goster').addEventListener('change',e=>{for(const i of['y-sif','y-sif2'])$(i).type=e.target.checked?'text':'password'});
-$('y-cikis').addEventListener('click',async()=>{if(SRV){if(yazan)await yazan;try{await api('cikis',{tur:'yonetici'})}catch(x){return bildir(x.message)}D={...D,kayit:[],soru:[],bas:[],kod:{}}}kilit(false);fotoTemizle();$('k-not').value='';$('f-sifre').reset();$('y-dhata').textContent='';$('bildir').hidden=true;$('y-goster').checked=false;for(const i of['y-sif','y-sif2'])$(i).type='password';ciz();$('y-sif').focus()});
+$('y-cikis').addEventListener('click',async()=>{if(SRV){if(yazan)await yazan;try{await api('cikis',{tur:'yonetici'})}catch(x){return bildir(x.message)}panelBosalt()}kilit(false);fotoTemizle();$('k-not').value='';$('f-sifre').reset();$('y-dhata').textContent='';$('bildir').hidden=true;$('y-goster').checked=false;for(const i of['y-sif','y-sif2'])$(i).type='password';ciz();$('y-sif').focus()});
 $('y-sifirla').addEventListener('click',()=>{$('y-onay').hidden=!$('y-onay').hidden;yoneticiCiz()});
 $('y-sil').addEventListener('click',()=>{D=ilk();sakla();yanlis=bekle=0;$('y-onay').hidden=true;$('y-hata').textContent='';ciz();$('y-sif').focus()});
 $('f-sifre').addEventListener('submit',async e=>{e.preventDefault();const y=$('y-yeni').value,h=m=>$('y-dhata').textContent=m;if(y.length<ENAZ)return h(`Yeni şifre en az ${ENAZ} karakter olmalı.`);if(SRV)return api('sifre',{eski:$('y-eski').value,yeni:y}).then(()=>{e.target.reset();h('Şifre değişti. Diğer cihazlardaki oturumlar kapandı.')}).catch(x=>h(x.message));if(!await sifreDogru($('y-eski').value))return h('Şimdiki şifre yanlış.');D.sif=await sifreYap(y);const tamam=sakla();e.target.reset();h(tamam?'Şifre değişti.':'Şifre kaydedilemedi, telefonun hafızası doldu.')});
