@@ -84,7 +84,8 @@ main>section.dar,#proje>section.dar{padding-block:44px 72px}.iki-s{display:grid;
 .harita .yak{position:absolute;right:12px;top:12px;display:grid;gap:6px}.harita .yak button{width:44px;height:44px;border:1px solid #6b665c;border-radius:12px;background:#0c0d0f;font-size:22px;line-height:1;cursor:pointer}
 .harita .kay{position:absolute;left:0;bottom:0;background:#0c0d0fd9;color:var(--soft);font-size:12px;padding:3px 10px;border-radius:0 8px 0 0}
 .konum{display:grid;gap:18px}.konum .row{justify-content:space-between;gap:16px 28px}.konum .adr{font-size:19px;overflow-wrap:anywhere;flex:1 1 240px}
-.yer li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.yer li>div{flex:1 1 200px;overflow-wrap:anywhere}.yer{margin-top:14px}
+.yer li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.yer li>div{flex:1 1 200px;overflow-wrap:anywhere}.yer{margin-top:14px}.yer li>.dug{flex:none;gap:8px}
+#liste a:last-child:nth-child(odd){grid-column:1/-1}#p-foto{padding:7px}#p-foto::file-selector-button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg3);border:0;border-radius:8px;padding:6px 12px;margin-right:10px;min-height:34px}#p-foto-on{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}#p-foto-on img{width:120px;height:84px;object-fit:cover;border-radius:10px}
 dialog{width:min(860px,100% - 24px);max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);padding:clamp(16px,3vw,30px);overflow:auto}dialog::backdrop{background:#000c}
 dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{height:clamp(240px,44dvh,440px)}dialog .harita canvas{touch-action:none;cursor:crosshair}
 #h-bul{position:relative}#h-oneri{position:absolute;z-index:2;inset:100% 0 auto;margin-top:4px;background:var(--bg3);border:1px solid #6b6e73;border-radius:10px;overflow:auto;max-height:240px}#h-oneri button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer}#h-oneri button:hover,#h-oneri button:focus-visible{background:#33373d;outline-offset:-2px}
@@ -138,7 +139,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <main id="v-malik" hidden>
 <header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Daire 7 sahibi</span></div></header>
-<div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd>Çınar Apartmanı</dd></div><div><dt>Daireniz</dt><dd>3. kat, no 7</dd></div><div><dt>Hedef teslim</dt><dd>Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
+<div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd data-bina>Çınar Apartmanı</dd></div><div><dt>Daireniz</dt><dd>3. kat, no 7</dd></div><div><dt>Hedef teslim</dt><dd id="m-tes">Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
 <section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Yönetici panelinden gerçek fotoğraf eklenir.</p></div>
 <div class="yan"><div><h2>Aşamalar</h2><ol class="asama" id="m-asama"></ol></div>
 <div><h2>Firmaya sorun</h2><ul class="mesaj" id="m-mesaj"></ul><form id="f-soru"><label>Sorunuz<textarea id="s-metin" required maxlength="400"></textarea></label><button class="btn">Soruyu gönder</button></form></div></div></div></section>
@@ -146,16 +147,26 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <main id="v-santiye" hidden>
 <header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Yönetici paneli</span></div></header>
-<section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Çınar Apartmanı, Haznedar. Paylaştığınız kayıt daire sahibi ekranında görünür.</p>
+<section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px"><span data-bina>Çınar Apartmanı</span>, <span id="k-mah">Haznedar</span>. Paylaştığınız kayıt daire sahibi ekranında görünür.</p>
 <form id="f-kayit"><div id="foto-sec"><div id="foto-on"><strong>Fotoğraf çek veya seç</strong><br><span class="soft">İsterseniz fotoğrafsız da paylaşabilirsiniz</span></div><input type="file" id="k-foto" accept="image/*" aria-label="Fotoğraf çek veya seç"></div>
 <label>Son biten aşama<select id="k-asama"></select></label>
 <label>Kısa not<textarea id="k-not" required maxlength="500" placeholder="Örnek: 4. katın demirleri bağlandı, beton yarın dökülecek."></textarea></label>
 <button class="btn r">Daire sahipleriyle paylaş</button></form>
-<div style="margin-top:56px"><h2>Projelerin konumu</h2><p class="soft" style="margin-top:8px">Seçtiğiniz yer, projenin sayfasındaki haritada görünür.</p><ul class="yer" id="k-yer"></ul></div></div>
+<div style="margin-top:56px"><div class="row" style="justify-content:space-between"><h2>Projeler</h2><button type="button" class="btn r s" id="p-yeni">Yeni proje ekle</button></div><ul class="yer" id="k-yer"></ul></div></div>
 <div class="yan"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
 <div><h2>Keşif isteyenler</h2><ul class="mesaj" id="k-bas"></ul></div>
 <div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div></div></div></section>
 </main>
+
+<dialog id="p-pencere" aria-labelledby="p-bas"><form id="f-proje"><h2 id="p-bas"></h2>
+<label>Proje adı<input id="p-ad" required maxlength="50" placeholder="Örnek: Ihlamur Apartmanı"></label>
+<div class="iki"><label>Mahalle<select id="p-mah"><option>Haznedar</option><option>Akıncılar</option><option>Güven</option><option>Merkez</option><option>Güneştepe</option><option>Gençosman</option><option>Sanayi</option><option>Mareşal Çakmak</option><option>Abdurrahman Nafiz Gürman</option><option>Mehmet Nesih Özmen</option><option>Tozkoparan</option></select></label><label>Son biten aşama<select id="p-asama"></select></label></div>
+<div class="iki"><label>Daire sayısı<input id="p-daire" type="number" inputmode="numeric" min="1" max="999" required></label><label>Dükkân sayısı<input id="p-dukkan" type="number" inputmode="numeric" min="0" max="99" placeholder="0"></label></div>
+<div class="iki"><label>Başlangıç<input id="p-basl" maxlength="20" placeholder="Ocak 2027"></label><label>Teslim tarihi<input id="p-tes" maxlength="20" placeholder="Haziran 2028"></label></div>
+<label>Proje hakkında<textarea id="p-not" maxlength="600" placeholder="İsterseniz birkaç cümle yazın"></textarea></label>
+<div id="p-foto-on"><img id="p-resim" alt="Projenin görseli"><label>Proje görseli<input type="file" id="p-foto" accept="image/*"></label></div>
+<p class="small soft" id="p-foto-not">Görsel seçmezseniz aşamaya uygun örnek görsel kullanılır.</p>
+<div class="row"><button class="btn r" id="p-kaydet"></button><button class="btn" type="button" id="p-vazgec">Vazgeç</button><button class="btn" type="button" id="p-sil">Projeyi sil</button></div></form></dialog>
 
 <dialog id="h-pencere" aria-labelledby="h-bas"><form id="f-yer"><h2 id="h-bas"></h2>
 <div id="h-bul"><label>Sokak ara<input id="h-ara" type="search" autocomplete="off" placeholder="Sokak adı veya Google Haritalar bağlantısı"></label><div id="h-oneri" hidden></div></div>
@@ -171,13 +182,13 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ASAMA=['Eski binanın yıkımı','Temel','Zemin kat','1. kat','2. kat','3. kat','4. kat','5. kat','Duvarlar ve tesisat','Dış cephe','İç işler','İskân ve teslim'];
-const PROJE=[
- {id:'cinar',ad:'Çınar Apartmanı',mah:'Haznedar',daire:14,dukkan:0,bitti:6,bas:'Haziran 2026',tes:'Eylül 2027'},
- {id:'yonca',ad:'Yonca Apartmanı',mah:'Akıncılar',daire:10,dukkan:2,bitti:9,bas:'Kasım 2025',tes:'Mayıs 2027'},
- {id:'defne',ad:'Defne Apartmanı',mah:'Güven',daire:12,dukkan:1,bitti:12,bas:'Mart 2024',tes:'Mayıs 2025'},
- {id:'mercan',ad:'Mercan Apartmanı',mah:'Merkez',daire:18,dukkan:3,bitti:12,bas:'Ocak 2023',tes:'Nisan 2024'}];
+const ORNEK=[
+ {id:'cinar',g:'cinar',ad:'Çınar Apartmanı',mah:'Haznedar',daire:14,dukkan:0,bitti:6,bas:'Haziran 2026',tes:'Eylül 2027'},
+ {id:'yonca',g:'yonca',ad:'Yonca Apartmanı',mah:'Akıncılar',daire:10,dukkan:2,bitti:9,bas:'Kasım 2025',tes:'Mayıs 2027'},
+ {id:'defne',g:'defne',ad:'Defne Apartmanı',mah:'Güven',daire:12,dukkan:1,bitti:12,bas:'Mart 2024',tes:'Mayıs 2025'},
+ {id:'mercan',g:'mercan',ad:'Mercan Apartmanı',mah:'Merkez',daire:18,dukkan:3,bitti:12,bas:'Ocak 2023',tes:'Nisan 2024'}];
 const ANAHTAR='donusum-demo-2';
-const ilk=()=>({firma:'Örnek Yapı',bitti:6,
+const ilk=()=>({firma:'Örnek Yapı',bitti:6,proje:ORNEK.map(p=>({...p})),
  konum:{cinar:{e:41.01026,b:28.86996,a:'Haznedar Mahallesi, Güngören'},yonca:{e:41.01637,b:28.86955,a:'Akıncılar Mahallesi, Güngören'},defne:{e:41.01222,b:28.87435,a:'Güven Mahallesi, Güngören'},mercan:{e:41.02158,b:28.87346,a:'Merkez Mahallesi, Güngören'}},
  kayit:[{t:'28 Aralık 2026',a:6,g:'kat6',n:'3. katın betonu döküldü. Beton numuneleri laboratuvara gitti, sonuç gelince 4. kata geçeceğiz.'},
   {t:'9 Aralık 2026',a:5,g:'kat5',n:'2. kat tamam. Hafta sonu yağmur beklendiği için 3. katın demirine pazartesi başlıyoruz.'},
@@ -191,27 +202,27 @@ const bugun=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long
 const bittiMi=p=>p.id==='cinar'?D.bitti:p.bitti;
 
 const NOT=['Eski bina yıkıldı, arsa temizlendi.','Radye temel döküldü, su yalıtımı yapıldı.','Dükkân ve giriş katının betonu bitti.','İlk konut katının kolon ve döşemesi döküldü.','Beton numuneleri laboratuvarda, sonraki katın demiri bağlanıyor.','Binanın yarısı yükseldi. Kalıp ve dikmeler son katta duruyor.','Alt katlarda kalıplar söküldü, taşıyıcı sistem görünüyor.','Kaba inşaat bitti, bina son yüksekliğine ulaştı.','İskele kuruldu, tuğla duvarlar örüldü.','Pencereler takıldı, cephe kaplaması tamamlandı.','Mutfak, banyo, zemin ve perdeler yerleşiyor.','İskân alındı. Işıklar yandı, anahtarlar teslim edildi.'];
-const GORSEL=p=>`gorsel/${p.id}.webp`,ASG=b=>`gorsel/asama${b}.webp`;
+const ASG=b=>`gorsel/asama${b}.webp`,GORSEL=p=>p.f?esc(p.f):p.g?`gorsel/${esc(p.g)}.webp`:ASG(bittiMi(p));
 
 let suz='hepsi';
 function siteCiz(){
- const bit=PROJE.filter(p=>bittiMi(p)>=12);
- $('sayilar').innerHTML=[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',PROJE.length-bit.length],['Yetki belgesi','E grubu']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ const bit=D.proje.filter(p=>bittiMi(p)>=12);
+ $('sayilar').innerHTML=[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',D.proje.length-bit.length],['Yetki belgesi','E grubu']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
- $('liste').innerHTML=PROJE.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><figure><img src="${GORSEL(p)}" alt="${p.ad}" loading="lazy"></figure><div class="alt"><h3>${p.ad}</h3><span style="color:var(--gold2)">${b>=12?`Teslim edildi, ${p.tes}`:`${ASAMA[b-1]} bitti`}</span></div><p class="soft">${D.konum[p.id]?esc(D.konum[p.id].a):p.mah}<br>${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}${b>=12?'':`, hedef teslim ${p.tes}`}</p></a>`}).join('')}
+ $('liste').innerHTML=D.proje.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><figure><img src="${GORSEL(p)}" alt="${esc(p.ad)}" loading="lazy"></figure><div class="alt"><h3>${esc(p.ad)}</h3><span style="color:var(--gold2)">${b>=12?`Teslim edildi${p.tes?', '+esc(p.tes):''}`:`${ASAMA[b-1]} bitti`}</span></div><p class="soft">${D.konum[p.id]?esc(D.konum[p.id].a):esc(p.mah)+' Mahallesi, Güngören'}<br>${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}${b>=12?'':`${p.tes?`, hedef teslim ${esc(p.tes)}`:''}`}</p></a>`}).join('')}
 const cubuk=b=>`<div class="cub" role="img" aria-label="12 aşamanın ${b} tanesi bitti">${ASAMA.map((_,i)=>`<i class="${i<b?'v':''}"></i>`).join('')}</div>`;
 const asamalar=b=>ASAMA.map((a,i)=>`<li class="${i<b?'v':i===b?'s':''}"><i></i><span>${a}${i===b?' (sırada)':''}</span></li>`).join('');
 const plan=`<svg viewBox="0 0 520 370" role="img" aria-label="Örnek 1+1 daire planı"><g fill="var(--bg2)" stroke="var(--ink)" stroke-width="8"><path d="M10 10h500v350H10z"/></g><g fill="none" stroke="var(--ink)" stroke-width="5"><path d="M300 10v90M300 150v60h-55M10 210h180M190 210v45M190 305v55M300 210h210M390 210v55M390 315v45M300 100"/></g><g stroke="var(--gold)" stroke-width="8"><path d="M70 10h150M350 10h110M50 360h90M410 360h70"/></g><g fill="var(--ink)" font-size="19" font-weight="700" text-anchor="middle"><text x="152" y="100">Salon</text><text x="405" y="100">Yatak odası</text><text x="100" y="280">Mutfak</text><text x="290" y="285">Antre</text><text x="450" y="280">Banyo</text></g><g fill="var(--soft)" font-size="17" text-anchor="middle"><text x="152" y="124">24 m²</text><text x="405" y="124">15 m²</text><text x="100" y="304">11 m²</text><text x="290" y="309">8 m²</text><text x="450" y="304">5 m²</text></g></svg>`;
-function projeCiz(id){const p=PROJE.find(x=>x.id===id)||PROJE[0],b=bittiMi(p);
- $('proje').innerHTML=`<div class="ust"><div class="res"><img src="${GORSEL(p)}" alt="${p.ad}"></div><div class="in"><div class="soz"><h1>${p.ad}</h1><p style="font-size:18px">${b>=12?'Teslim edildi, iskânı alındı.':`${ASAMA[b-1]} bitti, sırada ${ASAMA[b].toLocaleLowerCase('tr')} var.`}</p><dl class="bilgi"><div><dt>Mahalle</dt><dd>${p.mah}, Güngören</dd></div><div><dt>Bağımsız bölüm</dt><dd>${p.daire} daire${p.dukkan?`, ${p.dukkan} dükkân`:''}</dd></div><div><dt>Başlangıç</dt><dd>${p.bas}</dd></div><div><dt>${b>=12?'Teslim':'Hedef teslim'}</dt><dd>${p.tes}</dd></div></dl></div></div></div>
- <section class="dar" style="padding-top:44px"><div class="in iki-s"><div><h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>${konumBolumu(p)}`;
+function projeCiz(id){const p=D.proje.find(x=>x.id===id)||D.proje.find(x=>x.id==='cinar'),b=bittiMi(p);
+ $('proje').innerHTML=`<div class="ust"><div class="res"><img src="${GORSEL(p)}" alt="${esc(p.ad)}"></div><div class="in"><div class="soz"><h1>${esc(p.ad)}</h1><p style="font-size:18px">${b>=12?'Teslim edildi, iskânı alındı.':`${ASAMA[b-1]} bitti, sırada ${ASAMA[b].toLocaleLowerCase('tr')} var.`}</p><dl class="bilgi"><div><dt>Mahalle</dt><dd>${esc(p.mah)}, Güngören</dd></div><div><dt>Bağımsız bölüm</dt><dd>${p.daire} daire${p.dukkan?`, ${p.dukkan} dükkân`:''}</dd></div><div><dt>Başlangıç</dt><dd>${esc(p.bas)||'Belirtilmedi'}</dd></div><div><dt>${b>=12?'Teslim':'Hedef teslim'}</dt><dd>${esc(p.tes)||'Belirtilmedi'}</dd></div></dl></div></div></div>
+ <section class="dar" style="padding-top:44px"><div class="in iki-s"><div>${p.g&&!p.n?`<h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}`:`<h2>Proje hakkında</h2><p class="soft" style="margin-top:14px;font-size:18px;max-width:36em;white-space:pre-line;overflow-wrap:anywhere">${esc(p.n||NOT[b-1])}</p>`}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>${konumBolumu(p)}`;
  const k=D.konum[p.id];if(k)haritaKur($('p-harita'),{pin:k,ad:p.ad})}
 const konumBolumu=p=>{const k=D.konum[p.id];return k?`<section class="dar"><div class="in konum"><h2 style="font-size:clamp(26px,2.8vw,34px)">Konum</h2><div class="harita" id="p-harita"></div><div class="row"><p class="adr">${esc(k.a)}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${k.e},${k.b}">Yol tarifi al</a></div></div></section>`:''};
-function malikCiz(){const b=D.bitti;
+function malikCiz(){const b=D.bitti,bp=D.proje.find(p=>p.id==='cinar');document.querySelectorAll('[data-bina]').forEach(e=>e.textContent=bp.ad);$('m-tes').textContent=bp.tes||'Belirtilmedi';$('k-mah').textContent=bp.mah;
  $('m-bas').textContent=b>=12?'Eviniz hazır':`${ASAMA[b-1]} bitti`;
  $('m-alt').textContent=`12 aşamanın ${b} tanesi tamamlandı.`;
  $('m-sira').textContent=ASAMA[b]||'Anahtar teslimi yapıldı';
- $('m-res').innerHTML=`<img src="${ASG(b)}" alt="Çınar Apartmanı, ${ASAMA[b-1]} aşaması">`;$('m-cub').innerHTML=cubuk(b);$('m-asama').innerHTML=asamalar(b);
+ $('m-res').innerHTML=`<img src="${ASG(b)}" alt="${ASAMA[b-1]} aşaması">`;$('m-cub').innerHTML=cubuk(b);$('m-asama').innerHTML=asamalar(b);
  $('m-akis').innerHTML=D.kayit.map(k=>`<li><figure>${k.f?`<img src="${esc(k.f)}" alt="Şantiyeden fotoğraf">`:k.g?`<img src="gorsel/${esc(k.g)}.webp" alt="${ASAMA[k.a-1]} aşaması" loading="lazy">`:''}</figure><div class="row"><h3>${ASAMA[k.a-1]}</h3>${k.y?'<span class="yeni">Yeni</span>':''}<span class="small soft">${esc(k.t)}</span></div><p>${esc(k.n)}</p></li>`).join('').replaceAll('<figure></figure>','');
  $('m-mesaj').innerHTML=D.soru.map(q=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}</li>`).join('')}
 function santiyeCiz(){
@@ -219,7 +230,7 @@ function santiyeCiz(){
  const bek=D.soru.map((q,i)=>[q,i]).filter(([q])=>!q.c);
  $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>Daire 7:</strong> ${esc(q.m)}</p><form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
  $('k-bas').innerHTML=D.bas.map(x=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}</span></li>`).join('');
- $('k-yer').innerHTML=PROJE.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${p.ad}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${p.ad}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></li>`}).join('');
+ $('k-yer').innerHTML=D.proje.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${esc(p.ad)}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><div class="row dug"><button type="button" class="btn s" data-duz="${p.id}" aria-label="${esc(p.ad)}: düzenle">Düzenle</button><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${esc(p.ad)}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></div></li>`}).join('');
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
 function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||'Örnek Yapı');const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n;$('rozet').textContent=n}
 function ciz(){ortak();siteCiz();malikCiz();santiyeCiz()}
@@ -293,8 +304,8 @@ async function haritaKur(kap,{pin,ad,sec}){kap.innerHTML='<p class="soft" style=
 /* yönetici: projenin konumunu seç */
 let yerP,yerK,yerH;
 const hata=m=>{$('h-hata').textContent=m||'';$('h-hata').hidden=!m};
-$('k-yer').addEventListener('click',async e=>{const id=e.target.dataset.yer;if(!id)return;yerP=PROJE.find(p=>p.id===id);yerK=D.konum[id]&&{...D.konum[id]};
- $('h-bas').textContent=yerP.ad+' nerede?';$('h-adres').value=yerK?.a||'';$('h-ara').value='';$('h-oneri').hidden=true;$('h-sil').hidden=!yerK;hata();$('bildir').hidden=true;$('h-pencere').showModal();$('h-pencere').scrollTop=0;
+$('k-yer').addEventListener('click',async e=>{const id=e.target.dataset.yer;if(!id)return;yerP=D.proje.find(p=>p.id===id);yerK=D.konum[id]&&{...D.konum[id]};
+ $('h-bas').textContent=yerP.ad+' nerede?';$('h-adres').value=yerK?.a||'';$('h-ara').value='';$('h-oneri').hidden=true;$('h-sil').hidden=!yerK;hata();$('h-pencere').showModal();$('h-pencere').scrollTop=0;
  yerH=null;const hh=await haritaKur($('h-harita'),{pin:yerK,sec:(k,a)=>{yerK=k;if(a)$('h-adres').value=a;hata()}});if(yerP.id===id)yerH=hh});
 const sade=m=>m.toLocaleLowerCase('tr').replace(/[ıİ]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 $('h-ara').addEventListener('input',()=>{const m=$('h-ara').value.trim(),k=$('h-oneri');hata();k.hidden=true;if(!yerH||m.length<2)return;
@@ -316,9 +327,29 @@ $('h-sil').addEventListener('click',()=>yerYaz(null,yerP.ad+' konumu kaldırıld
 let foto='';
 const FOTO0=$('foto-on').innerHTML;
 const fotoTemizle=()=>{foto='';$('k-foto').value='';$('foto-on').innerHTML=FOTO0};
-$('k-foto').addEventListener('change',e=>{const d=e.target.files[0];if(!d)return;const u=URL.createObjectURL(d),im=new Image();
- im.onload=()=>{const o=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*o;c.height=im.height*o;c.getContext('2d').drawImage(im,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.72);URL.revokeObjectURL(u);$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`};
- im.onerror=()=>{URL.revokeObjectURL(u);fotoTemizle();bildir('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')};im.src=u});
+const kucult=d=>new Promise((ok,no)=>{const u=URL.createObjectURL(d),im=new Image();
+ im.onload=()=>{const o=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*o;c.height=im.height*o;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};
+ im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
+$('k-foto').addEventListener('change',async e=>{const d=e.target.files[0];if(!d)return;
+ try{foto=await kucult(d);$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`}catch{fotoTemizle();bildir('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}});
+
+/* yönetici: proje ekle, düzenle, sil */
+let pjP,pjF;
+$('p-asama').innerHTML=ASAMA.map((a,i)=>`<option value="${i+1}">${a}</option>`).join('');
+const pjResim=()=>{$('p-resim').src=pjF||(pjP?.g?`gorsel/${pjP.g}.webp`:ASG(+$('p-asama').value))};
+function pjAc(p){pjP=p;pjF=p?.f||'';$('p-bas').textContent=p?p.ad:'Yeni proje';$('p-ad').value=p?.ad||'';$('p-mah').value=p?.mah||'Haznedar';$('p-asama').value=p?bittiMi(p):1;$('p-daire').value=p?.daire||'';$('p-dukkan').value=p?.dukkan||'';$('p-basl').value=p?.bas||'';$('p-tes').value=p?.tes||'';$('p-not').value=p?.n||'';$('p-foto').value='';
+ $('p-foto-not').textContent='Görsel seçmezseniz aşamaya uygun örnek görsel kullanılır.';$('p-foto-not').hidden=!!(p?.g||p?.f);$('p-kaydet').textContent=p?'Kaydet':'Kaydet ve konumu seç';$('p-sil').hidden=!p||p.id==='cinar';pjResim();$('bildir').hidden=true;$('p-pencere').showModal();$('p-pencere').scrollTop=0}
+$('p-yeni').addEventListener('click',()=>pjAc(null));
+$('k-yer').addEventListener('click',e=>{const id=e.target.dataset.duz;if(id)pjAc(D.proje.find(p=>p.id===id))});
+$('p-asama').addEventListener('change',pjResim);
+$('p-foto').addEventListener('change',async e=>{const d=e.target.files[0];if(!d)return;const n=$('p-foto-not');try{pjF=await kucult(d);n.hidden=true;pjResim()}catch{e.target.value='';n.textContent='Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.';n.hidden=false}});
+$('p-vazgec').addEventListener('click',()=>$('p-pencere').close());
+$('f-proje').addEventListener('submit',e=>{e.preventDefault();const ad=$('p-ad').value.trim();if(!ad){$('p-ad').value='';$('p-ad').reportValidity();return}
+ const v={...pjP,id:pjP?.id||'p'+Date.now().toString(36),ad,mah:$('p-mah').value,bitti:+$('p-asama').value,daire:+$('p-daire').value,dukkan:+$('p-dukkan').value||0,bas:$('p-basl').value.trim(),tes:$('p-tes').value.trim(),n:$('p-not').value.trim(),f:pjF};
+ if(v.id==='cinar')D.bitti=v.bitti;D.proje=pjP?D.proje.map(p=>p.id===v.id?v:p):[v,...D.proje];const tamam=sakla();suz='hepsi';ciz();$('p-pencere').close();
+ bildir(tamam?ad+(pjP?' güncellendi.':' eklendi.'):'Proje görünüyor, ama telefonun hafızası dolduğu için sayfa kapanınca silinir.','Sayfada gör',()=>location.hash='proje-'+v.id);
+ if(!pjP)$('k-yer').querySelector(`[data-yer="${v.id}"]`).click()});
+$('p-sil').addEventListener('click',()=>{const eski=D.proje,ek=D.konum,p=pjP;D.proje=eski.filter(x=>x.id!==p.id);D.konum={...ek,[p.id]:null};sakla();ciz();$('p-pencere').close();bildir(p.ad+' silindi.','Geri al',()=>{D.proje=eski;D.konum=ek;sakla();ciz()})});
 $('f-kayit').addEventListener('focusin',()=>$('bildir').hidden=true);
 $('f-kayit').addEventListener('submit',e=>{e.preventDefault();const once=D.bitti,a=+$('k-asama').value;
  D.kayit.forEach(k=>delete k.y);const yeni={t:bugun(),a,n:$('k-not').value.trim(),f:foto,y:1};if(!yeni.n)return $('k-not').focus();
