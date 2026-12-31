@@ -30,7 +30,7 @@ Gerçek üründe bütün ülkede sokak gösteren bir harita hizmeti bağlanmalı
 
 ## Daire sahibi girişi
 
-Giriş vitrinde gösterilmez, adresi `#malik`. Yönetici panelindeki **Giriş kodları** her daireye 8 haneli ayrı kod verir; kod yalnızca o projeyi ve o dairenin sorularını açar.
+Giriş ana sayfanın en altındaki küçük bağlantıdan veya kodla gönderilen mesajdaki `#giris` adresinden açılır. Adres, vitrin ayarlarındaki **Site adresi** ile kurulur. Yönetici panelindeki **Giriş kodları** her daireye 8 haneli ayrı kod verir; kod yalnızca o projeyi ve o dairenin sorularını açar.
 Demoda kodlar tarayıcıda saklanır ve denetim de orada yapılır, yani gerçek bir güvenlik sağlamaz. Gerçek üründe kod denetimi, deneme sınırı ve yönetici şifresi sunucuda olmalı.
 
 ## Sınırlar

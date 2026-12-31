@@ -141,7 +141,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <label>Daire sayısı<input id="b-daire" type="number" min="1" max="500" inputmode="numeric"></label>
 <button class="btn r">Ücretsiz keşif iste</button><p class="small soft">Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
 
-<footer><div class="in"><div style="margin-right:auto"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft small" style="max-width:34em">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div><p class="soft" id="v-iletisim" style="white-space:pre-line;overflow-wrap:anywhere"></p></div></footer>
+<footer><div class="in"><div style="margin-right:auto"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft small" style="max-width:34em">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div><p class="soft" id="v-iletisim" style="white-space:pre-line;overflow-wrap:anywhere"></p><a class="soft" id="v-giris" href="#giris" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Daire sahibi girişi</a></div></footer>
 </main>
 
 <main id="v-proje" hidden><header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a><a class="btn s" href="#projeler" data-git>Tüm projeler</a></div></header><div id="proje"></div></main>
@@ -189,7 +189,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <fieldset><legend>Projelerin sırası</legend><p class="small soft">İşaretini kaldırdığınız proje vitrinde görünmez.</p><ul id="w-sira"></ul></fieldset>
 <fieldset><legend>Görünen bölümler</legend><div id="w-bol"></div></fieldset>
 <fieldset><legend>Sık sorulan sorular</legend><ul id="w-sss"></ul><button type="button" class="btn s" id="w-sssek" style="justify-self:start">Soru ekle</button></fieldset>
-<fieldset><legend>İletişim ve belge</legend><div class="iki"><label>Telefon<input id="w-tel" type="tel" maxlength="24"></label><label>E-posta<input id="w-posta" type="email" maxlength="60"></label></div><label>Adres<input id="w-adres" maxlength="140"></label><div class="iki"><label>Yetki belgesi grubu<input id="w-grup" maxlength="12"></label><label>Belge numarası<input id="w-no" maxlength="24"></label></div></fieldset>
+<fieldset><legend>İletişim ve belge</legend><div class="iki"><label>Telefon<input id="w-tel" type="tel" maxlength="24"></label><label>E-posta<input id="w-posta" type="email" maxlength="60"></label></div><label>Adres<input id="w-adres" maxlength="140"></label><label>Site adresi<input id="w-site" inputmode="url" autocapitalize="off" maxlength="80" placeholder="firmaadi.com"></label><p class="small soft">Daire sahiplerine giden mesajdaki giriş bağlantısında kullanılır.</p><div class="iki"><label>Yetki belgesi grubu<input id="w-grup" maxlength="12"></label><label>Belge numarası<input id="w-no" maxlength="24"></label></div></fieldset>
 <div class="row son"><button class="btn r">Kaydet</button><button type="button" class="btn" id="w-vazgec">Vazgeç</button></div></form></dialog>
 
 <dialog id="buyuk" aria-label="Fotoğraf"><img id="buyuk-img" alt=""><div class="row"><button type="button" class="btn s" id="buyuk-geri">Önceki</button><span class="soft" id="buyuk-say"></span><button type="button" class="btn s" id="buyuk-ileri">Sonraki</button><button type="button" class="btn s" id="buyuk-kapat">Kapat</button></div></dialog>
@@ -221,7 +221,7 @@ const ANAHTAR='donusum-demo-2';
 /* örnek projelerin ilk görselleri */
 const EK={cinar:['kat6','kat5','kat4'],yonca:['asama8'],defne:['asama12','acilis'],mercan:['acilis'],zeytin:['kat5','kat4'],ladin:['acilis','asama12']};
 const ornekGal=id=>EK[id]?[id,...EK[id]].map(x=>`gorsel/${x}.webp`):[];
-const VIT=()=>({bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Merkez: Güngören, İstanbul',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
+const VIT=()=>({bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Merkez: Güngören, İstanbul',site:'ornekyapi.example',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
  sss:[{s:'Yetki belgeniz var mı?',c:"Evet. Belge grubumuz ve numaramız sayfanın en altında yazıyor. e-Devlet'teki Müteahhit Bilgileri Sorgulama hizmetinden kontrol edebilirsiniz."},{s:'Bitirdiğiniz binaları görebilir miyiz?',c:'Evet. Tamamlanan her projenin yeri, daire sayısı ve teslim tarihi bu sitede yazıyor. Binaları birlikte gezebiliriz.'},{s:'İnşaat gecikirse ne olur?',c:'Teslim tarihi ve gecikme tazminatı sözleşmede yer alır. Gecikme olursa nedenini daire sahibi ekranında da yazarız.'},{s:'Teminat veriyor musunuz?',c:'Teminatın türü ve tutarı bina bazında belirlenir, sözleşmeye eklenir.'}]});
 const BOLUM=[['haritada','Nerelerdeyiz haritası'],['yuksel','İnşaat takibi'],['surec','Süreç adımları'],['sorular','Sık sorulan sorular'],['basvuru','Keşif formu']];
 const ilk=()=>({firma:'Örnek Yapı',kod:{},oturum:'',vit:VIT(),proje:ORNEK.map(p=>({...p,gal:ornekGal(p.id)})),
@@ -324,7 +324,7 @@ $('y-kaydir').addEventListener('input',yukselt);yukselt();
 
 const EKRAN=['site','proje','malik','santiye'];let simdi='';
 function git(){const h=location.hash.slice(1),pr=h.startsWith('proje-');
- const v=pr?'proje':h.startsWith('malik')?'malik':EKRAN.includes(h)?h:'site';
+ const v=pr?'proje':h==='giris'||h.startsWith('malik')?'malik':EKRAN.includes(h)?h:'site';
  if(pr)projeCiz(h.slice(6));
  if(v!=='malik'&&onz){onz=null;malikCiz()}
  EKRAN.forEach(e=>$('v-'+e).hidden=e!==v);
@@ -464,7 +464,7 @@ let vT,vS;
 const vSira=()=>$('w-sira').innerHTML=vS.map((p,i)=>`<li><label class="onay"><input type="checkbox" data-gor="${esc(p.id)}"${vT.gizli.includes(p.id)?'':' checked'}>${esc(p.ad)}</label><button type="button" data-yon="-1" data-i="${i}" aria-label="${esc(p.ad)}: yukarı al"${i?'':' disabled'}>↑</button><button type="button" data-yon="1" data-i="${i}" aria-label="${esc(p.ad)}: aşağı al"${i<vS.length-1?'':' disabled'}>↓</button></li>`).join('');
 const vSss=()=>$('w-sss').innerHTML=vT.sss.map((q,i)=>`<li><label>Soru<input data-s="${i}" maxlength="120" value="${esc(q.s)}"></label><label>Cevap<textarea data-c="${i}" maxlength="600">${esc(q.c)}</textarea></label><button type="button" class="btn s" data-at="${i}">Soruyu çıkar</button></li>`).join('');
 const vGor=m=>{$('w-gor').src=vT.gor||'gorsel/acilis.webp';$('w-eski').hidden=!vT.gor;$('w-not').textContent=m||''};
-$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','grup','no'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
+$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
 $('w-sira').addEventListener('click',e=>{const b=e.target.closest('[data-yon]');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.yon;[vS[i],vS[j]]=[vS[j],vS[i]];vSira();const l=$('w-sira').querySelectorAll(`[data-i="${j}"]`);(l[b.dataset.yon==='1'?1:0].disabled?l[b.dataset.yon==='1'?0:1]:l[b.dataset.yon==='1'?1:0]).focus()});
 $('w-sira').addEventListener('change',e=>{const id=e.target.dataset.gor;vT.gizli=vT.gizli.filter(x=>x!==id);if(!e.target.checked)vT.gizli.push(id)});
 $('w-sss').addEventListener('input',e=>{const{s,c}=e.target.dataset;if(s)vT.sss[+s].s=e.target.value;if(c)vT.sss[+c].c=e.target.value});
@@ -473,8 +473,8 @@ $('w-sssek').addEventListener('click',()=>{vT.sss.push({s:'',c:''});vSss();$('w-
 $('w-foto').addEventListener('change',async e=>{const d=e.target.files[0],h=vT;if(!d)return;try{h.gor=await kucult(d,1600,.72);if(h===vT)vGor()}catch{vGor('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}e.target.value=''});
 $('w-eski').addEventListener('click',()=>{vT.gor='';vGor()});$('w-vazgec').addEventListener('click',()=>$('w-pencere').close());
 $('f-vitrin').addEventListener('submit',e=>{e.preventDefault();const bas=$('w-bas').value.trim();if(!bas){$('w-bas').value='';return $('w-bas').reportValidity()}
- const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','grup','no'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
- D.vit=vT;D.proje=vS;const tamam=sakla();ciz();$('w-pencere').close();if(tamam)bildir('Vitrin güncellendi.','Vitrini gör',()=>location.hash='site');else{Object.assign(D,eski);sakla();ciz();bildir('Kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden deneyin.')}});
+ const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','site','grup','no'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
+ vT.site=vT.site.replace(/^https?:\/\//i,'').replace(/[\s#?].*$/,'').replace(/\/+$/,'');D.vit=vT;D.proje=vS;const tamam=sakla();ciz();$('w-pencere').close();if(tamam)bildir('Vitrin güncellendi.','Vitrini gör',()=>location.hash='site');else{Object.assign(D,eski);sakla();ciz();bildir('Kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden deneyin.')}});
 
 /* proje fotoğrafını büyüt */
 const buyut=i=>{bN=(i+bG.length)%bG.length;$('buyuk-img').src=bG[bN];$('buyuk-img').alt=`${bAd}, fotoğraf ${bN+1}`;$('buyuk-say').textContent=`${bN+1} / ${bG.length}`};
@@ -491,14 +491,15 @@ $('f-giris').addEventListener('submit',e=>{e.preventDefault();const k=$('g-kod')
 $('m-cikis').addEventListener('click',()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';D.oturum='';sakla();malikCiz();$('g-kod').focus()});
 /* yönetici: giriş kodları */
 let kP;
+const girisAdresi=()=>D.vit.site?`https://${D.vit.site}/#giris`:'sitemizin en altındaki Daire sahibi girişi.';
 const kodCiz=()=>{const o=kodlar(kP);$('kod-liste').innerHTML=Array.from({length:kP.daire||1},(_,i)=>i+1).map(d=>`<li><div><span class="small soft">Daire ${d}</span><b>${kodYaz(o[d])}</b></div><button type="button" class="btn s" data-kopya="${d}" aria-label="Daire ${d}: mesajı kopyala">Mesajı kopyala</button><button type="button" class="btn s" data-yenile="${d}" aria-label="Daire ${d}: kodu yenile">Yenile</button></li>`).join('')};
 async function kopyala(m){try{await navigator.clipboard.writeText(m);return true}catch{}
  const a=document.createElement('textarea');a.value=m;$('kod-pencere').append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}
 $('k-yer').addEventListener('click',e=>{const{kod,on}=e.target.dataset;if(on)onizle(on);if(kod){kP=bul(kod);kodCiz();const tamam=sakla();$('kod-baslik').textContent=kP.ad+' giriş kodları';$('kod-durum').textContent=tamam?'':'Kodlar kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden açın.';$('bildir').hidden=true;$('kod-pencere').showModal();$('kod-pencere').scrollTop=0}});
 $('kod-liste').addEventListener('click',async e=>{const{kopya,yenile}=e.target.dataset;
- if(kopya){const m=`Sayın daire sahibi, ${kP.ad} daire ${kopya} için giriş kodunuz: ${kodYaz(D.kod[kP.id][kopya])}. Bu kodla binanızın inşaatını takip edebilirsiniz. Kodu başkasıyla paylaşmayın.`;$('kod-durum').textContent=await kopyala(m)?`Daire ${kopya} mesajı kopyalandı.`:m;e.target.focus()}
+ if(kopya){const m=`Sayın daire sahibi, ${kP.ad} daire ${kopya} için giriş kodunuz: ${kodYaz(D.kod[kP.id][kopya])}. Kodu buraya yazın: ${girisAdresi()} Kodu başkasıyla paylaşmayın.`;$('kod-durum').textContent=await kopyala(m)?`Daire ${kopya} mesajı kopyalandı.`:m;e.target.focus()}
  if(yenile){D.kod[kP.id][yenile]=yeniKod();const tamam=sakla();kodCiz();malikCiz();$('kod-durum').textContent=tamam?`Daire ${yenile} için yeni kod hazır. Eski kod artık çalışmaz.`:'Yeni kod kaydedilemedi, telefonun hafızası doldu.';$('kod-liste').querySelector(`[data-yenile="${yenile}"]`).focus()}});
-$('kod-kapat').addEventListener('click',()=>$('kod-pencere').close());$('kod-giris').addEventListener('click',()=>{$('kod-pencere').close();location.hash='malik'});
+$('kod-kapat').addEventListener('click',()=>$('kod-pencere').close());$('kod-giris').addEventListener('click',()=>{$('kod-pencere').close();location.hash='giris'});
 $('gecis').addEventListener('click',()=>$('bildir').hidden=true);
 addEventListener('hashchange',git);
 ciz();git();
