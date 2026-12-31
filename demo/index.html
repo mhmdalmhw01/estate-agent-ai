@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Kentsel dönüşüm demosu</title>
 <meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve yönetici paneli. Panelden her projenin konumu haritada işaretlenir. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Koyu ve altın renkli tasarım, akşam ışığında yeni bir bina ve kaydırınca kat kat yükselen inşaat gösterir. İnşaat takip paneli, müteahhit web sitesi örneği.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0d0f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&display=swap">
 <style>
@@ -91,6 +91,12 @@ main>section.dar,#proje>section.dar{padding-block:44px 72px}.iki-s{display:grid;
 .harita .kay{position:absolute;left:0;bottom:0;background:#0c0d0fd9;color:var(--soft);font-size:12px;padding:3px 10px;border-radius:0 8px 0 0}
 .konum{display:grid;gap:18px}.konum .row{justify-content:space-between;gap:16px 28px}.konum .adr{font-size:19px;overflow-wrap:anywhere;flex:1 1 240px}
 .yer li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.yer li>div{flex:1 1 200px;overflow-wrap:anywhere}.yer{margin-top:14px}.yer li>.dug{flex:0 1 auto;gap:8px}
+.geri{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:6px 16px;border:1px solid #6b665c;border-radius:22px;background:#0c0d0f66;font-weight:600;font-size:15px;cursor:pointer;flex:none}.geri:hover{border-color:var(--gold)}
+#v-malik header .in,#v-santiye header .in,#v-proje header .in{gap:14px}dialog>.geri{margin-bottom:16px}#v-don{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;background:#0c0d0fe6;border-color:var(--gold)}
+@media(max-width:520px){main .geri span{display:none}main .geri{padding:0}#v-malik .logo img,#v-santiye .logo img,#v-proje .logo img{height:34px}}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}#gecis{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.sunucu [data-demo]{display:none!important}.sunucu:not(.yon) #gecis{display:none}.sunucu:not(.yon) body{padding-bottom:0}
+#kvkk-metin{white-space:pre-line;overflow-wrap:anywhere;margin-block:14px 20px}.bag{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit;font-size:inherit}
 #m-giris,#y-giris{display:grid;place-items:center;min-height:calc(100dvh - 150px);padding:40px 16px}#m-giris form,#y-giris form{width:min(420px,100%);display:grid;gap:18px}#g-kod{font-size:26px;letter-spacing:.12em;text-align:center;font-variant-numeric:tabular-nums}#g-hata,#y-hata,#y-dhata{color:var(--gold2)}#m-ic>section{padding-top:clamp(44px,6vw,72px)}
 #kod-liste li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#kod-liste li>div{flex:1 1 130px}#kod-liste b{display:block;font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}#kod-durum{overflow-wrap:anywhere;user-select:text}#kod-durum:empty{display:none}
 #liste a:last-child:nth-child(odd){grid-column:1/-1}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}.gal li{display:grid;gap:6px;align-content:start}.gal img{width:100%;height:96px;object-fit:cover;border-radius:10px}.gal .iki{gap:6px}.gal .btn{min-height:44px;padding:4px 6px;font-size:14px;border-radius:10px}.gal strong{display:grid;place-items:center;font-size:14px;color:var(--gold2)}
@@ -108,6 +114,21 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 #h-bul{position:relative}#h-oneri{position:absolute;z-index:2;inset:100% 0 auto;margin-top:4px;background:var(--bg3);border:1px solid #6b6e73;border-radius:10px;overflow:auto;max-height:240px}#h-oneri button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer}#h-oneri button:hover,#h-oneri button:focus-visible{background:#33373d;outline-offset:-2px}
 #h-hata{color:#ffb4a2}
 #bildir{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:10;width:min(480px,100% - 28px);background:var(--ink);color:#0c0d0f;border-radius:14px;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px #000a}#bildir button{border:0;background:none;font-weight:600;text-decoration:underline;min-height:44px;cursor:pointer;white-space:nowrap}
+/* hareketler. "ef" sınıfı yalnızca cihaz hareketi azaltmayı istemiyorsa eklenir */
+.gz{opacity:0}@media print{.gz{opacity:1}}.ke{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.12em .16em;margin-block:-.12em -.16em}.ke>span{display:inline-block}
+.serit{overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(18px,2.4vw,30px);white-space:nowrap}.serit div{display:inline-flex;align-items:center;will-change:transform;font:600 clamp(24px,3.4vw,46px)/1.2 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.03em;color:#cfc9be}.serit i{width:.34em;height:.34em;background:var(--gold);margin-inline:.75em;flex:none}
+#surec li:before{content:"";height:2px;background:var(--gold);margin-bottom:14px;transform-origin:0 50%}
+#liste figure{position:relative}#liste .alt h3{transition:color .3s}
+summary:after{transition:transform .35s}
+.ef .btn,.ef .geri,.ef .sec button,.ef #gecis a{transition:background .3s,border-color .3s,color .3s,scale .3s cubic-bezier(.2,.75,.1,1),box-shadow .3s}.ef .btn:active,.ef .geri:active,.ef .sec button:active,.ef #gecis a:active{scale:.96}
+.ef details{interpolate-size:allow-keywords}.ef details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.75,.1,1),content-visibility .4s allow-discrete}.ef details[open]::details-content{height:auto}
+.ef body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(38% 34% at 22% 28%,#d6b26c1c,transparent),radial-gradient(40% 38% at 80% 74%,#4f74a01f,transparent);animation:isik 36s ease-in-out infinite alternate}@keyframes isik{to{transform:translate(9%,-7%) scale(1.12)}}
+.ef dialog[open]{animation:pencere .45s cubic-bezier(.2,.75,.1,1)}.ef dialog[open]::backdrop{animation:perde .3s}@keyframes pencere{from{opacity:0;translate:0 34px}}@keyframes perde{from{opacity:0}}
+.ef #bildir,.ef #v-don{animation:pencere .4s cubic-bezier(.2,.75,.1,1)}.ef #rozet{animation:rozet .5s cubic-bezier(.2,.75,.1,1)}@keyframes rozet{from{scale:0}}
+@media(hover:hover){.ef .btn:hover{scale:1.03}.ef .btn.r{position:relative;overflow:hidden}.ef .btn.r:hover{box-shadow:0 8px 30px #d6b26c4d}.ef .btn.r:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff80 50%,transparent 65%);translate:-110%}.ef .btn.r:hover:after{translate:110%;transition:translate .7s}
+.ef #liste figure:after{content:"";position:absolute;inset:0;background:radial-gradient(260px at var(--x,50%) var(--y,50%),#f3d9a04d,transparent);opacity:0;transition:opacity .35s;pointer-events:none}.ef #liste a:hover figure:after{opacity:1}.ef #liste a:hover img{transform:scale(1.06)}.ef #liste a:hover h3{color:var(--gold2)}
+.ef .foto img,.ef .akis img{transition:transform .7s cubic-bezier(.2,.75,.1,1)}.ef .foto button:hover img,.ef .akis li:hover img{transform:scale(1.04)}
+.ef header nav a{background:linear-gradient(var(--gold),var(--gold)) 0 80%/0 1px no-repeat;transition:background-size .35s,color .3s}.ef header nav a:hover{background-size:100% 1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -128,6 +149,8 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <section id="haritada" style="padding-top:0"><div class="in"><div class="bas"><h2>Nerelerdeyiz?</h2><p class="soft" id="t-ozet"></p></div><div class="harita" id="t-harita"></div></div></section>
 
+<div class="serit" id="v-serit" aria-hidden="true" hidden><div></div></div>
+
 <section id="yuksel"><div class="in"><div class="bas"><h2>Bir bina nasıl yükseliyor, kendiniz görün</h2></div><div class="kat"><div class="sahne" id="y-sahne"></div><div><output id="y-ad" for="y-kaydir"></output><p id="y-not"></p><input type="range" id="y-kaydir" min="1" max="12" value="6" aria-label="İnşaat aşaması"><p class="small soft">Aşamalar arasında gezmek için kaydırın.</p></div></div></div></section>
 
 <section id="surec"><div class="in"><div class="bas"><h2>İlk görüşmeden anahtara altı adım</h2></div><ol>
@@ -147,29 +170,29 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <label>Telefon<input id="b-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
 <div class="iki"><label>İl<select id="b-il"></select></label><label>İlçe<select id="b-ilce"></select></label></div>
 <label>Daire sayısı<input id="b-daire" type="number" min="1" max="500" inputmode="numeric"></label>
-<button class="btn r">Ücretsiz keşif iste</button><p class="small soft">Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
+<button class="btn r">Ücretsiz keşif iste</button><p class="small soft">Bilgileriniz yalnızca keşif için kullanılır. <button type="button" class="bag" data-kvkk>KVKK aydınlatma metni</button></p><p class="small soft" data-demo>Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
 
 <footer><div class="in"><div class="fg"><div><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft" id="v-slogan" style="max-width:24em"></p></div>
 <nav aria-label="Kurumsal"><h3>Kurumsal</h3><ul><li><a href="#hakkimizda" data-git>Hakkımızda</a></li><li><a href="#projeler" data-git>Projelerimiz</a></li><li><a href="#haritada" data-git>Nerelerdeyiz?</a></li><li><a href="#surec" data-git>Nasıl çalışıyoruz?</a></li></ul></nav>
 <nav aria-label="Daire sahipleri"><h3>Daire sahipleri</h3><ul><li><a href="#basvuru" data-git>Ücretsiz keşif iste</a></li><li><a href="#yuksel" data-git>İnşaat takibi</a></li><li><a href="#sorular" data-git>Sık sorulan sorular</a></li><li><a href="#giris" id="v-giris">Daire sahibi girişi</a></li></ul></nav>
 <div><h3>İletişim</h3><ul id="v-iletisim"></ul></div></div>
-<div class="falt"><p>© <span id="v-yil"></span> <span data-firma>Örnek Yapı</span></p><p id="v-belge"></p><p id="v-not" style="flex-basis:100%">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div></div></footer>
+<div class="falt"><p>© <span id="v-yil"></span> <span data-firma>Örnek Yapı</span></p><p id="v-belge"></p><button type="button" class="bag" data-kvkk>KVKK aydınlatma metni</button><p id="v-not" style="flex-basis:100%">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div></div></footer>
 </main>
 
-<main id="v-proje" hidden><header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a><a class="btn s" href="#projeler" data-git>Tüm projeler</a></div></header><div id="proje"></div></main>
+<main id="v-proje" hidden><header><div class="in"><button type="button" class="geri" data-geri aria-label="Geri"><b aria-hidden="true">←</b><span>Geri</span></button><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a><a class="btn s" href="#projeler" data-git>Projeler</a></div></header><div id="proje"></div></main>
 
 <main id="v-malik" hidden>
-<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="m-cikis" hidden>Çıkış yap</button></div></header>
+<header><div class="in"><button type="button" class="geri" data-geri aria-label="Geri"><b aria-hidden="true">←</b><span>Geri</span></button><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="m-cikis" hidden>Çıkış</button></div></header>
 <section id="m-giris"><form id="f-giris"><div><h1 style="font-size:clamp(32px,6vw,44px)">Daire sahibi girişi</h1><p class="soft" style="margin-top:12px">Firmanızın size verdiği 8 haneli kodu yazın. Yalnızca kendi binanızı görürsünüz.</p></div><label>Giriş kodu<input id="g-kod" required inputmode="numeric" autocomplete="off" placeholder="0000 0000"></label><p id="g-hata" role="alert"></p><button class="btn r">Giriş yap</button><p class="small soft">Kodunuz yoksa veya çalışmıyorsa firmanızı arayın.</p></form></section>
 <div id="m-ic" hidden>
 <div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd id="m-bina"></dd></div><div><dt>Daireniz</dt><dd id="m-daire"></dd></div><div><dt>Hedef teslim</dt><dd id="m-tes">Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
-<section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Yönetici panelinden gerçek fotoğraf eklenir. </p></div>
+<section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p data-demo class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Yönetici panelinden gerçek fotoğraf eklenir. </p></div>
 <div class="yan"><div><h2>Aşamalar</h2><ol class="asama" id="m-asama"></ol></div>
 <div><h2>Firmaya sorun</h2><ul class="mesaj" id="m-mesaj"></ul><form id="f-soru"><label>Sorunuz<textarea id="s-metin" required maxlength="400"></textarea></label><button class="btn">Soruyu gönder</button></form></div></div></div></section>
 </div></main>
 
 <main id="v-santiye" hidden>
-<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="y-cikis" hidden>Çıkış yap</button></div></header>
+<header><div class="in"><button type="button" class="geri" data-geri aria-label="Geri"><b aria-hidden="true">←</b><span>Geri</span></button><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><button type="button" class="btn s" id="y-cikis" hidden>Çıkış</button></div></header>
 <section id="y-giris"><form id="f-yonetici"><div><h1 id="y-bas" style="font-size:clamp(32px,6vw,44px)"></h1><p class="soft" id="y-acik" style="margin-top:12px"></p></div><label>Şifre<input id="y-sif" type="password" required maxlength="64" autocapitalize="off"></label><label id="y-tekrar">Şifre tekrar<input id="y-sif2" type="password" maxlength="64" autocapitalize="off" autocomplete="new-password"></label><label class="onay"><input type="checkbox" id="y-goster">Şifreyi göster</label><p id="y-hata" role="alert"></p><button class="btn r" id="y-gir"></button><div id="y-unut"><button type="button" class="btn s" id="y-sifirla">Şifremi unuttum</button><div id="y-onay" hidden style="margin-top:12px;display:grid;gap:12px"><p class="small soft">Demoda şifre geri alınamaz. Demoyu baştan başlatınca bu cihazdaki bütün projeler, fotoğraflar, kodlar ve şifre silinir.</p><button type="button" class="btn s" id="y-sil" style="justify-self:start">Hepsini sil ve baştan başla</button></div></div></form></section>
 <div id="y-ic" hidden>
 <section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Paylaştığınız kayıt, yalnızca seçtiğiniz projenin daire sahiplerine görünür.</p>
@@ -181,7 +204,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <div style="margin-top:56px"><div class="row" style="justify-content:space-between"><h2>Projeler</h2><button type="button" class="btn r s" id="p-yeni">Yeni proje ekle</button></div><ul class="yer" id="k-yer"></ul></div></div>
 <div class="yan"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
 <div><h2>Keşif isteyenler</h2><ul class="mesaj" id="k-bas"></ul></div>
-<div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div>
+<div><h2 id="a-bas">Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft" data-demo>Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" data-demo style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div>
 <div><h2>Yönetici şifresi</h2><form id="f-sifre" style="margin-top:16px"><label>Şimdiki şifre<input id="y-eski" type="password" required maxlength="64" autocomplete="current-password"></label><label>Yeni şifre<input id="y-yeni" type="password" required maxlength="64" autocomplete="new-password"></label><p id="y-dhata" class="small" role="status"></p><button class="btn s" style="justify-self:start">Şifreyi değiştir</button></form></div></div></div></section></div>
 </main>
 
@@ -198,10 +221,13 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <dialog id="kod-pencere" aria-labelledby="kod-baslik"><h2 id="kod-baslik"></h2><p class="soft" style="margin:10px 0 14px">Her dairenin kodu ayrıdır. Yalnızca kodu veya hazır mesajı kopyalayıp daire sahibine gönderin. Kodu yenilerseniz eskisi çalışmaz.</p><ul id="kod-liste"></ul>
 <div class="son"><p class="small" id="kod-durum" role="status" style="margin-bottom:12px"></p><div class="row"><button type="button" class="btn r" id="kod-kapat">Kapat</button><button type="button" class="btn" id="kod-giris">Giriş ekranını aç</button></div></div></dialog>
 
+<dialog id="kvkk-pencere" aria-labelledby="kvkk-bas"><h2 id="kvkk-bas">KVKK aydınlatma metni</h2><p id="kvkk-metin" class="soft"></p></dialog>
+
 <dialog id="w-pencere" aria-labelledby="w-baslik"><form id="f-vitrin"><h2 id="w-baslik">Vitrin sayfası</h2>
 <fieldset><legend>Açılış</legend><label>Başlık<input id="w-bas" required maxlength="70"></label><label>Açıklama<textarea id="w-metin" maxlength="260"></textarea></label>
 <img id="w-gor" alt="Açılış görseli"><div class="row"><label class="btn s dosya">Görseli değiştir<input type="file" id="w-foto" accept="image/*"></label><button type="button" class="btn s" id="w-eski">Örnek görsele dön</button></div><p class="small soft" id="w-not" role="status"></p></fieldset>
 <fieldset><legend>Hakkımızda</legend><label>Firma tanıtımı<textarea id="w-hak" maxlength="900" style="min-height:170px"></textarea></label><label>Slogan<input id="w-slogan" maxlength="80"></label><label>Çalışma alanları<input id="w-hizmet" maxlength="160" placeholder="Konut, ticari yapı, kentsel dönüşüm"></label><p class="small soft">Yazarsanız açılışta proje sayıları yerine bunlar görünür.</p></fieldset>
+<fieldset><legend>KVKK aydınlatma metni</legend><label>Metin<textarea id="w-kvkk" maxlength="8000" style="min-height:220px"></textarea></label><p class="small soft">{firma}, {adres}, {tel} ve {eposta} yerine bilgileriniz kendiliğinden yazılır. Yayına almadan önce metni bir hukukçuya gösterin.</p></fieldset>
 <fieldset><legend>Projelerin sırası</legend><p class="small soft">İşaretini kaldırdığınız proje vitrinde görünmez.</p><ul id="w-sira"></ul></fieldset>
 <fieldset><legend>Görünen bölümler</legend><div id="w-bol"></div></fieldset>
 <fieldset><legend>Sık sorulan sorular</legend><ul id="w-sss"></ul><button type="button" class="btn s" id="w-sssek" style="justify-self:start">Soru ekle</button></fieldset>
@@ -212,11 +238,12 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <dialog id="h-pencere" aria-labelledby="h-bas"><form id="f-yer"><h2 id="h-bas"></h2>
 <div id="h-bul"><label>Yer ara<input id="h-ara" type="search" autocomplete="off" placeholder="İlçe, sokak veya Google bağlantısı"></label><div id="h-oneri" hidden></div></div>
-<p class="soft small">Binanın yerine dokunun. Haritayı sürükleyebilir, yakınlaştırabilirsiniz. <span id="h-uzak" hidden>Bu demoda sokaklar yalnızca Güngören'de çiziliyor. Burada tam yeri işaretlemek için Google Haritalar bağlantısını yapıştırın.</span></p><div class="harita" id="h-harita"></div>
+<p class="soft small">Binanın yerine dokunun. Haritayı sürükleyebilir, yakınlaştırabilirsiniz. <span id="h-uzak" hidden>Haritada sokaklar yalnızca Güngören'de çiziliyor. Burada tam yeri işaretlemek için Google Haritalar bağlantısını yapıştırın.</span></p><div class="harita" id="h-harita"></div>
 <label>Adres<input id="h-adres" maxlength="140" placeholder="Haritaya dokununca kendiliğinden yazılır"></label><p id="h-hata" role="alert" hidden></p>
 <div class="row"><button class="btn r">Konumu kaydet</button><button class="btn" type="button" id="h-vazgec">Vazgeç</button><button class="btn" type="button" id="h-sil">Konumu kaldır</button></div></form></dialog>
 
 <div id="bildir" role="status" hidden><span></span><button type="button"></button></div>
+<button type="button" class="geri" id="v-don" data-geri hidden><b aria-hidden="true">←</b>Panele dön</button>
 <nav id="gecis" aria-label="Demo ekranları"><a href="#site" data-v="site">Tanıtım sitesi</a><a href="#santiye" data-v="santiye">Yönetici<b id="rozet" hidden></b></a></nav>
 
 <script src="iller.js"></script>
@@ -235,11 +262,40 @@ const ORNEK=[
  {id:'zeytin',g:'zeytin',n:'Karşıyaka\'da sekiz daireli iki eski binanın yerine tek yapı. Kapalı otopark ve sığınak projede var.',ad:'Zeytin Evleri',il:'İzmir',ilce:'Karşıyaka',mah:'',daire:16,dukkan:0,bitti:5,bas:'Temmuz 2026',tes:'Ocak 2028'},
  {id:'ladin',g:'ladin',n:'Çankaya\'da tamamlanan ilk projemiz. Zemin katta iki dükkân bulunuyor.',ad:'Ladin Konakları',il:'Ankara',ilce:'Çankaya',mah:'',daire:15,dukkan:2,bitti:12,bas:'Mayıs 2024',tes:'Ekim 2025'}];
 const yerAdi=p=>[p.mah&&p.mah+' Mahallesi',p.ilce,p.il].filter(Boolean).join(', ');
+/* SRV: gerçek site. Kayıtlar sunucuda durur. Yoksa demo: her şey bu tarayıcıda */
+const SRV=!!window.SUNUCU,ENAZ=SRV?10:6;let SH=null,surum=0,kirli=false,yazan=null;
+const api=async(yol,veri,y='POST')=>{let c;try{c=await fetch('/api/'+yol,{method:veri===undefined?'GET':y,headers:{'x-istek':'1',...(veri===undefined?{}:{'content-type':veri instanceof Blob?veri.type:'application/json'})},body:veri===undefined||veri instanceof Blob?veri:JSON.stringify(veri)})}catch{throw new Error('Bağlantı kurulamadı. İnternetinizi kontrol edin.')}
+ const j=await c.json().catch(()=>({}));if(!c.ok)throw Object.assign(new Error(j.hata||'İşlem tamamlanamadı. Biraz sonra yeniden deneyin.'),{durum:c.status});return j};
 const ANAHTAR=F.anahtar||'donusum-demo-2';
 /* örnek projelerin ilk görselleri */
 const EK={cinar:['kat6','kat5','kat4'],yonca:['asama8'],defne:['asama12','acilis'],mercan:['acilis'],zeytin:['kat5','kat4'],ladin:['acilis','asama12']};
 const ornekGal=id=>EK[id]?[id,...EK[id]].map(x=>`gorsel/${x}.webp`):[];
-const VIT=()=>({slogan:'Kentsel dönüşüm ve konut inşaatı.',hizmet:'',insta:'',bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Güngören, İstanbul',hak:'Eski ve riskli binaları yıkıp yerine depreme dayanıklı konutlar yapıyoruz. Keşiften anahtar teslimine kadar bütün işi tek elden yürütüyoruz.\n\nHer daire sahibi, binasının hangi aşamada olduğunu telefonundan görür ve sorusunu doğrudan bize yazar.',site:'ornekyapi.example',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
+const KVKK=`Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi gereğince hazırlanmıştır.
+
+Veri sorumlusu
+{firma}
+{adres}
+{tel} {eposta}
+
+Hangi bilgileri, neden alıyoruz?
+Keşif formunda adınızı, telefon numaranızı, binanızın bulunduğu il ve ilçeyi ve daire sayısını, sizi aramak ve keşif randevusu vermek için alıyoruz.
+Daire sahibi ekranında giriş kodunuzu, dairenizin numarasını ve bize yazdığınız soruları, binanızla ilgili bilgi vermek ve sorularınızı cevaplamak için işliyoruz.
+
+Hukuki sebep ve toplama yöntemi
+Bilgiler bu sitedeki formlarla elektronik ortamda toplanır. Sözleşmenin kurulması veya ifası (madde 5/2-c) ile meşru menfaat (madde 5/2-f) sebeplerine dayanır.
+
+Kimlerle paylaşıyoruz?
+Bilgileriniz satılmaz ve reklam için kullanılmaz. Yalnızca siteyi barındıran hizmet sağlayıcıyla ve kanunen yetkili kurumlarla paylaşılabilir.
+
+Ne kadar saklıyoruz?
+Keşif istekleri en geç 1 yıl sonra silinir. Daire sahibi bilgileri proje ve yasal saklama süreleri boyunca tutulur.
+
+Çerezler
+Site yalnızca giriş yapanların oturumunu açık tutmak için zorunlu çerez kullanır.
+
+Haklarınız
+Kanunun 11. maddesine göre bilgilerinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini veya silinmesini isteyebilir, işlemeye itiraz edebilir ve zararınızın giderilmesini talep edebilirsiniz. Başvurularınızı yukarıdaki adrese iletebilirsiniz.`;
+const VIT=()=>({kvkk:KVKK,slogan:'Kentsel dönüşüm ve konut inşaatı.',hizmet:'',insta:'',bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Güngören, İstanbul',hak:'Eski ve riskli binaları yıkıp yerine depreme dayanıklı konutlar yapıyoruz. Keşiften anahtar teslimine kadar bütün işi tek elden yürütüyoruz.\n\nHer daire sahibi, binasının hangi aşamada olduğunu telefonundan görür ve sorusunu doğrudan bize yazar.',site:'ornekyapi.example',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
  sss:[{s:'Yetki belgeniz var mı?',c:"Evet. Belge grubumuz ve numaramız sayfanın en altında yazıyor. e-Devlet'teki Müteahhit Bilgileri Sorgulama hizmetinden kontrol edebilirsiniz."},{s:'Bitirdiğiniz binaları görebilir miyiz?',c:'Evet. Tamamlanan her projenin yeri, daire sayısı ve teslim tarihi bu sitede yazıyor. Binaları birlikte gezebiliriz.'},{s:'İnşaat gecikirse ne olur?',c:'Teslim tarihi ve gecikme tazminatı sözleşmede yer alır. Gecikme olursa nedenini daire sahibi ekranında da yazarız.'},{s:'Teminat veriyor musunuz?',c:'Teminatın türü ve tutarı bina bazında belirlenir, sözleşmeye eklenir.'}],...structuredClone(F.vit||{})});
 const BOLUM=[['haritada','Nerelerdeyiz haritası'],['yuksel','İnşaat takibi'],['surec','Süreç adımları'],['hakkimizda','Hakkımızda'],['sorular','Sık sorulan sorular'],['basvuru','Keşif formu']];
 const ilk=()=>({firma:F.ad||'Örnek Yapı',kod:{},oturum:'',vit:VIT(),proje:ORNEK.map(p=>({...p,gal:ornekGal(p.id)})),
@@ -256,7 +312,9 @@ const ilk=()=>({firma:F.ad||'Örnek Yapı',kod:{},oturum:'',vit:VIT(),proje:ORNE
  soru:[{p:'cinar',m:'Mutfak dolabının rengini ne zaman seçeceğiz?',c:'Duvarlar bitince örnekleri ofiste göstereceğiz. Tarihi buradan yazarız.'},{p:'cinar',m:'4. katın betonu ne zaman dökülecek?',c:''},{p:'yonca',m:'Balkon camlarının rengi belli oldu mu?',c:'Evet, füme cam olacak. Örneği şantiye ofisinde görebilirsiniz.'}],
  bas:[{ad:'Örnek başvuru',tel:'0555 000 00 00',mah:'Güngören, İstanbul',d:'16'}],...structuredClone(F.veri||{})});
 let D=ilk();
-try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&k.kayit){D={...D,...k};
+const BASLA=SRV?JSON.parse($('veri').textContent):null;
+if(SRV){document.documentElement.classList.add('sunucu');D={...D,proje:[],konum:{},kayit:[],soru:[],bas:[],kod:{},...BASLA.icerik,vit:{...VIT(),...BASLA.icerik.vit}}}
+else try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&k.kayit){D={...D,...k};
  /* eski sürüm: kayıtlar tek binaya aitti */
  if('bitti'in k){const y=ilk(),ek=(a,b)=>[...a.map(x=>({p:'cinar',...x})),...b.filter(x=>x.p!=='cinar')];D.kayit=ek(k.kayit,y.kayit);D.soru=ek(k.soru,y.soru);D.proje=D.proje.map(x=>x.id==='cinar'?{...x,bitti:k.bitti}:x);delete D.bitti}
  /* eski sürüm: bütün projeler Güngören'deydi */
@@ -265,7 +323,13 @@ try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&k.kayit){D={...D,...
 /* il ve ilçe seçimi */
 const ilSec=(a,b,il='İstanbul',ilce='Güngören')=>{const s=(l,d)=>l.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join(''),I=window.ILLER||{İstanbul:['Güngören']};$(a).innerHTML=s(Object.keys(I),il);$(b).innerHTML=s(I[il]||[],ilce);$(a).onchange=()=>$(b).innerHTML=s(I[$(a).value],'')};
 ilSec('b-il','b-ilce');
-const sakla=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(D));return true}catch{return false}};
+async function panelYukle(){const j=await api('panel');surum=j.surum;D={...D,...j.icerik,vit:{...VIT(),...j.icerik.vit},soru:j.soru,bas:j.bas};acik=true;ciz()}
+const sahipYukle=()=>api('sahip').then(j=>{SH=j;malikCiz()}).catch(e=>{if(e.durum===401){SH=null;malikCiz()}});
+/* art arda değişiklikleri sırayla tek tek gönderir */
+function kaydet(){kirli=true;yazan??=(async()=>{await null;try{while(kirli){kirli=false;const{firma,vit,proje,konum,kayit,kod}=D;surum=(await api('panel',{surum,icerik:{firma,vit,proje,konum,kayit,kod}},'PUT')).surum}}
+ catch(e){if(e.durum===409){await panelYukle().catch(()=>{});bildir('Panel başka bir cihazda değişmiş. Güncel hâli açıldı, son değişikliğinizi yeniden yapın.')}else if(e.durum===401){acik=false;ciz();bildir('Oturum kapandı, son değişiklik kaydedilmedi. Yeniden giriş yapın.')}else{kirli=true;bildir('Kaydedilemedi. '+e.message,'Yeniden dene',kaydet)}}finally{yazan=null}})()}
+addEventListener('beforeunload',e=>{if(SRV&&(kirli||yazan))e.preventDefault()});
+const sakla=()=>{if(SRV){if(acik)kaydet();return true}try{localStorage.setItem(ANAHTAR,JSON.stringify(D));return true}catch{return false}};
 const bugun=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 const bittiMi=p=>p.bitti;
 const bul=id=>D.proje.find(p=>p.id===id)||D.proje[0];
@@ -298,6 +362,7 @@ function siteCiz(){
  $('v-belge').textContent=belge&&'Yetki belgesi: '+belge;$('v-yil').textContent=new Date().getFullYear();$('v-hak').textContent=V.hak;
  const bit=asil.filter(p=>bittiMi(p)>=12);
  $('v-kurum').innerHTML=[['Merkez',adr],['Yetki belgesi',V.grup],...(V.hizmet?[['Çalışma alanları',V.hizmet]]:[['Tamamlanan proje',bit.length],['Devam eden proje',asil.length-bit.length]])].filter(x=>x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(String(b))}</dd></div>`).join('');
+ const ser=V.hizmet?V.hizmet.split(','):[...document.querySelectorAll('#surec h3')].map(x=>x.textContent);$('v-serit').hidden=false;$('v-serit').firstElementChild.innerHTML=Array(12).fill(ser).flat().slice(0,48).map(x=>`${esc(x.trim())}<i></i>`).join('');
  $('sayilar').innerHTML=V.hizmet?`<div style="grid-column:1/-1"><dt>Çalışma alanlarımız</dt><dd style="font-size:20px;line-height:1.35">${esc(V.hizmet)}</dd></div>`:[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',asil.length-bit.length],['Çalıştığımız il',new Set(asil.map(p=>p.il)).size],...(V.grup?[['Yetki belgesi',esc(V.grup)]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
  const iller=[...new Set(gor.map(p=>p.il))].sort((a,b)=>a.localeCompare(b,'tr'));if(!iller.includes(ilS))ilS='';$('il-suz').innerHTML='<option value="">Bütün iller</option>'+iller.map(i=>`<option${i===ilS?' selected':''}>${esc(i)}</option>`).join('');
@@ -316,10 +381,10 @@ function projeCiz(id){const p=bul(id),b=bittiMi(p);
  <section class="dar" style="padding-top:44px"><div class="in iki-s"><div>${p.g&&!p.n?`<h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}`:`<h2>Proje hakkında</h2><p class="soft" style="margin-top:14px;font-size:18px;max-width:36em;white-space:pre-line;overflow-wrap:anywhere">${esc(p.n||NOT[b-1])}</p>`}</div><div class="yan">${p.yazi?'':`<div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div>`}<div class="row">${D.vit.kapali.includes('basvuru')?'':'<a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a>'}</div></div></div></section>${p.gal?.length>1?`<section class="dar"><div class="in"><h2 style="font-size:clamp(26px,2.8vw,34px)">Fotoğraflar</h2><div class="foto">${p.gal.map((g,i)=>`<button type="button" data-foto="${i}" aria-label="Fotoğraf ${i+1}, büyüt"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join('')}</div></div></section>`:''}${konumBolumu(p)}`;bG=p.gal||[];bAd=p.ad;
  const k=D.konum[p.id];if(k)haritaKur($('p-harita'),{pin:k,ad:p.ad})}
 const konumBolumu=p=>{const k=D.konum[p.id];return k?`<section class="dar"><div class="in konum"><h2 style="font-size:clamp(26px,2.8vw,34px)">Konum</h2><div class="harita" id="p-harita"></div><div class="row"><p class="adr">${esc(k.a)}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${k.e},${k.b}">Yol tarifi al</a></div></div></section>`:''};
-function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:D.oturum?kodBul(D.oturum):null;
- $('m-giris').hidden=!!kim;$('m-ic').hidden=$('m-cikis').hidden=!kim;$('m-cikis').textContent=onz?'Panele dön':'Çıkış yap';$('f-soru').hidden=!!onz;
+function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:SRV?SH:D.oturum?kodBul(D.oturum):null,uz=SRV&&!onz;
+ $('m-giris').hidden=!!kim;$('m-ic').hidden=$('m-cikis').hidden=!kim;$('m-cikis').textContent=onz?'Panele dön':'Çıkış';document.querySelector('#v-malik [data-geri]').hidden=!!onz;$('f-soru').hidden=!!onz;
  if(!kim){for(const i of['m-akis','m-mesaj','m-res','m-bina','m-daire','m-bas'])$(i).textContent='';return}
- const{p,d}=kim,b=p.bitti,kay=D.kayit.filter(k=>k.p===p.id),so=D.soru.filter(q=>q.p===p.id&&soruD(q)===d);
+ const{p,d}=kim,b=p.bitti,kay=uz?SH.kayit:D.kayit.filter(k=>k.p===p.id),so=uz?SH.soru:D.soru.filter(q=>q.p===p.id&&soruD(q)===d);
  $('m-bina').textContent=p.ad;$('m-daire').textContent='No '+d;$('m-tes').textContent=p.tes||'Belirtilmedi';
  $('m-bas').textContent=b>=12?'Eviniz hazır':`${ASAMA[b-1]} bitti`;
  $('m-alt').textContent=`12 aşamanın ${b} tanesi tamamlandı.`;
@@ -329,23 +394,23 @@ function malikCiz(){const kim=onz?{p:bul(onz.p),d:onz.d}:D.oturum?kodBul(D.oturu
  $('m-mesaj').innerHTML=so.map(q=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}</li>`).join('')}
 const kAsama=()=>$('k-asama').innerHTML=ASAMA.map((a,i)=>`<option value="${i+1}"${i+1===bul($('k-proje').value).bitti?' selected':''}>${a}</option>`).join('');
 /* yönetici şifresi. Demoda denetim tarayıcıdadır; gerçek üründe sunucuda olmalı */
-const OTR=ANAHTAR+'-yonetici';let acik=false,yanlis=0,bekle=0;try{acik=sessionStorage.getItem(OTR)==='1'}catch{}
-const kilit=v=>{acik=v;try{v?sessionStorage.setItem(OTR,'1'):sessionStorage.removeItem(OTR)}catch{}};
+const OTR=ANAHTAR+'-yonetici';let acik=false,yanlis=0,bekle=0;if(!SRV)try{acik=sessionStorage.getItem(OTR)==='1'}catch{}
+const kilit=v=>{acik=v;if(SRV)return;try{v?sessionStorage.setItem(OTR,'1'):sessionStorage.removeItem(OTR)}catch{}};
 const onalti=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function ozet(s,tuz){const e=new TextEncoder();
  if(globalThis.crypto?.subtle){const k=await crypto.subtle.importKey('raw',e.encode(s),'PBKDF2',false,['deriveBits']);return 'p'+onalti(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(tuz),iterations:150000},k,256)))}
  let a=0xdeadbeef,b=0x41c6ce57;for(let n=0;n<2000;n++)for(const c of e.encode(tuz+s+n)){a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>13;b^=a>>>16}return 'c'+(a>>>0).toString(16)+(b>>>0).toString(16)}
 const sifreYap=async s=>{const t=onalti(crypto.getRandomValues(new Uint8Array(16)));return{t,h:await ozet(s,t)}};
 const sifreDogru=async s=>!!D.sif&&await ozet(s,D.sif.t)===D.sif.h;
-function yoneticiCiz(){const ilkKez=!D.sif;$('y-giris').hidden=acik;$('y-ic').hidden=$('y-cikis').hidden=!acik;if(acik)return;
- $('y-bas').textContent=ilkKez?'Yönetici şifresi belirleyin':'Yönetici girişi';$('y-acik').textContent=ilkKez?'Panel ilk kez açılıyor. En az 6 karakterlik bir şifre seçin, sonraki girişlerde bu şifre istenir.':'Paneli açmak için yönetici şifresini yazın.';
- $('y-tekrar').hidden=!ilkKez;$('y-sif2').required=ilkKez;$('y-sif').autocomplete=ilkKez?'new-password':'current-password';$('y-gir').textContent=ilkKez?'Şifreyi kaydet ve gir':'Giriş yap';$('y-unut').hidden=ilkKez;$('y-onay').style.display=$('y-onay').hidden?'none':'grid'}
+function yoneticiCiz(){const ilkKez=!SRV&&!D.sif;document.documentElement.classList.toggle('yon',acik);$('y-giris').hidden=acik;$('y-ic').hidden=$('y-cikis').hidden=!acik;if(acik)return;
+ $('y-bas').textContent=ilkKez?'Yönetici şifresi belirleyin':'Yönetici girişi';$('y-acik').textContent=ilkKez?'Panel ilk kez açılıyor. En az 6 karakterlik bir şifre seçin, sonraki girişlerde bu şifre istenir.':'Paneli açmak için yönetici şifresini yazın.'+(SRV?' Şifrenizi unuttuysanız siteyi kuran kişiye başvurun.':'');
+ $('y-tekrar').hidden=!ilkKez;$('y-sif2').required=ilkKez;$('y-sif').autocomplete=ilkKez?'new-password':'current-password';$('y-gir').textContent=ilkKez?'Şifreyi kaydet ve gir':'Giriş yap';$('y-unut').hidden=ilkKez||SRV;$('y-onay').style.display=$('y-onay').hidden?'none':'grid'}
 function santiyeCiz(sec=$('k-proje').value){yoneticiCiz();
  if(!acik){for(const i of['k-soru','k-bas','k-yer','k-proje','kod-liste'])$(i).textContent='';return}
  $('k-proje').innerHTML=D.proje.map(p=>`<option value="${esc(p.id)}"${p===bul(sec)?' selected':''}>${esc(p.ad)}</option>`).join('');kAsama();
  const bek=D.soru.map((q,i)=>[q,i]).filter(([q])=>!q.c);
  $('k-soru').innerHTML=bek.map(([q,i])=>`<li><p><strong>${esc(bul(q.p).ad)}, daire ${soruD(q)}</strong><br>${esc(q.m)}</p><form data-c="${i}" style="margin-top:10px"><input id="cevap-${i}" aria-label="Cevabınız" placeholder="Cevabınız" required maxlength="400"><button class="btn s">Cevapla</button></form></li>`).join('')||'<li>Bekleyen soru yok.</li>';
- $('k-bas').innerHTML=D.bas.map(x=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}</span></li>`).join('');
+ $('k-bas').innerHTML=D.bas.map((x,i)=>`<li><strong>${esc(x.ad)}</strong><br>${esc(x.tel)}<br><span class="soft">${esc(x.mah)}${x.d?`, ${esc(x.d)} daire`:''}${x.t?`<br>${esc(x.t)}`:''}</span><div style="margin-top:8px"><button type="button" class="btn s" data-sil="${i}" aria-label="${esc(x.ad)}: keşif isteğini sil">Sil</button></div></li>`).join('')||'<li>Bekleyen istek yok.</li>';
  $('k-yer').innerHTML=D.proje.map(p=>{const k=D.konum[p.id];return `<li><div><h3>${esc(p.ad)}</h3><p class="soft">${k?esc(k.a):'Konum eklenmedi'}</p></div><div class="row dug">${p.daire?`<button type="button" class="btn s" data-kod="${esc(p.id)}" aria-label="${esc(p.ad)}: giriş kodları">Giriş kodları</button>`:''}<button type="button" class="btn s" data-on="${esc(p.id)}" aria-label="${esc(p.ad)}: daire sahibi ekranı">Sahip ekranı</button><button type="button" class="btn s" data-duz="${p.id}" aria-label="${esc(p.ad)}: düzenle">Düzenle</button><button type="button" class="btn s${k?'':' r'}" data-yer="${p.id}" aria-label="${esc(p.ad)}: ${k?'konumu değiştir':'konum ekle'}">${k?'Konumu değiştir':'Konum ekle'}</button></div></li>`}).join('');
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
 function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||F.ad||'Örnek Yapı');const lg=F.logo&&(D.firma||F.ad)===F.ad;document.querySelectorAll('.logo').forEach(e=>{let m=e.querySelector('img');if(lg&&!m){m=new Image();m.src=F.logo;m.alt=F.ad;e.append(m)}if(m)m.hidden=!lg;e.querySelector('svg').style.display=e.querySelector('[data-firma]').style.display=lg?'none':''});const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n||!acik;$('rozet').textContent=n}
@@ -357,9 +422,12 @@ function yukselt(){const n=+$('y-kaydir').value;$('y-sahne').querySelectorAll('i
  $('y-kaydir').style.setProperty('--y',(n-1)/11*100+'%');$('y-kaydir').setAttribute('aria-valuetext',ASAMA[n-1]);$('y-ad').textContent=ASAMA[n-1];$('y-not').textContent=NOT[n-1]}
 $('y-kaydir').addEventListener('input',yukselt);yukselt();
 
-const EKRAN=['site','proje','malik','santiye'];let simdi='';
+const EKRAN=['site','proje','malik','santiye'];let simdi='',buYer='',geriyor=false;const iz=[];
 function git(){const h=location.hash.slice(1),pr=h.startsWith('proje-');
- const v=pr?'proje':h==='giris'||h.startsWith('malik')?'malik':EKRAN.includes(h)?h:'site';
+ const v=pr?'proje':h==='giris'||h.startsWith('malik')?'malik':h==='yonetim'?'santiye':EKRAN.includes(h)?h:'site',yer=pr?h:v;
+ if(yer!==buYer){document.querySelectorAll('dialog[open]').forEach(d=>d.close());const i=iz.findIndex(x=>x.yer===yer);if(i>=0&&(geriyor||yer!=='site'||buYer!=='santiye'))iz.length=i;else if(buYer)iz.push({yer:buYer,h:simdi});buYer=yer}geriyor=false;
+ $('v-don').hidden=v!=='site'||iz.at(-1)?.yer!=='santiye';
+ if(SRV&&v==='santiye'&&acik&&!yazan&&!kirli)panelYukle().catch(()=>{});if(SRV&&v==='malik'&&!onz&&SH)sahipYukle();
  if(pr)projeCiz(h.slice(6));
  if(v!=='malik'&&onz){onz=null;malikCiz()}
  EKRAN.forEach(e=>$('v-'+e).hidden=e!==v);
@@ -367,6 +435,7 @@ function git(){const h=location.hash.slice(1),pr=h.startsWith('proje-');
  const hedef=v==='site'&&h&&h!=='site'&&$(h);
  if(hedef)hedef.scrollIntoView();else if(simdi!==h)scrollTo({top:0,behavior:'instant'});
  simdi=h}
+document.addEventListener('click',e=>{const g=e.target.closest('.geri');if(!g)return;const d=g.closest('dialog');if(d)return d.close();$('bildir').hidden=true;const s=iz.at(-1),h=s?s.h||'site':buYer.startsWith('proje')?'projeler':'site';if(!s)buYer='';geriyor=location.hash.slice(1)!==h;location.hash=h});
 let zaman;
 function bildir(m,d,f){const b=$('bildir');b.children[0].textContent=m;b.children[1].textContent=d||'Tamam';b.children[1].onclick=()=>{b.hidden=true;f&&f()};b.hidden=false;clearTimeout(zaman);zaman=setTimeout(()=>b.hidden=true,9000)}
 
@@ -457,11 +526,12 @@ $('h-sil').addEventListener('click',()=>yerYaz(null,yerP.ad+' konumu kaldırıld
 let foto='';
 const FOTO0=$('foto-on').innerHTML;
 const fotoTemizle=()=>{foto='';$('k-foto').value='';$('foto-on').innerHTML=FOTO0};
-const kucult=(d,en=1100,q=.72)=>new Promise((ok,no)=>{const u=URL.createObjectURL(d),im=new Image();
+const kucult=async(...a)=>{const v=await kucultVeri(...a);if(!SRV)return v;return(await api('gorsel',new Blob([Uint8Array.from(atob(v.split(',')[1]),x=>x.charCodeAt(0))],{type:'image/jpeg'}))).url};
+const kucultVeri=(d,en=1100,q=.72)=>new Promise((ok,no)=>{const u=URL.createObjectURL(d),im=new Image();
  im.onload=()=>{const o=Math.min(1,en/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*o;c.height=im.height*o;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};
  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u});
 $('k-foto').addEventListener('change',async e=>{const d=e.target.files[0];if(!d)return;
- try{foto=await kucult(d);$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`}catch{fotoTemizle();bildir('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}});
+ try{foto=await kucult(d);$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`}catch(h){fotoTemizle();bildir(h?.message||'Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}});
 
 /* yönetici: proje ekle, düzenle, sil */
 let pjP,pjG=[];const ENCOK=12;
@@ -475,7 +545,7 @@ $('k-yer').addEventListener('click',e=>{const id=e.target.dataset.duz;if(id)pjAc
 $('p-asama').addEventListener('change',pjGal);
 $('p-gal').addEventListener('click',e=>{const{kapak,cikar}=e.target.dataset;if(kapak)pjG.unshift(...pjG.splice(+kapak,1));else if(cikar)pjG.splice(+cikar,1);else return;pjGal();($('p-gal').querySelector('button')||$('p-foto')).focus()});
 $('p-foto').addEventListener('change',async e=>{const l=[...e.target.files],yer=ENCOK-pjG.length,hedef=pjG;let bozuk=0;pjNot('Görseller hazırlanıyor');
- for(const d of l.slice(0,yer))try{hedef.push(await kucult(d,1100,.68))}catch{bozuk++}e.target.value='';if(hedef!==pjG)return;pjGal();if(bozuk)pjNot(bozuk+' dosya açılamadı. JPEG veya PNG fotoğraf seçin.');else if(l.length>yer)pjNot(`Bir projeye en çok ${ENCOK} görsel eklenebilir.`)});
+ for(const d of l.slice(0,yer))try{hedef.push(await kucult(d,1100,.68))}catch{bozuk++}e.target.value='';if(hedef!==pjG)return;pjGal();if(bozuk)pjNot(bozuk+' dosya açılamadı. JPEG veya PNG fotoğraf seçin.'+(SRV?' İnternetinizi de kontrol edin.':''));else if(l.length>yer)pjNot(`Bir projeye en çok ${ENCOK} görsel eklenebilir.`)});
 $('p-vazgec').addEventListener('click',()=>$('p-pencere').close());
 $('f-proje').addEventListener('submit',e=>{e.preventDefault();const ad=$('p-ad').value.trim();if(!ad){$('p-ad').value='';$('p-ad').reportValidity();return}
  const v={...pjP,id:pjP?.id||'p'+Date.now().toString(36),ad,il:$('p-il').value,ilce:$('p-ilce').value,mah:$('p-mah').value.trim().replace(/\s+(mah\.?|mahallesi)$/i,''),bitti:+$('p-asama').value,daire:+$('p-daire').value,dukkan:+$('p-dukkan').value||0,or:0,yazi:'',bas:$('p-basl').value.trim(),tes:$('p-tes').value.trim(),n:$('p-not').value.trim(),gal:pjG};
@@ -489,9 +559,12 @@ $('f-kayit').addEventListener('submit',e=>{e.preventDefault();const pr=bul($('k-
  D.kayit.unshift(yeni);pr.bitti=a;pr.yazi='';const tamam=sakla();$('k-not').value='';fotoTemizle();ciz();
  const geri=()=>{D.kayit.splice(D.kayit.indexOf(yeni),1);{const q=D.proje.find(x=>x.id===pr.id);if(q)q.bitti=once}sakla();ciz();$('k-not').value=yeni.n;foto=yeni.f;if(foto)$('foto-on').innerHTML=`<img src="${foto}" alt="Seçilen fotoğraf"><br>Değiştirmek için dokunun`};
  onizle(pr.id);bildir(tamam?pr.ad+' daire sahipleri artık görüyor.':'Kayıt görünüyor, ama sayfa kapanınca silinir.','Geri al',()=>{geri();location.hash='santiye'})});
-$('f-soru').addEventListener('submit',e=>{e.preventDefault();const m=$('s-metin').value.trim();if(!m)return;const kim=!onz&&D.oturum&&kodBul(D.oturum);if(!kim)return malikCiz();D.soru.push({p:kim.p.id,d:kim.d,m,c:''});sakla();$('s-metin').value='';ciz();bildir('Sorunuz yönetici paneline düştü.','Panele geç',()=>location.hash='santiye')});
-$('k-soru').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=f.querySelector('input').value.trim();if(!c)return;const q=D.soru[+f.dataset.c];q.c=c;sakla();ciz();bildir('Cevap daire sahibi ekranında.','Gör',()=>onizle(q.p,soruD(q)))});
-$('f-basvuru').addEventListener('submit',e=>{e.preventDefault();D.bas.unshift({ad:$('b-ad').value.trim(),tel:$('b-tel').value.trim(),mah:$('b-ilce').value+', '+$('b-il').value,d:$('b-daire').value});sakla();e.target.reset();ilSec('b-il','b-ilce');ciz();bildir('Keşif isteğiniz yönetici paneline düştü.','Gör',()=>location.hash='santiye')});
+$('f-soru').addEventListener('submit',e=>{e.preventDefault();const m=$('s-metin').value.trim();if(!m)return;if(SRV)return onz||api('soru',{m}).then(j=>{SH=j;$('s-metin').value='';malikCiz();bildir('Sorunuz firmaya iletildi.')}).catch(x=>bildir(x.message));const kim=!onz&&D.oturum&&kodBul(D.oturum);if(!kim)return malikCiz();D.soru.push({p:kim.p.id,d:kim.d,m,c:''});sakla();$('s-metin').value='';ciz();bildir('Sorunuz yönetici paneline düştü.','Panele geç',()=>location.hash='santiye')});
+$('k-soru').addEventListener('submit',e=>{e.preventDefault();const f=e.target,c=f.querySelector('input').value.trim();if(!c)return;const q=D.soru[+f.dataset.c],son=()=>{q.c=c;if(!SRV)sakla();ciz();bildir('Cevap daire sahibi ekranında.','Gör',()=>onizle(q.p,soruD(q)))};if(SRV)api('cevap',{id:q.id,c}).then(son).catch(x=>bildir(x.message));else son()});
+$('k-bas').addEventListener('click',e=>{const i=e.target.dataset.sil;if(i===undefined)return;const x=D.bas[+i],cikar=()=>{D.bas=D.bas.filter(y=>y!==x);ciz()};if(SRV)api('kesif-sil',{id:x.id}).then(()=>{cikar();bildir('Keşif isteği silindi.')}).catch(h=>bildir(h.message));else{const eski=D.bas;cikar();sakla();bildir('Keşif isteği silindi.','Geri al',()=>{D.bas=eski;sakla();ciz()})}});
+$('f-basvuru').addEventListener('submit',e=>{e.preventDefault();const y={ad:$('b-ad').value.trim(),tel:$('b-tel').value.trim(),mah:$('b-ilce').value+', '+$('b-il').value,d:$('b-daire').value};
+ if(SRV){const d=e.submitter;if(d)d.disabled=true;return api('kesif',y).then(()=>{e.target.reset();ilSec('b-il','b-ilce');bildir('Keşif isteğiniz alındı. Sizi arayacağız.')}).catch(x=>bildir(x.message)).finally(()=>{if(d)d.disabled=false})}
+ D.bas.unshift(y);sakla();e.target.reset();ilSec('b-il','b-ilce');ciz();bildir('Keşif isteğiniz yönetici paneline düştü.','Gör',()=>location.hash='santiye')});
 $('f-ayar').addEventListener('submit',e=>e.preventDefault());
 $('a-firma').addEventListener('input',e=>{D.firma=e.target.value.trim();sakla();ortak()});
 /* yönetici: vitrin sayfası */
@@ -499,16 +572,16 @@ let vT,vS;
 const vSira=()=>$('w-sira').innerHTML=vS.map((p,i)=>`<li><label class="onay"><input type="checkbox" data-gor="${esc(p.id)}"${vT.gizli.includes(p.id)?'':' checked'}>${esc(p.ad)}</label><button type="button" data-yon="-1" data-i="${i}" aria-label="${esc(p.ad)}: yukarı al"${i?'':' disabled'}>↑</button><button type="button" data-yon="1" data-i="${i}" aria-label="${esc(p.ad)}: aşağı al"${i<vS.length-1?'':' disabled'}>↓</button></li>`).join('');
 const vSss=()=>$('w-sss').innerHTML=vT.sss.map((q,i)=>`<li><label>Soru<input data-s="${i}" maxlength="120" value="${esc(q.s)}"></label><label>Cevap<textarea data-c="${i}" maxlength="600">${esc(q.c)}</textarea></label><button type="button" class="btn s" data-at="${i}">Soruyu çıkar</button></li>`).join('');
 const vGor=m=>{$('w-gor').src=vT.gor||'gorsel/acilis.webp';$('w-eski').hidden=!vT.gor;$('w-not').textContent=m||''};
-$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak','slogan','hizmet','insta'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
+$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak','slogan','hizmet','insta','kvkk'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
 $('w-sira').addEventListener('click',e=>{const b=e.target.closest('[data-yon]');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.yon;[vS[i],vS[j]]=[vS[j],vS[i]];vSira();const l=$('w-sira').querySelectorAll(`[data-i="${j}"]`);(l[b.dataset.yon==='1'?1:0].disabled?l[b.dataset.yon==='1'?0:1]:l[b.dataset.yon==='1'?1:0]).focus()});
 $('w-sira').addEventListener('change',e=>{const id=e.target.dataset.gor;vT.gizli=vT.gizli.filter(x=>x!==id);if(!e.target.checked)vT.gizli.push(id)});
 $('w-sss').addEventListener('input',e=>{const{s,c}=e.target.dataset;if(s)vT.sss[+s].s=e.target.value;if(c)vT.sss[+c].c=e.target.value});
 $('w-sss').addEventListener('click',e=>{const i=e.target.dataset.at;if(i){vT.sss.splice(+i,1);vSss();$('w-sssek').focus()}});
 $('w-sssek').addEventListener('click',()=>{vT.sss.push({s:'',c:''});vSss();$('w-sss').lastChild.querySelector('input').focus()});
-$('w-foto').addEventListener('change',async e=>{const d=e.target.files[0],h=vT;if(!d)return;try{h.gor=await kucult(d,1600,.72);if(h===vT)vGor()}catch{vGor('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}e.target.value=''});
+$('w-foto').addEventListener('change',async e=>{const d=e.target.files[0],h=vT;if(!d)return;try{h.gor=await kucult(d,1600,.72);if(h===vT)vGor()}catch(x){vGor(x?.message||'Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}e.target.value=''});
 $('w-eski').addEventListener('click',()=>{vT.gor='';vGor()});$('w-vazgec').addEventListener('click',()=>$('w-pencere').close());
 $('f-vitrin').addEventListener('submit',e=>{e.preventDefault();const bas=$('w-bas').value.trim();if(!bas){$('w-bas').value='';return $('w-bas').reportValidity()}
- const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak','slogan','hizmet','insta'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
+ const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak','slogan','hizmet','insta','kvkk'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
  vT.insta=vT.insta.replace(/^.*instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?\s].*$/,'');vT.site=vT.site.replace(/^https?:\/\//i,'').replace(/[\s#?].*$/,'').replace(/\/+$/,'');D.vit=vT;D.proje=vS;const tamam=sakla();ciz();$('w-pencere').close();if(tamam)bildir('Vitrin güncellendi.','Vitrini gör',()=>location.hash='site');else{Object.assign(D,eski);sakla();ciz();bildir('Kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden deneyin.')}});
 
 /* proje fotoğrafını büyüt */
@@ -523,9 +596,11 @@ $('k-proje').addEventListener('change',kAsama);
 $('il-suz').addEventListener('change',e=>{ilS=e.target.value;siteCiz();$('il-suz').focus()});
 /* mesajın tamamı yapıştırılsa da kodu bulur */
 $('g-kod').addEventListener('input',e=>{const m=e.target.value.match(/(?:^|\D)(\d{4})\s?(\d{4})(?!\d)/);if(m)e.target.value=m[1]+' '+m[2];$('g-hata').textContent=''});
-$('f-giris').addEventListener('submit',e=>{e.preventDefault();const k=$('g-kod').value.replace(/\D/g,'');if(!kodBul(k)){$('g-hata').textContent=k.length===8?'Bu kod geçerli değil. Rakamları kontrol edip yeniden deneyin.':'Kod 8 rakamdan oluşur.';return $('g-kod').focus()}
- D.oturum=k;sakla();$('g-kod').value='';$('g-hata').textContent='';malikCiz();scrollTo({top:0,behavior:'instant'})});
-$('m-cikis').addEventListener('click',()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';D.oturum='';sakla();malikCiz();$('g-kod').focus()});
+$('f-giris').addEventListener('submit',async e=>{e.preventDefault();const k=$('g-kod').value.replace(/\D/g,'');
+ if(SRV&&k.length===8){try{SH=await api('sahip',{kod:k})}catch(x){$('g-hata').textContent=x.message;return $('g-kod').focus()}}
+ else if(!kodBul(k)){$('g-hata').textContent=k.length===8?'Bu kod geçerli değil. Rakamları kontrol edip yeniden deneyin.':'Kod 8 rakamdan oluşur.';return $('g-kod').focus()}
+ if(!SRV){D.oturum=k;sakla()}$('g-kod').value='';$('g-hata').textContent='';malikCiz();scrollTo({top:0,behavior:'instant'})});
+$('m-cikis').addEventListener('click',()=>{$('bildir').hidden=true;if(onz)return location.hash='santiye';if(SRV){SH=null;api('cikis',{tur:'sahip'}).catch(()=>{})}else{D.oturum='';sakla()}malikCiz();$('g-kod').focus()});
 /* yönetici: giriş kodları */
 let kP;
 const girisAdresi=()=>D.vit.site?`https://${D.vit.site}/#giris`:'sitemizin en altındaki Daire sahibi girişi.';
@@ -540,17 +615,56 @@ $('kod-liste').addEventListener('click',async e=>{const{kopya,mesaj,yenile}=e.ta
 $('kod-kapat').addEventListener('click',()=>$('kod-pencere').close());$('kod-giris').addEventListener('click',()=>{$('kod-pencere').close();location.hash='giris'});
 $('f-yonetici').addEventListener('submit',async e=>{e.preventDefault();const s=$('y-sif').value,h=m=>{$('y-hata').textContent=m;$('y-sif').focus()},kalan=Math.ceil((bekle-Date.now())/1000);
  if(kalan>0)return h(`Çok fazla yanlış deneme. ${kalan} saniye sonra yeniden deneyin.`);$('y-gir').disabled=true;
- try{if(!D.sif){if(s.length<6)return h('Şifre en az 6 karakter olmalı.');if(s!==$('y-sif2').value)return h('İki şifre aynı değil.');D.sif=await sifreYap(s);sakla()}
+ try{if(SRV){try{await api('giris',{sifre:s});await panelYukle()}catch(x){return h(x.message)}}else if(!D.sif){if(s.length<6)return h('Şifre en az 6 karakter olmalı.');if(s!==$('y-sif2').value)return h('İki şifre aynı değil.');D.sif=await sifreYap(s);sakla()}
   else if(!await sifreDogru(s)){if(++yanlis>=5){yanlis=0;bekle=Date.now()+30000}return h('Şifre yanlış.')}
   yanlis=0;for(const i of['y-sif','y-sif2'])$(i).value='';$('y-hata').textContent='';$('y-onay').hidden=true;kilit(true);ciz();scrollTo({top:0,behavior:'instant'})}finally{$('y-gir').disabled=false}});
 $('y-goster').addEventListener('change',e=>{for(const i of['y-sif','y-sif2'])$(i).type=e.target.checked?'text':'password'});
-$('y-cikis').addEventListener('click',()=>{kilit(false);fotoTemizle();$('k-not').value='';$('f-sifre').reset();$('y-dhata').textContent='';$('bildir').hidden=true;$('y-goster').checked=false;for(const i of['y-sif','y-sif2'])$(i).type='password';ciz();$('y-sif').focus()});
+$('y-cikis').addEventListener('click',async()=>{if(SRV){if(yazan)await yazan;try{await api('cikis',{tur:'yonetici'})}catch(x){return bildir(x.message)}D={...D,kayit:[],soru:[],bas:[],kod:{}}}kilit(false);fotoTemizle();$('k-not').value='';$('f-sifre').reset();$('y-dhata').textContent='';$('bildir').hidden=true;$('y-goster').checked=false;for(const i of['y-sif','y-sif2'])$(i).type='password';ciz();$('y-sif').focus()});
 $('y-sifirla').addEventListener('click',()=>{$('y-onay').hidden=!$('y-onay').hidden;yoneticiCiz()});
 $('y-sil').addEventListener('click',()=>{D=ilk();sakla();yanlis=bekle=0;$('y-onay').hidden=true;$('y-hata').textContent='';ciz();$('y-sif').focus()});
-$('f-sifre').addEventListener('submit',async e=>{e.preventDefault();const y=$('y-yeni').value,h=m=>$('y-dhata').textContent=m;if(y.length<6)return h('Yeni şifre en az 6 karakter olmalı.');if(!await sifreDogru($('y-eski').value))return h('Şimdiki şifre yanlış.');D.sif=await sifreYap(y);const tamam=sakla();e.target.reset();h(tamam?'Şifre değişti.':'Şifre kaydedilemedi, telefonun hafızası doldu.')});
+$('f-sifre').addEventListener('submit',async e=>{e.preventDefault();const y=$('y-yeni').value,h=m=>$('y-dhata').textContent=m;if(y.length<ENAZ)return h(`Yeni şifre en az ${ENAZ} karakter olmalı.`);if(SRV)return api('sifre',{eski:$('y-eski').value,yeni:y}).then(()=>{e.target.reset();h('Şifre değişti. Diğer cihazlardaki oturumlar kapandı.')}).catch(x=>h(x.message));if(!await sifreDogru($('y-eski').value))return h('Şimdiki şifre yanlış.');D.sif=await sifreYap(y);const tamam=sakla();e.target.reset();h(tamam?'Şifre değişti.':'Şifre kaydedilemedi, telefonun hafızası doldu.')});
+if(SRV){$('a-bas').textContent='Firma adı'}
+for(const i of['p-pencere','h-pencere','w-pencere','kod-pencere','kvkk-pencere'])$(i).insertAdjacentHTML('afterbegin','<button type="button" class="geri"><b aria-hidden="true">←</b>Geri</button>');
+document.addEventListener('click',e=>{if(!e.target.closest('[data-kvkk]'))return;const V=D.vit,b={firma:D.firma,adres:V.adres,tel:V.tel,eposta:V.posta};$('kvkk-metin').textContent=V.kvkk.replace(/\{(firma|adres|tel|eposta)\}/g,(_,k)=>b[k]||'');$('kvkk-pencere').showModal();$('kvkk-pencere').scrollTop=0});
 $('gecis').addEventListener('click',()=>$('bildir').hidden=true);
 addEventListener('hashchange',git);
 ciz();git();
+if(SRV){if(BASLA.yonetici)panelYukle().catch(()=>{});if(BASLA.sahip)sahipYukle()}
+/* hareketler: içerik her zaman sayfada durur, yalnızca belirişi canlandırılır */
+if('IntersectionObserver'in window&&Element.prototype.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const YAY='cubic-bezier(.2,.75,.1,1)',bul=(s,k=document)=>[...k.querySelectorAll(s)];document.documentElement.classList.add('ef');
+ const oyna=(e,k,o)=>e.animate(k,{duration:850,easing:YAY,fill:'backwards',...o});
+ const YUKSEL='#acilis .soz,#acilis .row,#sayilar>div,.bas .row,.bas>p,.ust .soz>p,.ust .soz .row,.ust .bilgi>div,#surec li,#v-sss details,#hakkimizda p,#hakkimizda .bilgi>div,#basvuru p,.kutu,.fg>*,.falt,.akis>li,.asama li,.mesaj>li,.yer li,#f-kayit>*,#f-soru,#f-ayar,#f-sifre,.harita,.sahne,.foto button,#m-giris form,#y-giris form,.konum,.dar p.soft';
+ const baslik=(e,g)=>{const m=e.textContent;if(!m.trim()||m.length>90||e.childElementCount)return oyna(e,{opacity:[0,1],translate:['0 26px','0 0']},{delay:g});
+  e.innerHTML=m.split(/(\s+)/).map(x=>x.trim()?`<span class="ke"><span>${esc(x)}</span></span>`:' ').join('');const k=bul('.ke>span',e),ilk=k[0];
+  const a=k.map((s,i)=>oyna(s,{translate:['0 115%','0 0']},{delay:g+i*65}));a.at(-1).finished.then(()=>{if(e.contains(ilk))e.textContent=m},()=>{})};
+ const kart=(e,g)=>{const f=e.querySelector('figure');if(f)oyna(f,{clipPath:['inset(100% 0 0 0 round 14px)','inset(0 0 0 0 round 14px)']},{delay:g,duration:1100});const i=e.querySelector('img');if(i)oyna(i,{scale:[1.25,1]},{delay:g,duration:1500});const y=e.querySelector('.alt');if(y)oyna(y,{opacity:[0,1],translate:['0 18px','0 0']},{delay:g+350})};
+ const goster=(e,g)=>{e.classList.remove('gz');
+  if(e.matches('h1,h2'))return baslik(e,g);if(e.matches('#liste a'))return kart(e,g);
+  if(e.matches('.cub'))return[...e.children].forEach((i,n)=>i.className&&oyna(i,{scale:['0 1','1 1'],transformOrigin:['0 50%','0 50%']},{delay:g+n*90,duration:450}));
+  if(e.matches('#hakkimizda img'))return oyna(e,{clipPath:['inset(0 100% 0 0 round 18px)','inset(0 0 0 0 round 18px)'],scale:[1.08,1]},{delay:g,duration:1200});
+  oyna(e,{opacity:[0,1],translate:['0 30px','0 0']},{delay:g});
+  if(e.matches('#surec li'))oyna(e,{transform:['scaleX(0)','scaleX(1)']},{delay:g+200,duration:1000,pseudoElement:'::before'});
+  const s=e.matches('#sayilar>div')&&e.querySelector('dd');if(s&&/^\d{1,5}$/.test(s.textContent)){const n=+s.textContent,b=performance.now()+g,say=z=>{const o=Math.min(1,Math.max(0,(z-b)/1200));s.textContent=Math.round(n*(1-(1-o)**3));if(o<1)requestAnimationFrame(say)};requestAnimationFrame(say)}};
+ const goz=new IntersectionObserver(l=>{let n=0;for(const x of l)if(x.isIntersecting){goz.unobserve(x.target);if(x.target.classList.contains('gz'))goster(x.target,x.target.closest('#v-santiye')?Math.min(n++*30,240):Math.min(n++*75,600))}},{rootMargin:'0px 0px -40px'});
+ /* ekran açılınca içindekiler sıraya girer; sonradan çizilen satırlar beklemeden görünür */
+ const sirala=k=>{goz.disconnect();bul('.gz').forEach(e=>e.classList.remove('gz'));
+  for(const e of bul(`h1,h2,#liste a,.cub,#hakkimizda img,${YUKSEL}`,k)){if(e.parentElement.closest('.gz'))continue;e.classList.add('gz');goz.observe(e)}
+  for(const i of bul('#v-gor,.ust .res img',k))oyna(i,{scale:[1.16,1],opacity:[.2,1]},{duration:2200})};
+ const ekran=()=>EKRAN.map(e=>$('v-'+e)).find(e=>!e.hidden);
+ const izle=new MutationObserver(l=>{const k=l.find(x=>!x.target.hidden);if(!k)return;const m=ekran();if(k.target.tagName==='MAIN')oyna(m,{opacity:[0,1]},{duration:350});sirala(m)});
+ for(const i of['v-site','v-proje','v-malik','v-santiye','m-ic','y-ic','m-giris','y-giris'])izle.observe($(i),{attributes:true,attributeFilter:['hidden']});
+ for(const i of['g-hata','y-hata'])new MutationObserver(()=>{if($(i).textContent)oyna($(i).closest('form'),{translate:['0','-9px','8px','-5px','3px','0']},{duration:420,easing:'ease'})}).observe($(i),{childList:true});
+ const suz=()=>bul('#liste a').forEach((e,i)=>{e.classList.remove('gz');if(e.getBoundingClientRect().top<innerHeight)kart(e,i*80)});$('suzgec').addEventListener('click',suz);$('il-suz').addEventListener('change',suz);
+ if(matchMedia('(hover:hover)').matches)$('liste').addEventListener('pointermove',e=>{const f=e.target.closest('figure');if(!f)return;const r=f.getBoundingClientRect();f.style.setProperty('--x',e.clientX-r.left+'px');f.style.setProperty('--y',e.clientY-r.top+'px')});
+ /* kaydırınca üst görsel geriden gelir, yazı şeridi yana kayar */
+ let bekler=0;const kay=()=>{bekler=0;const y=scrollY,m=ekran(),i=m.querySelector('#v-gor,.ust .res img');if(i&&y<1000)i.style.translate=`0 ${Math.round(y*.18)}px`;const s=$('v-serit');if(!m.contains(s)||s.hidden)return;const r=s.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)s.firstElementChild.style.transform=`translateX(${-Math.round((innerHeight-r.top)*.45)}px)`};
+ addEventListener('scroll',()=>{bekler||=requestAnimationFrame(kay)},{passive:true});
+ /* bina, ilk görüldüğünde temelden bugünkü katına yükselir; dokunan kişi durdurur */
+ const k=$('y-kaydir'),bina=new IntersectionObserver(async l=>{if(!l.some(x=>x.isIntersecting))return;bina.disconnect();const son=+k.value,bas=son;let dur=false;for(const o of['pointerdown','keydown','focus','input'])k.addEventListener(o,e=>{if(e.isTrusted)dur=true},{once:true});
+  const g=bul('img',$('y-sahne')).filter(i=>+i.dataset.i<=son);g.forEach(i=>{if(!i.src)i.src=ASG(+i.dataset.i)});await Promise.race([Promise.allSettled(g.map(i=>i.decode())),new Promise(r=>setTimeout(r,2500))]);
+  for(let n=1;n<=son&&!dur&&+k.value===(n===1?bas:n-1);n++){k.value=n;yukselt();await new Promise(r=>setTimeout(r,260))}},{threshold:.55});bina.observe($('y-sahne'));
+ sirala(ekran())}
 }
 </script>
 <!-- Yayınlanan sayfa güncellenince yarım kalan form yazılarını geri koyar -->

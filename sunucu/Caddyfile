@@ -1,0 +1,6 @@
+{$ALAN_ADI} {
+	reverse_proxy site:3000
+}
+www.{$ALAN_ADI} {
+	redir https://{$ALAN_ADI}{uri} permanent
+}

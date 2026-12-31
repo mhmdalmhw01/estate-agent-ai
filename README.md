@@ -17,6 +17,12 @@ Yeniden üretmek için `pip install bpy` kurup `demo/gorsel-uretim/uret.sh CIKTI
 - **Daire sahibi:** her proje için ayrı ekran; binanın aşaması, şantiye haberleri, firmaya soru
 - **Yönetici:** fotoğraf ve not paylaşma, proje ekleme, düzenleme ve silme, görsel ekleyip çıkarma, konumu haritada seçme, vitrin sayfasını düzenleme, soruları cevaplama, keşif isteyenler, firma adını değiştirme
 
+Panelde, daire sahibi ekranında, proje sayfasında ve pencerelerde geri düğmesi vardır.
+
+## Hareketler
+
+`demo/index.html` sonundaki "hareketler" bölümündedir, ek kütüphane kullanmaz. Bölümler kaydırdıkça belirir, bina temelden yükselir, yazı şeridi kaydırmayla akar. Cihazında hareketi azaltmayı seçenlerde kapalıdır. İçerik her zaman sayfadadır, yalnızca belirişi canlandırılır.
+
 ## Harita
 
 Dış harita hizmeti kullanılmaz, veri dosyaları depodadır:
@@ -31,18 +37,23 @@ Gerçek üründe bütün ülkede sokak gösteren bir harita hizmeti bağlanmalı
 ## Daire sahibi girişi
 
 Giriş ana sayfanın en altındaki küçük bağlantıdan veya kodla gönderilen mesajdaki `#giris` adresinden açılır. Adres, vitrin ayarlarındaki **Site adresi** ile kurulur. Yönetici panelindeki **Giriş kodları** her daireye 8 haneli ayrı kod verir; kod yalnızca o projeyi ve o dairenin sorularını açar.
-Demoda kodlar tarayıcıda saklanır ve denetim de orada yapılır, yani gerçek bir güvenlik sağlamaz. Gerçek üründe kod denetimi, deneme sınırı ve yönetici şifresi sunucuda olmalı.
+Demoda kodlar tarayıcıda saklanır ve denetim de orada yapılır, yani gerçek bir güvenlik sağlamaz. Yayın paketinde denetim sunucudadır.
 
 ## Yönetici girişi
 
-Panel ilk açılışta şifre belirletir, sonra şifre ister. Şifre açık yazıyla saklanmaz, oturum sekme kapanınca biter. Denetim tarayıcıda olduğu için gerçek güvenlik sağlamaz.
+Panel ilk açılışta şifre belirletir, sonra şifre ister. Şifre açık yazıyla saklanmaz, oturum sekme kapanınca biter. Demoda denetim tarayıcıda olduğu için gerçek güvenlik sağlamaz; yayın paketinde sunucudadır.
 
 ## Firmaya özel sürüm
 
-`firma-ozel/ADI/firma.json` ve `firma-ozel/ADI/gorsel/` hazırlanıp `python3 demo/firma-uret.py firma-ozel/ADI` çalıştırılır. `site/` klasörü ve tek dosyalık `site.html` çıkar.
+`firma-ozel/ADI/firma.json` ve `firma-ozel/ADI/gorsel/` hazırlanıp `python3 demo/firma-uret.py firma-ozel/ADI` çalıştırılır. `site/` klasörü, tek dosyalık `site.html` ve sunucuya kurulacak `yayin/` klasörü (`yayin-paketi.zip`) çıkar. `gorsel/` içinde `firma-simge-180.png`, `-192.png` ve `-512.png` de olmalı.
 Firma bilgisi, logo ve fotoğraflar depoya konmaz (`.gitignore`).
+
+## Yayın paketi
+
+`sunucu/sunucu.js` ek paket istemeyen Node sunucusudur. Projeler, fotoğraflar, giriş kodları, sorular ve keşif istekleri orada durur; ziyaretçiye yalnızca vitrindeki bilgiler gönderilir. Kurulum adımları `sunucu/KURULUM.md` içindedir.
+Denemek için: `node sunucu/test.js firma-ozel/ADI/yayin`
 
 ## Sınırlar
 
-Bu bir demodur. Kayıtlar yalnızca açıldığı tarayıcıda (localStorage) durur, başka telefona gitmez.
-Gerçek üründe sunucu, kullanıcı girişi, bildirim ve KVKK metinleri gerekir.
+Demoda kayıtlar yalnızca açıldığı tarayıcıda (localStorage) durur. Yayın paketi tek sunucuda çalışır ve kayıtları dosyada tutar, bir firma için yeterlidir.
+SMS ve e-posta bildirimi yoktur. KVKK metni taslaktır, yayından önce hukukçu onayı gerekir.

@@ -1,0 +1,20 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADRES: https://${ALAN_ADI:?.env dosyasına ALAN_ADI yazın}
+      YAYIN: ${YAYIN:-0}
+      VEKIL: "1"
+    volumes: [veri:/veri]
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ALAN_ADI: ${ALAN_ADI}
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [site]
+volumes:
+  veri:
+  caddy:
