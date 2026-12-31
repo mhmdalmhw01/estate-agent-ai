@@ -65,7 +65,13 @@ summary:before,summary:after{content:"";position:absolute;right:6px;top:50%;widt
 form{display:grid;gap:16px}.kutu{background:#121417f2;border-radius:18px;padding:clamp(20px,3vw,36px)}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}input,select,textarea{width:100%;min-height:50px;padding:11px 14px;font-size:16px;background:#0a0b0c;border:1px solid #6b6e73;border-radius:10px}::placeholder{color:#918c82;opacity:1}textarea{min-height:100px;resize:vertical}
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-footer{padding-block:44px;border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:start}footer .logo{margin-bottom:6px}
+footer{background:#08090a;border-top:1px solid var(--line);padding-block:clamp(44px,6vw,76px) 28px}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:36px 48px;align-items:start}footer .logo{margin-bottom:14px}footer h3{font-size:16px;color:var(--gold2);margin-bottom:8px}
+footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;overflow-wrap:anywhere}footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#v-iletisim li{padding-bottom:10px}#v-iletisim span{display:block;font-size:14px;color:var(--soft)}#v-iletisim li a,#v-iletisim p{color:var(--ink);font-weight:500;overflow-wrap:anywhere}#v-iletisim p{padding-block:6px}
+.falt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(28px,4vw,52px);padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:960px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}.fg>:first-child{grid-column:1/-1}}@media(max-width:620px){.fg>:last-child{grid-column:1/-1}}
+#hakkimizda .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(36px,6vw,88px);align-items:center}#hakkimizda img{width:100%;height:clamp(260px,38vw,500px);object-fit:cover;border-radius:18px}#hakkimizda .bilgi{margin-top:30px}#v-hak{margin-top:20px;font-size:18px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}@media(max-width:860px){#hakkimizda .in{grid-template-columns:minmax(0,1fr)}}
 
 .ust{position:relative;isolation:isolate;overflow:hidden;min-height:560px;display:grid;align-items:end}.ust .res{position:absolute;inset:0;z-index:-2}.ust .res img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
 .ust:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c0d0fe6,#0c0d0f80 45%,transparent 72%),linear-gradient(transparent 55%,var(--bg))}
@@ -109,7 +115,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 
 <main id="v-site">
 <header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a>
-<nav aria-label="Site"><a href="#projeler" data-git>Projeler</a><a href="#yuksel" data-git>İnşaat takibi</a><a href="#surec" data-git>Süreç</a><a href="#sorular" data-git>Sorular</a></nav>
+<nav aria-label="Site"><a href="#projeler" data-git>Projeler</a><a href="#yuksel" data-git>İnşaat takibi</a><a href="#surec" data-git>Süreç</a><a href="#hakkimizda" data-git>Hakkımızda</a><a href="#sorular" data-git>Sorular</a></nav>
 <a class="btn s" href="#basvuru" data-git>Keşif iste</a></div></header>
 
 <section id="acilis"><img id="v-gor" src="gorsel/acilis.webp" alt="Firmanın yaptığı bina" fetchpriority="high"><div class="in">
@@ -132,6 +138,8 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <li><h3>Yıkım ve inşaat</h3><p>Her aşamanın fotoğrafı daire sahibi ekranına eklenir.</p></li>
 <li><h3>İskân ve anahtar</h3><p>Yapı kullanma izni alınır, daireler teslim edilir.</p></li></ol></div></section>
 
+<section id="hakkimizda"><div class="in"><img src="gorsel/mercan.webp" alt="Tamamlanmış bir bina" loading="lazy"><div><h2>Hakkımızda</h2><p id="v-hak"></p><dl class="bilgi" id="v-kurum"></dl></div></div></section>
+
 <section id="sorular"><div class="in"><div><h2>İmzadan önce sorun</h2><p class="soft" style="margin-top:18px;max-width:26em">Bu soruların cevabını görüştüğünüz her firmadan yazılı isteyin. Bizimkiler burada.</p></div><div id="v-sss"></div></div></section>
 
 <section id="basvuru"><img src="gorsel/defne.webp" alt="" loading="lazy"><div class="in"><div><h2>Binanıza birlikte bakalım</h2><p style="margin-top:20px;font-size:19px;max-width:26em">Birkaç bilgi yeterli. Sizi arayıp uygun bir keşif saati belirleriz.</p></div>
@@ -141,7 +149,11 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <label>Daire sayısı<input id="b-daire" type="number" min="1" max="500" inputmode="numeric"></label>
 <button class="btn r">Ücretsiz keşif iste</button><p class="small soft">Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
 
-<footer><div class="in"><div style="margin-right:auto"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft small" style="max-width:34em">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div><p class="soft" id="v-iletisim" style="white-space:pre-line;overflow-wrap:anywhere"></p><a class="soft" id="v-giris" href="#giris" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px">Daire sahibi girişi</a></div></footer>
+<footer><div class="in"><div class="fg"><div><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft" style="max-width:24em">Kentsel dönüşüm ve konut inşaatı.</p></div>
+<nav aria-label="Kurumsal"><h3>Kurumsal</h3><ul><li><a href="#hakkimizda" data-git>Hakkımızda</a></li><li><a href="#projeler" data-git>Projelerimiz</a></li><li><a href="#haritada" data-git>Nerelerdeyiz?</a></li><li><a href="#surec" data-git>Nasıl çalışıyoruz?</a></li></ul></nav>
+<nav aria-label="Daire sahipleri"><h3>Daire sahipleri</h3><ul><li><a href="#basvuru" data-git>Ücretsiz keşif iste</a></li><li><a href="#yuksel" data-git>İnşaat takibi</a></li><li><a href="#sorular" data-git>Sık sorulan sorular</a></li><li><a href="#giris" id="v-giris">Daire sahibi girişi</a></li></ul></nav>
+<div><h3>İletişim</h3><ul id="v-iletisim"></ul></div></div>
+<div class="falt"><p>© <span id="v-yil"></span> <span data-firma>Örnek Yapı</span></p><p id="v-belge"></p><p style="flex-basis:100%">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div></div></footer>
 </main>
 
 <main id="v-proje" hidden><header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a><a class="btn s" href="#projeler" data-git>Tüm projeler</a></div></header><div id="proje"></div></main>
@@ -186,6 +198,7 @@ dialog form{gap:14px}dialog h2{font-size:clamp(24px,3vw,32px)}dialog .harita{hei
 <dialog id="w-pencere" aria-labelledby="w-baslik"><form id="f-vitrin"><h2 id="w-baslik">Vitrin sayfası</h2>
 <fieldset><legend>Açılış</legend><label>Başlık<input id="w-bas" required maxlength="70"></label><label>Açıklama<textarea id="w-metin" maxlength="260"></textarea></label>
 <img id="w-gor" alt="Açılış görseli"><div class="row"><label class="btn s dosya">Görseli değiştir<input type="file" id="w-foto" accept="image/*"></label><button type="button" class="btn s" id="w-eski">Örnek görsele dön</button></div><p class="small soft" id="w-not" role="status"></p></fieldset>
+<fieldset><legend>Hakkımızda</legend><label>Firma tanıtımı<textarea id="w-hak" maxlength="900" style="min-height:170px"></textarea></label></fieldset>
 <fieldset><legend>Projelerin sırası</legend><p class="small soft">İşaretini kaldırdığınız proje vitrinde görünmez.</p><ul id="w-sira"></ul></fieldset>
 <fieldset><legend>Görünen bölümler</legend><div id="w-bol"></div></fieldset>
 <fieldset><legend>Sık sorulan sorular</legend><ul id="w-sss"></ul><button type="button" class="btn s" id="w-sssek" style="justify-self:start">Soru ekle</button></fieldset>
@@ -221,9 +234,9 @@ const ANAHTAR='donusum-demo-2';
 /* örnek projelerin ilk görselleri */
 const EK={cinar:['kat6','kat5','kat4'],yonca:['asama8'],defne:['asama12','acilis'],mercan:['acilis'],zeytin:['kat5','kat4'],ladin:['acilis','asama12']};
 const ornekGal=id=>EK[id]?[id,...EK[id]].map(x=>`gorsel/${x}.webp`):[];
-const VIT=()=>({bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Merkez: Güngören, İstanbul',site:'ornekyapi.example',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
+const VIT=()=>({bas:'Eski binanız, yeni eviniz olsun',metin:"Türkiye'nin farklı illerinde riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.",gor:'',tel:'0212 555 00 00',posta:'bilgi@ornekyapi.example',adres:'Güngören, İstanbul',hak:'Eski ve riskli binaları yıkıp yerine depreme dayanıklı konutlar yapıyoruz. Keşiften anahtar teslimine kadar bütün işi tek elden yürütüyoruz.\n\nHer daire sahibi, binasının hangi aşamada olduğunu telefonundan görür ve sorusunu doğrudan bize yazar.',site:'ornekyapi.example',grup:'E grubu',no:'0000 0000 0000',kapali:[],gizli:[],
  sss:[{s:'Yetki belgeniz var mı?',c:"Evet. Belge grubumuz ve numaramız sayfanın en altında yazıyor. e-Devlet'teki Müteahhit Bilgileri Sorgulama hizmetinden kontrol edebilirsiniz."},{s:'Bitirdiğiniz binaları görebilir miyiz?',c:'Evet. Tamamlanan her projenin yeri, daire sayısı ve teslim tarihi bu sitede yazıyor. Binaları birlikte gezebiliriz.'},{s:'İnşaat gecikirse ne olur?',c:'Teslim tarihi ve gecikme tazminatı sözleşmede yer alır. Gecikme olursa nedenini daire sahibi ekranında da yazarız.'},{s:'Teminat veriyor musunuz?',c:'Teminatın türü ve tutarı bina bazında belirlenir, sözleşmeye eklenir.'}]});
-const BOLUM=[['haritada','Nerelerdeyiz haritası'],['yuksel','İnşaat takibi'],['surec','Süreç adımları'],['sorular','Sık sorulan sorular'],['basvuru','Keşif formu']];
+const BOLUM=[['haritada','Nerelerdeyiz haritası'],['yuksel','İnşaat takibi'],['surec','Süreç adımları'],['hakkimizda','Hakkımızda'],['sorular','Sık sorulan sorular'],['basvuru','Keşif formu']];
 const ilk=()=>({firma:'Örnek Yapı',kod:{},oturum:'',vit:VIT(),proje:ORNEK.map(p=>({...p,gal:ornekGal(p.id)})),
  konum:{cinar:{e:41.01026,b:28.86996,a:'Haznedar Mahallesi, Güngören, İstanbul'},yonca:{e:41.01637,b:28.86955,a:'Akıncılar Mahallesi, Güngören, İstanbul'},defne:{e:41.01222,b:28.87435,a:'Güven Mahallesi, Güngören, İstanbul'},mercan:{e:41.02158,b:28.87346,a:'Merkez Mahallesi, Güngören, İstanbul'},zeytin:{e:38.464,b:27.12,a:'Karşıyaka, İzmir'},ladin:{e:39.89,b:32.86,a:'Çankaya, Ankara'}},
  kayit:[{t:'28 Aralık 2026',p:'cinar',a:6,g:'kat6',n:'3. katın betonu döküldü. Beton numuneleri laboratuvara gitti, sonuç gelince 4. kata geçeceğiz.'},
@@ -274,8 +287,11 @@ function siteCiz(){
  $('v-bas').textContent=V.bas;$('v-metin').textContent=V.metin;const ag=V.gor||'gorsel/acilis.webp';if($('v-gor').getAttribute('src')!==ag)$('v-gor').src=ag;
  BOLUM.forEach(([k])=>{const y=V.kapali.includes(k);$(k).hidden=y;document.querySelectorAll(`#v-site a[href="#${k}"]`).forEach(a=>a.hidden=y)});
  const sj=JSON.stringify(V.sss);if($('v-sss').dataset.j!==sj){$('v-sss').dataset.j=sj;$('v-sss').innerHTML=V.sss.map((q,i)=>`<details${i?'':' open'}><summary>${esc(q.s)}</summary><p style="white-space:pre-line">${esc(q.c)}</p></details>`).join('')}
- $('v-iletisim').textContent=[V.tel,V.posta,V.adres,(V.grup||V.no)&&'Yetki belgesi: '+[V.grup,V.no].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+ const adr=V.adres.replace(/^Merkez:\s*/,''),belge=[V.grup,V.no].filter(Boolean).join(', ');
+ $('v-iletisim').innerHTML=[V.tel&&`<span>Telefon</span><a href="tel:${esc(V.tel.replace(/[^\d+]/g,''))}">${esc(V.tel)}</a>`,V.posta&&`<span>E-posta</span><a href="mailto:${esc(V.posta)}">${esc(V.posta)}</a>`,adr&&`<span>Adres</span><p>${esc(adr)}</p>`].filter(Boolean).map(x=>`<li>${x}</li>`).join('');$('v-iletisim').parentNode.hidden=!(V.tel||V.posta||adr);
+ $('v-belge').textContent=belge&&'Yetki belgesi: '+belge;$('v-yil').textContent=new Date().getFullYear();$('v-hak').textContent=V.hak;
  const bit=gor.filter(p=>bittiMi(p)>=12);
+ $('v-kurum').innerHTML=[['Merkez',adr],['Yetki belgesi',V.grup],['Tamamlanan proje',bit.length],['Devam eden proje',gor.length-bit.length]].filter(x=>x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(String(b))}</dd></div>`).join('');
  $('sayilar').innerHTML=[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',gor.length-bit.length],['Çalıştığımız il',new Set(gor.map(p=>p.il)).size],...(V.grup?[['Yetki belgesi',esc(V.grup)]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
  const iller=[...new Set(gor.map(p=>p.il))].sort((a,b)=>a.localeCompare(b,'tr'));if(!iller.includes(ilS))ilS='';$('il-suz').innerHTML='<option value="">Bütün iller</option>'+iller.map(i=>`<option${i===ilS?' selected':''}>${esc(i)}</option>`).join('');
@@ -464,7 +480,7 @@ let vT,vS;
 const vSira=()=>$('w-sira').innerHTML=vS.map((p,i)=>`<li><label class="onay"><input type="checkbox" data-gor="${esc(p.id)}"${vT.gizli.includes(p.id)?'':' checked'}>${esc(p.ad)}</label><button type="button" data-yon="-1" data-i="${i}" aria-label="${esc(p.ad)}: yukarı al"${i?'':' disabled'}>↑</button><button type="button" data-yon="1" data-i="${i}" aria-label="${esc(p.ad)}: aşağı al"${i<vS.length-1?'':' disabled'}>↓</button></li>`).join('');
 const vSss=()=>$('w-sss').innerHTML=vT.sss.map((q,i)=>`<li><label>Soru<input data-s="${i}" maxlength="120" value="${esc(q.s)}"></label><label>Cevap<textarea data-c="${i}" maxlength="600">${esc(q.c)}</textarea></label><button type="button" class="btn s" data-at="${i}">Soruyu çıkar</button></li>`).join('');
 const vGor=m=>{$('w-gor').src=vT.gor||'gorsel/acilis.webp';$('w-eski').hidden=!vT.gor;$('w-not').textContent=m||''};
-$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
+$('w-ac').addEventListener('click',()=>{vT=structuredClone(D.vit);vS=[...D.proje];for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak'])$('w-'+k).value=vT[k];$('w-bol').innerHTML=BOLUM.map(([k,a])=>`<label class="onay"><input type="checkbox" data-bol="${k}"${vT.kapali.includes(k)?'':' checked'}>${a}</label>`).join('');vSira();vSss();vGor();$('bildir').hidden=true;$('w-pencere').showModal();$('w-pencere').scrollTop=0});
 $('w-sira').addEventListener('click',e=>{const b=e.target.closest('[data-yon]');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.yon;[vS[i],vS[j]]=[vS[j],vS[i]];vSira();const l=$('w-sira').querySelectorAll(`[data-i="${j}"]`);(l[b.dataset.yon==='1'?1:0].disabled?l[b.dataset.yon==='1'?0:1]:l[b.dataset.yon==='1'?1:0]).focus()});
 $('w-sira').addEventListener('change',e=>{const id=e.target.dataset.gor;vT.gizli=vT.gizli.filter(x=>x!==id);if(!e.target.checked)vT.gizli.push(id)});
 $('w-sss').addEventListener('input',e=>{const{s,c}=e.target.dataset;if(s)vT.sss[+s].s=e.target.value;if(c)vT.sss[+c].c=e.target.value});
@@ -473,7 +489,7 @@ $('w-sssek').addEventListener('click',()=>{vT.sss.push({s:'',c:''});vSss();$('w-
 $('w-foto').addEventListener('change',async e=>{const d=e.target.files[0],h=vT;if(!d)return;try{h.gor=await kucult(d,1600,.72);if(h===vT)vGor()}catch{vGor('Bu dosya açılamadı. JPEG veya PNG bir fotoğraf seçin.')}e.target.value=''});
 $('w-eski').addEventListener('click',()=>{vT.gor='';vGor()});$('w-vazgec').addEventListener('click',()=>$('w-pencere').close());
 $('f-vitrin').addEventListener('submit',e=>{e.preventDefault();const bas=$('w-bas').value.trim();if(!bas){$('w-bas').value='';return $('w-bas').reportValidity()}
- const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','site','grup','no'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
+ const eski={vit:D.vit,proje:D.proje};for(const k of['bas','metin','tel','posta','adres','site','grup','no','hak'])vT[k]=$('w-'+k).value.trim();vT.kapali=[...$('w-bol').querySelectorAll('input')].filter(x=>!x.checked).map(x=>x.dataset.bol);vT.sss=vT.sss.map(q=>({s:q.s.trim(),c:q.c.trim()})).filter(q=>q.s&&q.c);
  vT.site=vT.site.replace(/^https?:\/\//i,'').replace(/[\s#?].*$/,'').replace(/\/+$/,'');D.vit=vT;D.proje=vS;const tamam=sakla();ciz();$('w-pencere').close();if(tamam)bildir('Vitrin güncellendi.','Vitrini gör',()=>location.hash='site');else{Object.assign(D,eski);sakla();ciz();bildir('Kaydedilemedi, telefonun hafızası doldu. Birkaç görsel çıkarıp yeniden deneyin.')}});
 
 /* proje fotoğrafını büyüt */
