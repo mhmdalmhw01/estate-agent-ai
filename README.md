@@ -19,8 +19,14 @@ Yeniden üretmek için `pip install bpy` kurup `demo/gorsel-uretim/uret.sh CIKTI
 
 ## Harita
 
-`demo/harita.js`, Güngören'in sokaklarını, binalarını ve mahalle sınırlarını içerir. Dış harita hizmeti kullanılmaz.
-Veri: © OpenStreetMap katkıcıları, Overture Maps Foundation (ODbL). `demo/harita-uretim/` içindeki iki betikle yeniden üretilir.
+Dış harita hizmeti kullanılmaz, veri dosyaları depodadır:
+
+- `demo/turkiye.js`: il ve ilçe sınırları, ana yollar
+- `demo/iller.js`: formlardaki il ve ilçe listesi
+- `demo/harita.js`: yalnızca Güngören'in sokakları, binaları ve mahalleleri
+
+Veri: © OpenStreetMap katkıcıları, Overture Maps Foundation (ODbL); ana yollar Natural Earth. `demo/harita-uretim/` içindeki betiklerle yeniden üretilir.
+Gerçek üründe bütün ülkede sokak gösteren bir harita hizmeti bağlanmalı.
 
 ## Sınırlar
 

@@ -3,7 +3,7 @@ import sys,os,re,json,urllib.request,concurrent.futures as cf
 import pyarrow as pa,pyarrow.parquet as pq,pyarrow.compute as pc,pyarrow.fs as fs
 os.makedirs('map',exist_ok=True)
 th,ty,cols=sys.argv[1],sys.argv[2],sys.argv[3].split(',')
-X0,Y0,X1,Y1=28.848,41.000,28.902,41.044
+X0,Y0,X1,Y1=28.848,41.000,28.902,41.044  # Türkiye sınırları için: 25.5,35.7,44.9,42.2 ve ülke=TR, tür=region+county süzgeci
 ca=os.environ.get('SSL_CERT_FILE') or '/root/.ccr/ca-bundle.crt'
 import pyarrow.fs as pf
 pf.initialize_s3(pf.S3LogLevel.Error); 

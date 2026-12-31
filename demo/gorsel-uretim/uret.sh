@@ -6,6 +6,8 @@ u acilis asama=12 en=2000 boy=1200 ornek=72
 u cinar asama=6 isik=gun kamera=kose en=1200 boy=900 ornek=48
 u yonca asama=9 stil=yonca isik=gun kamera=kose en=1200 boy=900 ornek=48
 u defne stil=defne kamera=kose en=1200 boy=900 ornek=56
+u zeytin asama=5 stil=defne isik=gun kamera=kose en=1200 boy=900 ornek=48
+u ladin stil=yonca kamera=cephe en=1200 boy=900 ornek=56
 u mercan stil=mercan isik=gun kamera=kose en=1200 boy=900 ornek=48
 u kat6 asama=6 isik=gun kamera=yakin en=1200 boy=800 ornek=40
 u kat5 asama=5 kamera=yakin en=1200 boy=800 ornek=48
