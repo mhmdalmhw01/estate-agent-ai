@@ -6,15 +6,16 @@
 <meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve yönetici paneli. Panelden her projenin konumu haritada işaretlenir. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Siyah ve altın tasarımda, zeminde Güngören sokakları ve gezen ışıklar görünür; girişte ustaların kat kat yükselttiği bir binanın canlandırma filmi oynar. İnşaat takip paneli, müteahhit web sitesi örneği.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a08">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&family=Lexend:wght@300..700&family=Archivo:wdth,wght@125,800&family=Architects+Daughter&family=Marcellus&family=Oswald:wght@500&family=Playfair+Display:ital,wght@1,500&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0a08;--bg2:#171510;--bg3:#262219;--ink:#f3efe7;--soft:#bbb3a3;--line:#3b3529;--gold:#d6b26c;--gold2:#ecd4a0;--ongold:#1a140a;--ok:#7fc49a}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background-color:var(--zemin);transition:background-color 1.4s}@property --zemin{syntax:"<color>";inherits:true;initial-value:#0b0a08}
 body{margin:0;color:var(--ink);font:16px/1.6 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:70px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance}
-/* ziyaretçi ve daire sahibi ekranlarında yazıt harfi; yönetici paneli sade kalır */
-:is(#v-site,#v-proje,#v-malik) :is(h1,h2,h3,output){font-family:Marcellus,"Palatino Linotype",Palatino,Georgia,serif;font-weight:400;letter-spacing:-.018em;line-height:1.1}:is(#v-site,#v-proje,#v-malik) h3{letter-spacing:-.005em;line-height:1.25}
+/* ziyaretçi ve daire sahibi ekranlarında okunaklı başlık harfi */
+:is(#v-site,#v-proje,#v-malik) :is(h1,h2,h3,output){font-family:Lexend,"Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.12}:is(#v-site,#v-proje,#v-malik) h3{letter-spacing:-.012em;line-height:1.3}
+:is(#v-site,#v-proje) .in{width:min(1280px,100% - clamp(40px,9vw,150px))}
 h1{font-size:clamp(40px,5.7vw,82px)}h2{font-size:clamp(32px,4.4vw,58px)}h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 a{color:inherit}img,svg{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}::selection{background:var(--gold);color:var(--ongold)}
@@ -33,18 +34,23 @@ header .in{display:flex;align-items:center;gap:32px;min-height:76px}header{borde
 .logo svg{width:30px;height:30px;flex:none}header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-size:15px;padding:12px 0}header nav a:hover{color:var(--gold2)}
 @media(max-width:860px){header nav{display:none}}
 
-#acilis{position:relative;padding:0;min-height:clamp(620px,100svh - 62px,960px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
-#v-bina{position:absolute;inset:0;z-index:-1}#v-bina img,#v-bina video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 62%}
-#v-bina:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a08cc,#0b0a0833 17%,transparent 30%),linear-gradient(90deg,#0b0a08f5,#0b0a08d1 27%,#0b0a0870 46%,transparent 64%),linear-gradient(transparent 64%,#0b0a08b8 84%,#0b0a08f2)}
-#v-bina.foto{inset:77px 0 0 38%}#v-bina.foto:after,#v-bina.foto video{display:none}#v-bina.foto img{object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+#acilis{position:relative;padding:0;min-height:clamp(600px,100svh - 62px,960px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
+#v-bina{position:absolute;inset:0 0 0 16%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 44%)}#v-bina img,#v-bina video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 62%}
+#v-bina:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a08cc,#0b0a0833 17%,transparent 30%),linear-gradient(90deg,#0b0a08d9 22%,transparent 50%),linear-gradient(transparent 66%,#0b0a08b8 86%,#0b0a08f2)}
+#v-bina.foto{inset:77px 0 0 38%;mask-image:none}#v-bina.foto:after,#v-bina.foto video{display:none}#v-bina.foto img{object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
 #v-kont{display:flex;align-items:center;justify-self:end;gap:14px;padding-left:16px;border-radius:8px;background:#0b0a08a6;font-size:14px;color:#e4ddd0}#v-kont[hidden]{display:none}#v-dur{min-height:44px;padding:0 16px;border:1px solid #ffffff4d;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}#v-dur:hover{border-color:var(--gold2)}
-#acilis .in{padding-block:clamp(124px,17vh,184px) 28px;display:grid;gap:30px;align-content:start}#acilis h1{font-size:clamp(48px,min(7vw,13.5svh),112px);line-height:1;letter-spacing:-.026em;max-width:7.4em;color:#fbf5e9}#acilis .soz{max-width:27em;font-size:18px;line-height:1.7;color:#e2dbcd;text-wrap:pretty}#acilis .row{gap:12px 32px;margin-top:6px}
+#acilis .in{padding-block:108px 24px;display:grid;gap:26px;align-content:center}#acilis h1{font-size:clamp(42px,min(5.2vw,10.5svh),84px);line-height:1.08;letter-spacing:-.036em;max-width:8.2em;color:#fff9ee}#acilis .soz{max-width:26em;font-size:18px;line-height:1.65;color:#ece5d8;text-wrap:pretty}#acilis .row{gap:12px 32px;margin-top:8px}
 #acilis .btn:not(.r){border:0;background:none;padding:10px 0;border-radius:0}#acilis .btn:not(.r) span{padding-bottom:5px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}#acilis .btn:not(.r):hover span{background-size:38% 1px}
-#acilis .in.alt{padding-block:0 30px;gap:18px}#sayilar{border-top:1px solid #ecd4a052;padding-top:20px;display:flex;flex-wrap:wrap;gap:16px 48px}#sayilar .say{display:flex;flex-direction:column-reverse}
-#sayilar dt{font-size:15px;color:#d2cabb}#sayilar dd{font:400 38px/1.15 Marcellus,Palatino,Georgia,serif}
-#sayilar .alan{flex:1}#sayilar .alan dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#sayilar .alan dd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 36px;font-size:clamp(19px,1.75vw,25px);line-height:1.3;color:#f3ead8}
-@media(min-width:761px) and (max-width:1080px){#v-bina img,#v-bina video{object-position:66% 62%}#v-bina:after{background:linear-gradient(#0b0a08cc,#0b0a0833 17%,transparent 30%),linear-gradient(90deg,#0b0a08f5,#0b0a08e6 38%,#0b0a08a8 58%,#0b0a0826 82%,transparent),linear-gradient(transparent 68%,#0b0a08c4 87%,#0b0a08f2)}#acilis .soz{max-width:24em}}
-@media(max-width:760px){#acilis{min-height:0;grid-template-rows:none}#v-bina,#v-bina.foto{position:relative;inset:auto;aspect-ratio:8/9}#v-bina img{object-position:81% 50%}#v-bina.foto{aspect-ratio:6/5}#v-bina.foto img{mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent)}#v-bina video{object-position:50% 50%}#v-bina:after{background:linear-gradient(#0b0a08,transparent 24%,transparent 84%,#0b0a08)}#v-kont{justify-self:stretch;justify-content:space-between;padding-left:0;background:none}#acilis .in{padding-block:112px 16px;gap:20px}#acilis h1{font-size:clamp(42px,13vw,64px)}#acilis .in.alt{padding-block:18px 36px}#acilis:after{display:none}#acilis .row{gap:24px;flex-wrap:nowrap}#acilis .btn{white-space:nowrap}#acilis .btn.r{padding-inline:20px}#sayilar:not(:has(.alan)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#sayilar dt{font-size:14px;line-height:1.35}#sayilar dd{font-size:30px}#sayilar .alan dd{justify-content:start;gap:8px 28px;font-size:20px}#acilis .soz{font-size:17px}}
+#acilis .in.alt{padding-block:0 26px;gap:18px}#sayilar{border-top:1px solid #ecd4a052;padding-top:20px;display:flex;flex-wrap:wrap;gap:16px 48px}#sayilar .say{display:flex;flex-direction:column-reverse}
+#sayilar dt{font-size:15px;color:#d2cabb}#sayilar dd{font:500 34px/1.2 Lexend,Arial,sans-serif;letter-spacing:-.02em}
+#sayilar .alan dt,#sayilar .oku{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* akan şerit: her hizmet ayrı harfle, sola doğru */
+#sayilar:has(.alan){display:block;margin-inline:calc(50% - 50vw);padding:0;background:#0b0a0880}#acilis .in.alt:has(.alan){padding-bottom:0}#sayilar .alan dd{font:400 34px/1 Lexend,Arial,sans-serif;color:#f6eedf;overflow:hidden;cursor:pointer}
+.serit{display:flex;width:max-content;animation:serit var(--sure,60s) linear infinite}.serit>div{display:flex;flex:none}.serit span{display:flex;align-items:center;height:84px;white-space:nowrap}.serit span:after{content:"";width:7px;height:7px;margin-inline:44px;background:var(--gold);transform:rotate(45deg)}
+.serit .h0{font:800 .86em Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.01em}.serit .h1{font:italic 500 1.12em "Playfair Display",Georgia,serif}.serit .h2{font:500 1.04em Oswald,"Arial Narrow",sans-serif;letter-spacing:.01em}.serit .h3{font:400 1.14em Marcellus,Palatino,serif}.serit .h4{font:400 1em "Architects Daughter",cursive}
+@keyframes serit{to{transform:translateX(-50%)}}.alan.dur .serit{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.serit{animation:none}#sayilar .alan dd{overflow-x:auto}}@media(hover:hover){.alan:hover .serit{animation-play-state:paused}}
+@media(min-width:761px) and (max-width:1080px){#v-bina{inset:0 0 0 30%}#v-bina img,#v-bina video{object-position:80% 62%}#acilis h1{font-size:clamp(42px,5.6vw,58px)}#acilis .soz{max-width:20em}}
+@media(max-width:760px){#acilis{min-height:0;grid-template-rows:none}#v-bina,#v-bina.foto{position:relative;inset:auto;aspect-ratio:8/9;mask-image:none}#v-bina img{object-position:81% 50%}#v-bina.foto{aspect-ratio:6/5}#v-bina.foto img{mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent)}#v-bina video{object-position:50% 50%}#v-bina:after{inset:-1px;background:linear-gradient(#0b0a08,transparent 24%,transparent 84%,#0b0a08 99%)}#v-kont{justify-self:stretch;justify-content:space-between;padding-left:0;background:none}#acilis .in{padding-block:112px 16px;gap:20px}#acilis h1{font-size:clamp(34px,10.4vw,60px)}#acilis .in.alt{padding-block:18px 36px}#acilis:after{display:none}#acilis .row{gap:24px;flex-wrap:nowrap}#acilis .btn{white-space:nowrap}#acilis .btn.r{padding-inline:20px}#sayilar:not(:has(.alan)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#sayilar dt{font-size:14px;line-height:1.35}#sayilar dd{font-size:30px}#sayilar .alan dd{font-size:26px}.serit span{height:68px}.serit span:after{margin-inline:28px}#acilis .soz{font-size:17px}}
 
 .bas{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,52px)}.bas h2{max-width:13em}
 .sec{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg2);border-radius:8px;padding:4px}.sec button{min-height:44px;padding:6px 18px;border:0;border-radius:8px;background:none;color:var(--soft);font-weight:500;cursor:pointer}.sec button[aria-pressed=true]{background:var(--ink);color:#0b0a08}
@@ -56,7 +62,7 @@ header .in{display:flex;align-items:center;gap:32px;min-height:76px}header{borde
 
 #yuksel .kat{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px 56px;align-items:end}
 .sahne{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/3;background:var(--bg3)}.sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.sahne img.v{opacity:1}
-#yuksel output{display:block;font-size:clamp(32px,3.5vw,48px);margin-bottom:12px}#y-not{min-height:6.4em;color:var(--soft)}
+#yuksel output{display:block;font-size:clamp(30px,3.2vw,44px);margin-bottom:12px}#y-not{min-height:6.4em;color:var(--soft)}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--y,50%),#4d4637 0)}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--y,50%),#4d4637 0)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--gold2);border:0}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold2);border:0}
@@ -370,6 +376,11 @@ const ILK='gorsel/insaat-ilk.webp',SONK='gorsel/insaat-son.webp',film=$('v-film'
 const filmYaz=()=>{dur.textContent=film.ended?'Yeniden izle':film.paused?'Devam et':'Durdur'};
 const filmSon=()=>{film.hidden=true;$('v-gor').src=SONK};
 const filmOyna=()=>film.play().then(()=>{film.hidden=false},e=>{if(e.name==='NotAllowedError'){filmElle=true;filmSon();dur.textContent='Filmi izle'}});
+/* hizmetler akan şeritte; ekran okuyucuya bir kez okunur */
+function seritHtml(h){const l=h.split(',').map(x=>x.trim()).filter(Boolean).map(x=>x[0].toLocaleUpperCase('tr')+x.slice(1));if(!l.length)return'';
+ const bir=l.map((x,i)=>`<span class="h${i%5}">${esc(x)}</span>`).join(''),kat=Math.ceil(100/(l.join('').length+l.length*4)),yari=`<div>${bir.repeat(kat)}</div>`;
+ return `<div class="alan"><dt>Çalışma alanlarımız</dt><dd><p class="oku">${esc(l.join(', '))}</p><div class="serit" aria-hidden="true" style="--sure:${Math.round(kat*(l.join('').length+l.length*4)*.5)}s">${yari}${yari}</div></dd></div>`}
+document.addEventListener('click',e=>e.target.closest('#sayilar .alan')?.classList.toggle('dur'));
 function acilisCiz(g){const k=$('v-bina');if(k.dataset.g===(g||'film'))return;k.dataset.g=g||'film';k.classList.toggle('foto',!!g);$('v-kont').hidden=!!g;
  if(g){film.pause();$('v-gor').src=g;return}
  if(film.src){$('v-gor').src=SONK;return}
@@ -377,7 +388,7 @@ function acilisCiz(g){const k=$('v-bina');if(k.dataset.g===(g||'film'))return;k.
  film.src=`gorsel/insaat${innerWidth>760?'':'-dar'}.mp4`;
  for(const o of['play','pause','ended'])film.addEventListener(o,filmYaz);film.addEventListener('error',()=>{if(!film.src)return;filmSon();dur.hidden=true});
  new IntersectionObserver(l=>{filmGor=l.at(-1).isIntersecting;if(!filmGor)film.pause();else if(!filmElle&&!film.ended&&k.dataset.g==='film')filmOyna()},{threshold:.15}).observe(k)}
-dur.addEventListener('click',()=>{if(film.paused){filmElle=false;filmOyna()}else{filmElle=true;film.pause()}});
+dur.addEventListener('click',()=>{if(film.paused){filmElle=false;filmOyna()}else{filmElle=true;film.pause()}document.querySelector('#sayilar .alan')?.classList.toggle('dur',filmElle)});
 function siteCiz(){
  const V=D.vit,gor=D.proje.filter(p=>!V.gizli.includes(p.id)),asil=gor.filter(p=>!p.or);
  $('v-slogan').textContent=V.slogan;if(F.not)$('v-not').textContent=F.not;if(F.hakGor&&$('v-hakgor').getAttribute('src')!==F.hakGor)$('v-hakgor').src=F.hakGor;
@@ -389,7 +400,7 @@ function siteCiz(){
  $('v-belge').textContent=belge&&'Yetki belgesi: '+belge;$('v-yil').textContent=new Date().getFullYear();$('v-hak').textContent=V.hak;
  const bit=asil.filter(p=>bittiMi(p)>=12);
  $('v-kurum').innerHTML=[['Merkez',adr],['Yetki belgesi',V.grup],...(V.hizmet?[['Çalışma alanları',V.hizmet]]:[['Tamamlanan proje',bit.length],['Devam eden proje',asil.length-bit.length]])].filter(x=>x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(String(b))}</dd></div>`).join('');
- $('sayilar').innerHTML=V.hizmet?`<div class="alan"><dt>Çalışma alanlarımız</dt><dd>${V.hizmet.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x[0].toLocaleUpperCase('tr')+x.slice(1))}</span>`).join(' ')}</dd></div>`:[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',asil.length-bit.length],['Çalıştığımız il',new Set(asil.map(p=>p.il)).size],...(V.grup?[['Yetki belgesi',esc(V.grup)]]:[])].map(([a,b])=>`<div class="say"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('sayilar').innerHTML=V.hizmet?seritHtml(V.hizmet):[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',asil.length-bit.length],['Çalıştığımız il',new Set(asil.map(p=>p.il)).size],...(V.grup?[['Yetki belgesi',esc(V.grup)]]:[])].map(([a,b])=>`<div class="say"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
  const iller=[...new Set(gor.map(p=>p.il))].sort((a,b)=>a.localeCompare(b,'tr'));if(!iller.includes(ilS))ilS='';$('il-suz').innerHTML='<option value="">Bütün iller</option>'+iller.map(i=>`<option${i===ilS?' selected':''}>${esc(i)}</option>`).join('');
  $('il-suz').hidden=iller.length<2;$('t-ozet').textContent=[...new Set(asil.map(p=>p.il))].join(', ');
