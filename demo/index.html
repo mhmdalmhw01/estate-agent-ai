@@ -3,181 +3,146 @@
 <head>
 <meta charset="utf-8">
 <title>Kentsel dönüşüm demosu</title>
-<meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve şantiye ekranı. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Çizim bir sokak ve kat kat yükselen bir bina gösterir. İnşaat takip paneli, müteahhit web sitesi örneği.">
+<meta name="claude:search" content="Kentsel dönüşüm yapan bir inşaat firması için çalışan örnek: tanıtım sitesi, daire sahibi ekranı ve şantiye ekranı. Şantiyeden eklenen fotoğraf ve not, daire sahibinin ekranında görünür. Koyu ve altın renkli tasarım, akşam ışığında yeni bir bina ve kaydırınca kat kat yükselen inşaat gösterir. İnşaat takip paneli, müteahhit web sitesi örneği.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#12181d);--ink:light-dark(#17212a,#edf1f3);--soft:light-dark(#54616b,#a9b6be);
---line:light-dark(#d5dadd,#33404a);--field:light-dark(#eceeed,#1b242b);
---sky:light-dark(#a9d3e6,#14273a);--sky2:light-dark(#e3f0f0,#2d4760);--far:light-dark(#8fbacb,#1f3850);--mid:light-dark(#6f9caf,#182c40);
---red:light-dark(#c93417,#f0694c);--onred:light-dark(#fff,#1a0d09);
---con:light-dark(#c3c6c4,#8d969b);--con2:light-dark(#9ba09f,#6a747b);--hole:light-dark(#4b565d,#1c262e);
---brick:light-dark(#c2684c,#8d4a37);--brick2:light-dark(#a5523a,#713a2b);
---clad:light-dark(#f4f1ea,#c9c8c3);--clad2:light-dark(#d9d5cb,#a5a6a3);--glass:light-dark(#47697b,#f2cf7c);
---old1:light-dark(#d9b98c,#5b5348);--old2:light-dark(#c7cfae,#48534b);--road:light-dark(#4d565c,#0c1115)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:72px}
+:root{color-scheme:dark;--bg:#0c0d0f;--bg2:#15171a;--bg3:#1e2125;--ink:#f3efe7;--soft:#b6b0a4;--line:#32353a;--gold:#d6b26c;--gold2:#ecd4a0;--ongold:#1a140a;--ok:#7fc49a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:70px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.8vw,40px)}h3{font-size:19px;line-height:1.25}
-a{color:inherit}svg{display:block;max-width:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.in{width:min(1200px,100% - 36px);margin-inline:auto}
-section{padding-block:clamp(44px,6vw,80px)}
-.soft{color:var(--soft)}.small{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--ink);background:none;border-radius:4px;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.r{background:var(--red);border-color:var(--red);color:var(--onred)}
-.btn.s{min-height:44px;padding:6px 14px;font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-[hidden]{display:none!important}
+h1,h2{font-family:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(40px,5.7vw,82px)}h2{font-size:clamp(32px,4.4vw,58px)}h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}img,svg{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}::selection{background:var(--gold);color:var(--ongold)}
+[hidden]{display:none!important}.in{width:min(1280px,100% - 40px);margin-inline:auto}
+main>section{padding-block:clamp(64px,9vw,136px);scroll-margin-top:40px}
+.soft{color:var(--soft)}.small{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:1px solid #6b665c;background:#0c0d0f66;border-radius:26px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--gold)}.btn.r{background:linear-gradient(var(--gold2),var(--gold));border-color:var(--gold);color:var(--ongold)}.btn.r:hover{background:var(--gold2)}.btn.s{min-height:44px;padding:6px 18px;font-size:15px}
+#gecis{position:fixed;inset:auto 0 0;z-index:9;background:#08090af2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px;gap:4px}
+#gecis a{flex:1;max-width:210px;min-height:50px;display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:500;font-size:15px;border-radius:25px;position:relative;color:var(--soft)}
+#gecis a[aria-current]{background:var(--bg3);color:var(--ink)}#gecis b{position:absolute;top:3px;right:12px;background:var(--gold);color:var(--ongold);border-radius:10px;font-size:13px;line-height:20px;min-width:20px;padding:0 6px}
 
-/* demo değiştirici */
-#gecis{position:fixed;inset:auto 0 0;z-index:9;background:#17212a;color:#fff;display:flex;justify-content:center;padding:6px;gap:4px}
-#gecis a{flex:1;max-width:210px;min-height:52px;display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:600;font-size:15px;border-radius:4px;position:relative}
-#gecis a[aria-current]{background:#fff;color:#17212a}
-#gecis b{position:absolute;top:4px;right:10px;background:#c93417;color:#fff;border-radius:10px;font-size:13px;line-height:20px;min-width:20px;padding:0 6px}
+header .in{display:flex;align-items:center;gap:32px;min-height:76px}header{border-bottom:1px solid var(--line)}
+#v-site header{position:absolute;inset:0 0 auto;z-index:3;border-color:#ffffff24}
+.logo{display:flex;align-items:center;gap:12px;font:600 20px/1.1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;overflow-wrap:anywhere}
+.logo svg{width:30px;height:30px;flex:none}header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-size:15px;padding:12px 0}header nav a:hover{color:var(--gold2)}
+@media(max-width:860px){header nav{display:none}}
 
-header{background:var(--bg);border-bottom:1px solid var(--line)}
-header .in{display:flex;align-items:center;gap:24px;min-height:66px}
-.logo{font-weight:900;font-stretch:118%;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;overflow-wrap:anywhere;line-height:1.1}
-header nav{display:flex;gap:22px}header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
-@media(max-width:760px){header nav{display:none}}
+#acilis{position:relative;padding:0;min-height:min(920px,100svh - 62px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+#acilis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
+#acilis:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c0d0f99,transparent 22%),linear-gradient(90deg,#0c0d0fe0,#0c0d0f8c 38%,transparent 64%),linear-gradient(transparent 74%,#0c0d0fb3 94%,var(--bg))}
+#acilis .in{padding-block:130px 56px;display:grid;gap:26px}#acilis h1{max-width:9.5em}#acilis .soz{max-width:31em;font-size:19px;color:#dcd7cd}
+#sayilar{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:26px;padding-top:24px;border-top:1px solid #ffffff2e}
+#sayilar dt{font-size:15px;color:#cfc9be}#sayilar dd{font:600 32px/1.15 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.02em}
+@media(max-width:760px){#acilis{min-height:0}#acilis>img{height:min(66%,560px);object-position:73% 50%}#acilis:after{background:linear-gradient(#0c0d0fb3,transparent 18%),linear-gradient(transparent 18%,#0c0d0fd9 46%,var(--bg) 62%)}#acilis .in{padding-block:300px 40px;gap:20px}#sayilar{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:16px;justify-content:space-between}#sayilar dt{font-size:14px;line-height:1.35}#sayilar dd{font-size:24px;margin-top:4px}#acilis .soz{font-size:17px}}
 
-/* açılış */
-#acilis{padding:0;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden}#sokak svg{overflow:visible}
-#acilis .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:24px}
-#acilis .soz{padding-block:clamp(40px,7vw,96px);align-self:center;display:grid;gap:20px}
-#acilis p{font-size:18px;max-width:32em}
-#sokak{align-self:end}
-@media(max-width:760px){#acilis .in{grid-template-columns:minmax(0,1fr);gap:0;width:100%}#acilis .soz{padding:34px 18px 0}#sokak svg{height:350px;width:100%}}
+.bas{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,52px)}.bas h2{max-width:13em}
+.sec{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg2);border-radius:26px;padding:4px}.sec button{min-height:44px;padding:6px 18px;border:0;border-radius:22px;background:none;color:var(--soft);font-weight:500;cursor:pointer}.sec button[aria-pressed=true]{background:var(--ink);color:#0c0d0f}
+#liste{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,56px) 22px}
+#liste a{text-decoration:none;grid-column:span 7}#liste a:nth-child(4n+2),#liste a:nth-child(4n+3){grid-column:span 5}
+#liste figure{border-radius:14px;overflow:hidden;height:clamp(260px,38vw,520px);background:var(--bg2)}#liste img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}#liste a:hover img{transform:scale(1.03)}
+#liste .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:18px}#liste h3{font-size:24px}
+@media(max-width:760px){.sec{flex-wrap:nowrap}.sec button{padding:6px 12px;font-size:15px}#liste a,#liste a:nth-child(n){grid-column:1/-1}#liste figure{height:300px}}
 
-#guven{background:var(--ink);color:var(--bg);padding-block:26px}
-#guven dl{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:20px 36px;justify-content:space-between}
-#guven dt{font-size:14px;opacity:.8}#guven dd{font-size:24px;font-weight:800;font-stretch:110%;line-height:1.2}
-#guven p{margin-top:16px;font-size:14px;opacity:.8}
-@media(max-width:760px){#guven dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#yuksel{background:var(--bg2)}#yuksel .kat{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.sahne{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/3;background:var(--bg3)}.sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.sahne img.v{opacity:1}
+#yuksel output{display:block;font:600 clamp(30px,3.4vw,46px)/1.05 "Hanken Grotesk",Arial,sans-serif;letter-spacing:-.03em;margin-bottom:12px}#y-not{min-height:6.4em;color:var(--soft)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0;border:0;background:none;cursor:pointer;min-height:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--y,50%),#4a4d52 0)}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--y,50%),#4a4d52 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--gold2);border:0}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold2);border:0}
+@media(max-width:860px){#yuksel .kat{grid-template-columns:minmax(0,1fr)}}
 
-.bas{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
-.sec{display:flex;gap:6px}.sec button{min-height:44px;padding:6px 14px;border:0;border-radius:4px;background:var(--field);font-weight:600;cursor:pointer}
-.sec button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 22px}
-#liste a{text-decoration:none;display:grid;gap:12px;align-content:start}
-#liste .res{background:var(--sky);border-radius:4px;overflow:hidden}
-#liste a:hover h3{text-decoration:underline;text-underline-offset:4px}
-.cub{display:flex;gap:3px}.cub i{flex:1;height:8px;background:var(--line)}.cub i.v{background:var(--red)}
-
-#surec{background:var(--field)}
-#surec ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 36px}
-#surec li{border-top:4px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}
-@media(max-width:760px){#surec ol{grid-template-columns:minmax(0,1fr);gap:24px}}
-
-#sorular .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;min-height:44px}
-details p{padding-bottom:18px;max-width:62ch}
-#basvuru{background:var(--red);color:var(--onred)}
-#basvuru .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
-@media(max-width:760px){#sorular .in,#basvuru .in{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;gap:14px}.kutu{background:var(--bg);color:var(--ink);padding:clamp(18px,3vw,30px);border-radius:6px}
-label{display:grid;gap:5px;font-weight:600;font-size:15px}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;font-size:16px;font-weight:400;background:var(--bg);border:1.5px solid var(--soft);border-radius:4px}
-textarea{min-height:92px;resize:vertical}
+#surec ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 48px}#surec li{display:grid;gap:8px;align-content:start}#surec p{color:var(--soft)}#surec h3{font-size:23px}
+@media(max-width:860px){#surec ol{grid-template-columns:minmax(0,1fr);gap:30px}}
+#sorular .in,#basvuru .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px 72px}#sorular{padding-top:0}
+@media(max-width:860px){#sorular .in,#basvuru .in{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;font-weight:600;font-size:19px;padding:20px 40px 20px 0;position:relative}summary::-webkit-details-marker{display:none}
+summary:before,summary:after{content:"";position:absolute;right:6px;top:50%;width:16px;height:2px;background:var(--gold)}summary:after{transform:rotate(90deg)}details[open] summary:after{transform:none}details p{padding-bottom:22px;max-width:60ch;color:var(--soft)}
+#basvuru{position:relative;isolation:isolate;overflow:hidden}#basvuru>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}#basvuru:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),#0c0d0fb8 30%,#0c0d0fb8 80%,var(--bg))}
+form{display:grid;gap:16px}.kutu{background:#121417f2;border-radius:18px;padding:clamp(20px,3vw,36px)}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}input,select,textarea{width:100%;min-height:50px;padding:11px 14px;font-size:16px;background:#0a0b0c;border:1px solid #6b6e73;border-radius:10px}::placeholder{color:#918c82;opacity:1}textarea{min-height:100px;resize:vertical}
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-footer{padding-block:34px;border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer{padding-block:44px;border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:start}footer .logo{margin-bottom:6px}
 
-/* iç ekranlar */
-.ust{background:var(--sky)}
-.ust .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
-.ust .soz{padding-block:36px;display:grid;gap:16px;align-self:center}
-.ust .res{align-self:end;max-width:430px;width:100%;margin-inline:auto}
-@media(max-width:620px){.ust .in{grid-template-columns:minmax(0,1fr);gap:0}.ust .soz{padding-block:26px 6px}.ust .res{max-width:300px}}
-.bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}.bilgi dt{font-size:14px;color:light-dark(#31414c,#b6c4cc)}.bilgi dd{font-weight:700;font-size:18px;line-height:1.3}
-.iki-s{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px 56px;align-items:start}
-@media(max-width:860px){.iki-s{grid-template-columns:minmax(0,1fr)}}
-.akis{display:grid;gap:34px;margin-top:22px}
-.akis li{display:grid;gap:10px}.akis figure{border-radius:6px;overflow:hidden;background:var(--sky)}
-.akis img{display:block;width:100%;max-height:480px;object-fit:cover}
-.akis p{max-width:62ch;overflow-wrap:anywhere;white-space:pre-line}
-.yeni{background:var(--red);color:var(--onred);font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px}
-.asama{margin-top:16px}.asama li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:7px 0;align-items:center;color:var(--soft)}
-.asama i{width:16px;height:16px;border:2px solid var(--soft);border-radius:50%}
-.asama .v{color:var(--ink)}.asama .v i{background:var(--ink);border-color:var(--ink)}
-.asama .s{color:var(--ink);font-weight:800}.asama .s i{background:var(--red);border-color:var(--red)}
-.yan{display:grid;gap:44px}.yan h2,.dar h2{font-size:25px}
-.mesaj{display:grid;gap:14px;margin-block:16px}.mesaj li{background:var(--field);border-radius:6px;padding:14px 16px;overflow-wrap:anywhere}
-.mesaj .cev{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-#foto-sec{border:2px dashed var(--soft);border-radius:6px;min-height:150px;display:grid;place-items:center;text-align:center;cursor:pointer;padding:16px;position:relative;overflow:hidden}
-#foto-sec input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}#foto-sec:focus-within{outline:3px solid var(--red)}
-#foto-sec img{max-height:260px;max-width:100%;border-radius:4px}
-#bildir{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:10;width:min(480px,100% - 28px);background:var(--ink);color:var(--bg);border-radius:6px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-#bildir button{border:0;background:none;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ust{position:relative;isolation:isolate;overflow:hidden;min-height:560px;display:grid;align-items:end}.ust .res{position:absolute;inset:0;z-index:-2}.ust .res img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.ust:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c0d0fe6,#0c0d0f80 45%,transparent 72%),linear-gradient(transparent 55%,var(--bg))}
+.ust .soz{padding-block:48px;display:grid;gap:18px;max-width:560px}.ust h1{font-size:clamp(40px,5.6vw,72px)}
+@media(max-width:760px){.ust{min-height:0}.ust .res{height:360px}.ust:after{background:linear-gradient(transparent 130px,#0c0d0fd9 270px,var(--bg) 360px)}.ust .soz{padding-block:250px 12px}}
+.bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:8px}.bilgi dt{font-size:14px;color:#cfc9be}.bilgi dd{font-weight:600;font-size:18px;line-height:1.35}
+.cub{display:flex;gap:4px}.cub i{flex:1;height:5px;border-radius:3px;background:#ffffff3d}.cub i.v{background:var(--gold)}
+main>section.dar{padding-block:44px 72px}.iki-s{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 72px;align-items:start}@media(max-width:900px){.iki-s{grid-template-columns:minmax(0,1fr)}}
+.iki-s h2{font-size:clamp(26px,2.8vw,34px)}.akis{display:grid;gap:44px;margin-top:24px}.akis li{display:grid;gap:12px}.akis figure{border-radius:14px;overflow:hidden}.akis img{width:100%;max-height:520px;object-fit:cover}.akis p{max-width:62ch;overflow-wrap:anywhere;white-space:pre-line;color:#dcd7cd}
+.yeni{background:var(--gold);color:var(--ongold);font-size:13px;font-weight:600;padding:2px 10px;border-radius:11px}
+.asama{margin-top:18px}.asama li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding:8px 0;align-items:center;color:var(--soft)}.asama i{width:12px;height:12px;border:1.5px solid #7d7a73;border-radius:50%;margin-left:3px}
+.asama .v{color:var(--ink)}.asama .v i{background:var(--gold);border-color:var(--gold)}.asama .s{color:var(--gold2);font-weight:600}.asama .s i{border-color:var(--gold2);box-shadow:0 0 0 4px #d6b26c40}
+.yan{display:grid;gap:52px}.mesaj{display:grid;gap:12px;margin-block:18px}.mesaj>li{background:var(--bg2);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}.mesaj .cev{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#foto-sec{border:1.5px dashed #7d7a73;border-radius:14px;min-height:190px;display:grid;place-items:center;text-align:center;padding:18px;position:relative;overflow:hidden;background:var(--bg2)}#foto-sec input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}#foto-sec:focus-within{outline:2px solid var(--gold2)}#foto-sec img{max-height:280px;border-radius:10px;margin:0 auto 8px}
+#bildir{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:10;width:min(480px,100% - 28px);background:var(--ink);color:#0c0d0f;border-radius:14px;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px #000a}#bildir button{border:0;background:none;font-weight:600;text-decoration:underline;min-height:44px;cursor:pointer;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <main id="v-site">
-<header><div class="in"><a class="logo" href="#site" data-firma>Örnek Yapı</a>
-<nav aria-label="Site"><a href="#projeler" data-git>Projeler</a><a href="#surec" data-git>Süreç</a><a href="#sorular" data-git>Sorular</a></nav>
+<header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a>
+<nav aria-label="Site"><a href="#projeler" data-git>Projeler</a><a href="#yuksel" data-git>İnşaat takibi</a><a href="#surec" data-git>Süreç</a><a href="#sorular" data-git>Sorular</a></nav>
 <a class="btn s" href="#malik">Daire sahibi girişi</a></div></header>
 
-<section id="acilis"><div class="in"><div class="soz">
-<h1>Eviniz yenilenirken her katı görün</h1>
-<p>Güngören'de riskli binaları yıkıp yeniden yapıyoruz. Şantiyeden fotoğrafları ve sıradaki adımı daire sahipleriyle paylaşıyoruz.</p>
-<div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a><a class="btn" href="#projeler" data-git>Projeleri gör</a></div>
-</div><div id="sokak"></div></div></section>
+<section id="acilis"><img src="gorsel/acilis.webp" alt="Akşam ışığında yeni yapılmış altı katlı köşe bina" fetchpriority="high"><div class="in">
+<h1>Eski binanız, yeni eviniz olsun</h1>
+<p class="soz">Güngören'de riskli binaları yıkıp depreme dayanıklı evler yapıyoruz. İnşaatın her katını telefonunuzdan izliyorsunuz.</p>
+<div class="row"><a class="btn r" href="#basvuru" data-git>Ücretsiz keşif iste</a><a class="btn" href="#projeler" data-git>Projeleri gör</a></div>
+<dl id="sayilar"></dl></div></section>
 
-<section id="guven"><div class="in"><dl id="sayilar"></dl><p>Yetki belgesini e-Devlet'teki Müteahhit Bilgileri Sorgulama hizmetinden kontrol edebilirsiniz. Bu sayfadaki firma, belge, proje ve kişiler örnektir.</p></div></section>
+<section id="projeler"><div class="in"><div class="bas"><h2>Güngören'deki binalarımız</h2><div class="sec" id="suzgec" role="group" aria-label="Projeleri süz"></div></div><div id="liste"></div></div></section>
 
-<section id="projeler"><div class="in"><div class="bas"><h2>Projeler</h2><div class="sec" id="suzgec" role="group" aria-label="Projeleri süz"></div></div><div id="liste"></div></div></section>
+<section id="yuksel"><div class="in"><div class="bas"><h2>Bir bina nasıl yükseliyor, kendiniz görün</h2></div><div class="kat"><div class="sahne" id="y-sahne"></div><div><output id="y-ad" for="y-kaydir"></output><p id="y-not"></p><input type="range" id="y-kaydir" min="1" max="12" value="6" aria-label="İnşaat aşaması"><p class="small soft">Aşamalar arasında gezmek için kaydırın.</p><a class="btn" style="margin-top:22px" href="#malik">Daire sahibi ekranını aç</a></div></div></div></section>
 
-<section id="surec"><div class="in"><div class="bas"><h2>Eski binadan yeni anahtara</h2></div><ol>
+<section id="surec"><div class="in"><div class="bas"><h2>İlk görüşmeden anahtara altı adım</h2></div><ol>
 <li><h3>Keşif</h3><p>Binayı yerinde görür, maliklerle tanışırız. Ücret almayız.</p></li>
 <li><h3>Riskli yapı tespiti</h3><p>Lisanslı kuruluş binadan örnek alır ve rapor hazırlar. Rapora 15 gün içinde itiraz edilebilir.</p></li>
 <li><h3>Ortak karar</h3><p>Malikler, arsa payına göre salt çoğunlukla karar verir. Projeyi ve paylaşımı herkese açıkça anlatırız.</p></li>
 <li><h3>Noterde sözleşme</h3><p>Net metrekare, teslim süresi, gecikme tazminatı ve teminat sözleşmeye yazılır.</p></li>
-<li><h3>Yıkım ve inşaat</h3><p>Her aşama daire sahibi ekranında fotoğrafla görünür.</p></li>
-<li><h3>İskân ve anahtar</h3><p>Yapı kullanma izni alınır, daireler teslim edilir.</p></li>
-</ol></div></section>
+<li><h3>Yıkım ve inşaat</h3><p>Her aşamanın fotoğrafı daire sahibi ekranına eklenir.</p></li>
+<li><h3>İskân ve anahtar</h3><p>Yapı kullanma izni alınır, daireler teslim edilir.</p></li></ol></div></section>
 
-<section id="sorular"><div class="in"><div><h2>Müteahhide sormanız gerekenler</h2><p class="soft" style="margin-top:14px">İmzadan önce bu soruların cevabını her firmadan yazılı isteyin.</p></div><div>
-<details open><summary>Yetki belgeniz var mı, hangi grupta?</summary><p>Örnek belge: E grubu, numarası 0000 0000 0000. Belge grubu, yapılacak binanın büyüklüğüne uygun olmalı.</p></details>
-<details><summary>Bitirdiğiniz binaları görebilir miyiz?</summary><p>Evet. Tamamlanan her projenin mahallesi, daire sayısı ve iskân yılı bu sitede yazıyor. Binaları birlikte gezebiliriz.</p></details>
+<section id="sorular"><div class="in"><div><h2>İmzadan önce sorun</h2><p class="soft" style="margin-top:18px;max-width:26em">Bu dört sorunun cevabını görüştüğünüz her firmadan yazılı isteyin. Bizimkiler burada.</p></div><div>
+<details open><summary>Yetki belgeniz var mı?</summary><p>Örnek belge: E grubu, numarası 0000 0000 0000. Belgeyi e-Devlet'teki Müteahhit Bilgileri Sorgulama hizmetinden kontrol edebilirsiniz.</p></details>
+<details><summary>Bitirdiğiniz binaları görebilir miyiz?</summary><p>Evet. Tamamlanan her projenin mahallesi, daire sayısı ve teslim tarihi bu sitede yazıyor. Binaları birlikte gezebiliriz.</p></details>
 <details><summary>İnşaat gecikirse ne olur?</summary><p>Teslim tarihi ve gecikme tazminatı sözleşmede yer alır. Gecikme olursa nedenini daire sahibi ekranında da yazarız.</p></details>
-<details><summary>Teminat veriyor musunuz?</summary><p>Teminatın türü ve tutarı bina bazında belirlenir, sözleşmeye eklenir.</p></details>
-</div></div></section>
+<details><summary>Teminat veriyor musunuz?</summary><p>Teminatın türü ve tutarı bina bazında belirlenir, sözleşmeye eklenir.</p></details></div></div></section>
 
-<section id="basvuru"><div class="in"><div><h2>Binanızı birlikte inceleyelim</h2><p style="margin-top:16px;font-size:18px;max-width:30em">Birkaç bilgi yeterli. Size telefonla dönüp uygun bir keşif saati belirleriz.</p></div>
+<section id="basvuru"><img src="gorsel/defne.webp" alt="" loading="lazy"><div class="in"><div><h2>Binanıza birlikte bakalım</h2><p style="margin-top:20px;font-size:19px;max-width:26em">Birkaç bilgi yeterli. Sizi arayıp uygun bir keşif saati belirleriz.</p></div>
 <form class="kutu" id="f-basvuru"><label>Adınız<input id="b-ad" required maxlength="60" autocomplete="name"></label>
 <label>Telefon<input id="b-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
 <div class="iki"><label>Mahalle<select id="b-mah"><option>Haznedar</option><option>Akıncılar</option><option>Güven</option><option>Merkez</option><option>Güneştepe</option><option>Gençosman</option><option>Sanayi</option><option>Diğer</option></select></label>
 <label>Daire sayısı<input id="b-daire" type="number" min="1" max="500" inputmode="numeric"></label></div>
-<button class="btn r">Keşif iste</button><p class="small soft">Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
+<button class="btn r">Ücretsiz keşif iste</button><p class="small soft">Demo olduğu için bilgiler yalnızca bu cihazda kalır, hiçbir yere gönderilmez.</p></form></div></section>
 
-<footer><div class="in"><div><strong data-firma>Örnek Yapı</strong><p class="soft">Güngören, İstanbul</p></div><p class="soft">0212 555 00 00<br>bilgi@ornekyapi.example</p></div></footer>
+<footer><div class="in"><div style="margin-right:auto"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><p class="soft small" style="max-width:34em">Örnek sitedir. Firma, belge, proje ve kişiler gerçek değildir. Bina görselleri bilgisayarda üretilmiştir.</p></div><p class="soft">0212 555 00 00<br>bilgi@ornekyapi.example<br>Güngören, İstanbul</p></div></footer>
 </main>
 
-<main id="v-proje" hidden><header><div class="in"><a class="logo" href="#site" data-firma>Örnek Yapı</a><a class="btn s" href="#projeler" data-git>Tüm projeler</a></div></header><div id="proje"></div></main>
+<main id="v-proje" hidden><header><div class="in"><a class="logo" href="#site"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></a><a class="btn s" href="#projeler" data-git>Tüm projeler</a></div></header><div id="proje"></div></main>
 
 <main id="v-malik" hidden>
-<header><div class="in"><span class="logo" data-firma>Örnek Yapı</span><span class="small soft">Daire 7 sahibi</span></div></header>
-<div class="ust"><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><dl class="bilgi"><div><dt>Bina</dt><dd>Çınar Apartmanı</dd></div><div><dt>Daireniz</dt><dd>3. kat, no 7</dd></div><div><dt>Hedef teslim</dt><dd>Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div><div class="res" id="m-res"></div></div></div>
-<section><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller çizimdir. Şantiye ekranından eklenenler gerçek fotoğraf olur.</p></div>
+<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Daire 7 sahibi</span></div></header>
+<div class="ust"><div class="res" id="m-res"></div><div class="in"><div class="soz"><h1 id="m-bas"></h1><p id="m-alt" style="font-size:18px"></p><div id="m-cub"></div><dl class="bilgi"><div><dt>Bina</dt><dd>Çınar Apartmanı</dd></div><div><dt>Daireniz</dt><dd>3. kat, no 7</dd></div><div><dt>Hedef teslim</dt><dd>Eylül 2027</dd></div><div><dt>Sıradaki adım</dt><dd id="m-sira"></dd></div></dl></div></div></div>
+<section class="dar"><div class="in iki-s"><div><h2>Şantiyeden haberler</h2><ul class="akis" id="m-akis"></ul><p class="small soft" style="margin-top:20px">Örnek kayıtlardaki görseller bilgisayarda üretildi. Şantiye ekranından gerçek fotoğraf eklenir.</p></div>
 <div class="yan"><div><h2>Aşamalar</h2><ol class="asama" id="m-asama"></ol></div>
 <div><h2>Firmaya sorun</h2><ul class="mesaj" id="m-mesaj"></ul><form id="f-soru"><label>Sorunuz<textarea id="s-metin" required maxlength="400"></textarea></label><button class="btn">Soruyu gönder</button></form></div></div></div></section>
 </main>
 
 <main id="v-santiye" hidden>
-<header><div class="in"><span class="logo" data-firma>Örnek Yapı</span><span class="small soft">Şantiye ekranı</span></div></header>
-<section style="padding-top:32px"><div class="in iki-s"><div><h1 style="font-size:clamp(30px,4.4vw,42px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Çınar Apartmanı, Haznedar. Paylaştığınız kayıt daire sahibi ekranında görünür.</p>
+<header><div class="in"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 28V13l11-5v20zM16 28V2l11 6v20z" fill="#d6b26c"/><path d="M6 17h5M6 22h5M19 12h5M19 17h5M19 22h5" stroke="#0c0d0f" stroke-width="2"/></svg><span data-firma>Örnek Yapı</span></span><span class="small soft">Şantiye ekranı</span></div></header>
+<section class="dar"><div class="in iki-s"><div><h1 style="font-size:clamp(34px,4.6vw,54px)">Bugün ne yapıldı?</h1><p class="soft" style="margin:10px 0 22px">Çınar Apartmanı, Haznedar. Paylaştığınız kayıt daire sahibi ekranında görünür.</p>
 <form id="f-kayit"><div id="foto-sec"><div id="foto-on"><strong>Fotoğraf çek veya seç</strong><br><span class="soft">İsterseniz fotoğrafsız da paylaşabilirsiniz</span></div><input type="file" id="k-foto" accept="image/*" aria-label="Fotoğraf çek veya seç"></div>
 <label>Son biten aşama<select id="k-asama"></select></label>
 <label>Kısa not<textarea id="k-not" required maxlength="500" placeholder="Örnek: 4. katın demirleri bağlandı, beton yarın dökülecek."></textarea></label>
 <button class="btn r">Daire sahipleriyle paylaş</button></form></div>
-<div class="yan dar"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
+<div class="yan"><div><h2>Daire sahiplerinin soruları</h2><ul class="mesaj" id="k-soru"></ul></div>
 <div><h2>Keşif isteyenler</h2><ul class="mesaj" id="k-bas"></ul></div>
 <div><h2>Demo ayarları</h2><form id="f-ayar" style="margin-top:16px"><label>Firma adı<input id="a-firma" maxlength="32"></label><p class="small soft">Görüştüğünüz firmanın adını yazın, bütün ekranlarda değişir.</p></form><div class="row" style="margin-top:14px"><button class="btn s" id="sifirla" type="button">Demoyu baştan başlat</button></div></div></div></div></section>
 </main>
@@ -192,14 +157,14 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ASAMA=['Eski binanın yıkımı','Temel','Zemin kat','1. kat','2. kat','3. kat','4. kat','5. kat','Duvarlar ve tesisat','Dış cephe','İç işler','İskân ve teslim'];
 const PROJE=[
  {id:'cinar',ad:'Çınar Apartmanı',mah:'Haznedar',daire:14,dukkan:0,bitti:6,bas:'Haziran 2026',tes:'Eylül 2027'},
- {id:'yonca',ad:'Yonca Apartmanı',mah:'Akıncılar',daire:10,dukkan:2,bitti:2,bas:'Ekim 2026',tes:'Aralık 2027'},
+ {id:'yonca',ad:'Yonca Apartmanı',mah:'Akıncılar',daire:10,dukkan:2,bitti:9,bas:'Kasım 2025',tes:'Mayıs 2027'},
  {id:'defne',ad:'Defne Apartmanı',mah:'Güven',daire:12,dukkan:1,bitti:12,bas:'Mart 2024',tes:'Mayıs 2025'},
  {id:'mercan',ad:'Mercan Apartmanı',mah:'Merkez',daire:18,dukkan:3,bitti:12,bas:'Ocak 2023',tes:'Nisan 2024'}];
-const ANAHTAR='donusum-demo-1';
+const ANAHTAR='donusum-demo-2';
 const ilk=()=>({firma:'Örnek Yapı',bitti:6,
- kayit:[{t:'28 Aralık 2026',a:6,n:'3. katın betonu döküldü. Beton numuneleri laboratuvara gitti, sonuç gelince 4. kata geçeceğiz.'},
-  {t:'9 Aralık 2026',a:5,n:'2. kat tamam. Hafta sonu yağmur beklendiği için 3. katın demirine pazartesi başlıyoruz.'},
-  {t:'18 Kasım 2026',a:4,n:'1. katın kolonları ve döşemesi bitti.'}],
+ kayit:[{t:'28 Aralık 2026',a:6,g:'kat6',n:'3. katın betonu döküldü. Beton numuneleri laboratuvara gitti, sonuç gelince 4. kata geçeceğiz.'},
+  {t:'9 Aralık 2026',a:5,g:'kat5',n:'2. kat tamam. Hafta sonu yağmur beklendiği için 3. katın demirine pazartesi başlıyoruz.'},
+  {t:'18 Kasım 2026',a:4,g:'kat4',n:'1. katın kolonları ve döşemesi bitti.'}],
  soru:[{m:'Mutfak dolabının rengini ne zaman seçeceğiz?',c:'Duvarlar bitince örnekleri ofiste göstereceğiz. Tarihi buradan yazarız.'},{m:'4. katın betonu ne zaman dökülecek?',c:''}],
  bas:[{ad:'Örnek başvuru',tel:'0555 000 00 00',mah:'Güneştepe',d:'16'}]});
 let D=ilk();
@@ -208,68 +173,27 @@ const sakla=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(D));return true
 const bugun=()=>new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
 const bittiMi=p=>p.id==='cinar'?D.bitti:p.bitti;
 
-/* Bina çizimi: x orta, y zemin; b = biten aşama sayısı */
-const K=56,G=250;
-function bina(b,daire){
- const kat=Math.max(0,Math.min(6,b-2)),duvar=b>=9,cephe=b>=10,isik=b>=12;let s='';
- const Y=i=>-(i+1)*K;
- if(kat<6)s+=`<rect x="${-G/2}" y="${-6*K}" width="${G}" height="${(6-kat)*K}" fill="var(--bg)" fill-opacity=".22" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 6"/>`;
- if(b>=2)s+=`<rect x="${-G/2-8}" y="-6" width="${G+16}" height="12" fill="var(--con2)"/>`;
- else s+=`<path d="M${-G/2} 0h${G}l-22 14H${-G/2+22}z" fill="var(--brick2)"/>`;
- for(let i=0;i<kat;i++){const y=Y(i);
-  if(cephe){
-   s+=`<rect x="${-G/2}" y="${y}" width="${G}" height="${K}" fill="var(--${i?'clad':'con2'})"/><rect x="${G/2-34}" y="${y}" width="34" height="${K}" fill="var(--${i?'clad2':'hole'})" opacity=".8"/>`;
-   if(i){for(const x of[-108,-26,56])s+=`<rect x="${x}" y="${y+10}" width="50" height="34" fill="var(--glass)"/><path d="M${x} ${y+44}L${x+30} ${y+10}h12L${x+12} ${y+44}z" fill="#fff" opacity=".18"/><path d="M${x+25} ${y+10}v34" stroke="var(--clad)" stroke-width="2.5"/>`;
-    s+=`<rect x="-34" y="${y+30}" width="66" height="18" fill="var(--hole)" opacity=".85"/><path d="M-34 ${y+30}h66" stroke="var(--ink)" stroke-width="2"/><rect x="${-G/2}" y="${y+K-5}" width="${G}" height="5" fill="var(--brick)"/>`}
-   else s+=`<rect x="-18" y="${y+12}" width="36" height="44" fill="var(--hole)"/><rect x="-108" y="${y+12}" width="74" height="32" fill="var(--glass)"/><rect x="34" y="${y+12}" width="74" height="32" fill="var(--glass)"/>`;
-  }else{
-   s+=`<rect x="${-G/2+4}" y="${y}" width="${G-8}" height="${K}" fill="var(--hole)"/>`;
-   if(duvar)s+=`<rect x="${-G/2+4}" y="${y}" width="${G-8}" height="${K}" fill="var(--brick)"/>`+[13,24,35,46].map(q=>`<path d="M${-G/2+4} ${y+q}h${G-8}" stroke="var(--brick2)" stroke-width="1.5"/>`).join('')+[-96,-22,60].map(x=>`<rect x="${x}" y="${y+16}" width="42" height="30" fill="var(--hole)"/>`).join('');
-   else{s+=`<path d="M${-G/2+4} ${y+9}h${G-8}l-40 20H${-G/2+4}z" fill="#000" opacity=".22"/>`;
-    if(i===kat-1)for(let x=-96;x<110;x+=16)s+=`<path d="M${x} ${y+8}V${y+K}" stroke="var(--red)" stroke-width="2"/>`}
-   for(const x of[-125,-47,33,111])s+=`<rect x="${x}" y="${y}" width="14" height="${K}" fill="var(--con)"/><rect x="${x+9}" y="${y}" width="5" height="${K}" fill="var(--con2)"/>`;
-   s+=`<rect x="${-G/2-6}" y="${y}" width="${G+12}" height="9" fill="var(--con)"/><rect x="${-G/2-6}" y="${y+7}" width="${G+12}" height="3" fill="var(--con2)"/>`;
-  }}
- const t=-kat*K;
- if(kat>0&&kat<6)for(const x of[-125,-47,33,111])s+=`<path d="M${x+2} ${t}v-17M${x+7} ${t}v-21M${x+12} ${t}v-17" stroke="var(--brick2)" stroke-width="2"/>`;
- if(cephe)s+=`<rect x="${-G/2-5}" y="${t-9}" width="${G+10}" height="9" fill="var(--hole)"/><rect x="40" y="${t-32}" width="46" height="23" fill="var(--clad2)"/>`;
- if(daire){const y=Y(3);s+=`<rect x="-33" y="${y+9}" width="66" height="${K-9}" fill="${kat>3?'none':'var(--bg)'}" fill-opacity=".5" stroke="var(--red)" stroke-width="4"/><path d="M33 ${y+30}H142" stroke="var(--red)" stroke-width="3"/><rect x="138" y="${y+12}" width="86" height="36" rx="4" fill="var(--red)"/><text x="181" y="${y+36}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--onred)">Daire 7</text>`}
- return s}
-function vinc(x,h){let s=`<g stroke="var(--red)" stroke-width="3.5" fill="none"><path d="M${x} 0V${-h}M${x+15} 0V${-h}"/>`;
- for(let y=0;y<h-14;y+=15)s+=`<path stroke-width="2" d="M${x} ${-y}l15 -15M${x+15} ${-y}l-15 -15"/>`;
- return s+`<path d="M${x+66} ${-h}H${x-238}M${x+7} ${-h-34}L${x-225} ${-h}M${x+7} ${-h-34}L${x+62} ${-h}M${x} ${-h}l7 -34l8 34"/><path stroke-width="2" stroke="var(--ink)" d="M${x-150} ${-h}v44"/></g><rect x="${x+44}" y="${-h}" width="24" height="24" fill="var(--con2)"/><rect x="${x-4}" y="${-h}" width="23" height="20" fill="var(--red)"/><rect x="${x-166}" y="${-h+44}" width="32" height="7" fill="var(--brick2)"/>`}
-const perde=`<path d="M-190 0v-26h380v26z" fill="var(--clad)"/>`+Array.from({length:10},(_,i)=>`<path d="M${-190+i*38} 0l14 -26h16l-14 26z" fill="var(--red)"/>`).join('');
-const ufuk=(w,y)=>{let s='';const a=[60,96,74,130,88,112,66,140,92,104,78,120];for(let i=0,x=-w/2;x<w/2;i++,x+=58)s+=`<rect x="${x}" y="${y-a[i%12]*1.35}" width="60" height="${a[i%12]*1.35+4}" fill="var(--far)"/>`;return s};
-function eski(x,w,k,renk){let s=`<rect x="${x}" y="${-k*50}" width="${w}" height="${k*50}" fill="var(${renk})"/><rect x="${x+w-20}" y="${-k*50}" width="20" height="${k*50}" fill="#000" opacity=".12"/><path d="M${x-5} ${-k*50}h${w+10}" stroke="var(--mid)" stroke-width="7"/>`;
- for(let i=0;i<k;i++)for(let q=x+18;q<x+w-34;q+=44)s+=`<rect x="${q}" y="${-(i+1)*50+13}" width="24" height="26" fill="var(--glass)" opacity="${(i*3+q)%5?'.8':'.35'}"/><path d="M${q-3} ${-(i+1)*50+41}h30" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>`;return s}
-const agac=(x,r)=>`<path d="M${x} 0v${-r*1.6}" stroke="var(--brick2)" stroke-width="7"/><circle cx="${x}" cy="${-r*2}" r="${r}" fill="light-dark(#4f8060,#294a3b)"/><circle cx="${x-r*.35}" cy="${-r*2.3}" r="${r*.6}" fill="light-dark(#6b9d78,#38614c)"/>`;
-function sokak(b){return `<svg viewBox="-330 -470 660 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="İki eski binanın arasında kat kat yükselen yeni bina">${ufuk(660,-30)}${b<12?vinc(178,424):''}${eski(-330,182,5,'--old1')}${eski(148,182,4,'--old2')}${[330,520,710,900].map((x,i)=>eski(x,190,5-i%3,i%2?'--old2':'--old1')).join('')}${bina(b)}<rect x="-2400" y="0" width="4800" height="50" fill="var(--road)"/><rect x="-2400" y="0" width="4800" height="9" fill="var(--con)"/>${b<12?perde:''}${agac(-252,30)}${agac(268,25)}</svg>`}
-const tek=(b,d)=>`<svg viewBox="-170 -385 400 400" role="img" aria-label="Bina: ${b} aşama bitti">${bina(b,d)}<rect x="-170" y="4" width="400" height="12" fill="var(--road)"/></svg>`;
-const kart=b=>`<svg viewBox="-200 -375 400 385" role="img" aria-label="Binanın çizimi">${ufuk(400,0)}${bina(b)}<rect x="-200" y="2" width="400" height="8" fill="var(--road)"/></svg>`;
-/* örnek kayıt görseli: son biten kata yakın plan */
-const yakin=b=>{const k=Math.max(1,Math.min(6,b-2));return `<svg viewBox="-190 ${-k*K-96} 380 214" role="img" aria-label="${esc(ASAMA[b-1])} çizimi">${ufuk(380,-k*K+110)}${b<10?vinc(150,k*K+66):''}${bina(b)}</svg>`};
-
-const sokakYakin=b=>`<svg viewBox="-300 -300 600 338" role="img" aria-label="Sokaktan görünüş çizimi">${ufuk(600,0)}${eski(-330,182,5,'--old1')}${eski(148,182,4,'--old2')}${bina(b)}<rect x="-300" y="0" width="600" height="40" fill="var(--road)"/>${perde}${agac(-240,28)}</svg>`;
+const NOT=['Eski bina yıkıldı, arsa temizlendi.','Radye temel döküldü, su yalıtımı yapıldı.','Dükkân ve giriş katının betonu bitti.','İlk konut katının kolon ve döşemesi döküldü.','Beton numuneleri laboratuvarda, sonraki katın demiri bağlanıyor.','Binanın yarısı yükseldi. Kalıp ve dikmeler son katta duruyor.','Alt katlarda kalıplar söküldü, taşıyıcı sistem görünüyor.','Kaba inşaat bitti, bina son yüksekliğine ulaştı.','İskele kuruldu, tuğla duvarlar örüldü.','Pencereler takıldı, cephe kaplaması tamamlandı.','Mutfak, banyo, zemin ve perdeler yerleşiyor.','İskân alındı. Işıklar yandı, anahtarlar teslim edildi.'];
+const GORSEL=p=>`gorsel/${p.id}.webp`,ASG=b=>`gorsel/asama${b}.webp`;
 
 let suz='hepsi';
 function siteCiz(){
- $('sokak').innerHTML=sokak(D.bitti);
  const bit=PROJE.filter(p=>bittiMi(p)>=12);
- $('sayilar').innerHTML=[['Yetki belgesi','E grubu'],['Teslim edilen bina',bit.length],['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',PROJE.length-bit.length]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('sayilar').innerHTML=[['Teslim edilen daire',bit.reduce((t,p)=>t+p.daire,0)],['Devam eden inşaat',PROJE.length-bit.length],['Yetki belgesi','E grubu']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('suzgec').innerHTML=[['hepsi','Hepsi'],['devam','Devam eden'],['bitti','Tamamlanan']].map(([k,a])=>`<button type="button" data-s="${k}" aria-pressed="${suz===k}">${a}</button>`).join('');
- $('liste').innerHTML=PROJE.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><div class="res">${kart(b)}</div><div><h3>${p.ad}</h3><p class="soft">${p.mah}, ${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}</p></div>${cubuk(b)}<p class="small">${b>=12?`İskân alındı, ${p.tes}`:`${ASAMA[b-1]} bitti. Hedef teslim ${p.tes}`}</p></a>`}).join('')}
+ $('liste').innerHTML=PROJE.filter(p=>suz==='hepsi'||(suz==='bitti')===(bittiMi(p)>=12)).map(p=>{const b=bittiMi(p);return `<a href="#proje-${p.id}"><figure><img src="${GORSEL(p)}" alt="${p.ad}" loading="lazy"></figure><div class="alt"><h3>${p.ad}</h3><span style="color:var(--gold2)">${b>=12?`Teslim edildi, ${p.tes}`:`${ASAMA[b-1]} bitti`}</span></div><p class="soft">${p.mah}, ${p.daire} daire${p.dukkan?` ve ${p.dukkan} dükkân`:''}${b>=12?'':`, hedef teslim ${p.tes}`}</p></a>`}).join('')}
 const cubuk=b=>`<div class="cub" role="img" aria-label="12 aşamanın ${b} tanesi bitti">${ASAMA.map((_,i)=>`<i class="${i<b?'v':''}"></i>`).join('')}</div>`;
 const asamalar=b=>ASAMA.map((a,i)=>`<li class="${i<b?'v':i===b?'s':''}"><i></i><span>${a}${i===b?' (sırada)':''}</span></li>`).join('');
-const plan=`<svg viewBox="0 0 520 370" role="img" aria-label="Örnek 1+1 daire planı"><g fill="var(--bg)" stroke="var(--ink)" stroke-width="8"><path d="M10 10h500v350H10z"/></g><g fill="none" stroke="var(--ink)" stroke-width="5"><path d="M300 10v90M300 150v60h-55M10 210h180M190 210v45M190 305v55M300 210h210M390 210v55M390 315v45M300 100"/></g><g stroke="var(--glass)" stroke-width="8"><path d="M70 10h150M350 10h110M50 360h90M410 360h70"/></g><g fill="var(--ink)" font-size="19" font-weight="700" text-anchor="middle"><text x="152" y="100">Salon</text><text x="405" y="100">Yatak odası</text><text x="100" y="280">Mutfak</text><text x="290" y="285">Antre</text><text x="450" y="280">Banyo</text></g><g fill="var(--soft)" font-size="17" text-anchor="middle"><text x="152" y="124">24 m²</text><text x="405" y="124">15 m²</text><text x="100" y="304">11 m²</text><text x="290" y="309">8 m²</text><text x="450" y="304">5 m²</text></g></svg>`;
+const plan=`<svg viewBox="0 0 520 370" role="img" aria-label="Örnek 1+1 daire planı"><g fill="var(--bg2)" stroke="var(--ink)" stroke-width="8"><path d="M10 10h500v350H10z"/></g><g fill="none" stroke="var(--ink)" stroke-width="5"><path d="M300 10v90M300 150v60h-55M10 210h180M190 210v45M190 305v55M300 210h210M390 210v55M390 315v45M300 100"/></g><g stroke="var(--gold)" stroke-width="8"><path d="M70 10h150M350 10h110M50 360h90M410 360h70"/></g><g fill="var(--ink)" font-size="19" font-weight="700" text-anchor="middle"><text x="152" y="100">Salon</text><text x="405" y="100">Yatak odası</text><text x="100" y="280">Mutfak</text><text x="290" y="285">Antre</text><text x="450" y="280">Banyo</text></g><g fill="var(--soft)" font-size="17" text-anchor="middle"><text x="152" y="124">24 m²</text><text x="405" y="124">15 m²</text><text x="100" y="304">11 m²</text><text x="290" y="309">8 m²</text><text x="450" y="304">5 m²</text></g></svg>`;
 function projeCiz(id){const p=PROJE.find(x=>x.id===id)||PROJE[0],b=bittiMi(p);
- $('proje').innerHTML=`<div class="ust"><div class="in"><div class="soz"><h1>${p.ad}</h1><p style="font-size:18px">${b>=12?'Teslim edildi, iskânı alındı.':`${ASAMA[b-1]} bitti, sırada ${ASAMA[b].toLocaleLowerCase('tr')} var.`}</p><dl class="bilgi"><div><dt>Mahalle</dt><dd>${p.mah}, Güngören</dd></div><div><dt>Bağımsız bölüm</dt><dd>${p.daire} daire${p.dukkan?`, ${p.dukkan} dükkân`:''}</dd></div><div><dt>Başlangıç</dt><dd>${p.bas}</dd></div><div><dt>${b>=12?'Teslim':'Hedef teslim'}</dt><dd>${p.tes}</dd></div></dl></div><div class="res">${tek(b)}</div></div></div>
- <section><div class="in iki-s"><div><h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>`}
+ $('proje').innerHTML=`<div class="ust"><div class="res"><img src="${GORSEL(p)}" alt="${p.ad}"></div><div class="in"><div class="soz"><h1>${p.ad}</h1><p style="font-size:18px">${b>=12?'Teslim edildi, iskânı alındı.':`${ASAMA[b-1]} bitti, sırada ${ASAMA[b].toLocaleLowerCase('tr')} var.`}</p><dl class="bilgi"><div><dt>Mahalle</dt><dd>${p.mah}, Güngören</dd></div><div><dt>Bağımsız bölüm</dt><dd>${p.daire} daire${p.dukkan?`, ${p.dukkan} dükkân`:''}</dd></div><div><dt>Başlangıç</dt><dd>${p.bas}</dd></div><div><dt>${b>=12?'Teslim':'Hedef teslim'}</dt><dd>${p.tes}</dd></div></dl></div></div></div>
+ <section class="dar" style="padding-top:44px"><div class="in iki-s"><div><h2>Örnek daire planı</h2><p class="soft" style="margin:8px 0 20px">Tek yatak odalı tip, oda alanları toplamı 63 m² net.</p>${plan}</div><div class="yan"><div><h2>Aşamalar</h2><ol class="asama">${asamalar(b)}</ol></div><div class="row"><a class="btn r" href="#basvuru" data-git>Binam için keşif iste</a></div></div></div></section>`}
 function malikCiz(){const b=D.bitti;
  $('m-bas').textContent=b>=12?'Eviniz hazır':`${ASAMA[b-1]} bitti`;
  $('m-alt').textContent=`12 aşamanın ${b} tanesi tamamlandı.`;
  $('m-sira').textContent=ASAMA[b]||'Anahtar teslimi yapıldı';
- $('m-res').innerHTML=tek(b,true);$('m-asama').innerHTML=asamalar(b);
- $('m-akis').innerHTML=D.kayit.map(k=>`<li><figure>${k.f?`<img src="${esc(k.f)}" alt="Şantiyeden fotoğraf">`:k.y?'':[yakin,sokakYakin,kart][k.a%3](k.a)}</figure><div class="row"><h3>${ASAMA[k.a-1]}</h3>${k.y?'<span class="yeni">Yeni</span>':''}<span class="small soft">${esc(k.t)}</span></div><p>${esc(k.n)}</p></li>`).join('').replaceAll('<figure></figure>','');
+ $('m-res').innerHTML=`<img src="${ASG(b)}" alt="Çınar Apartmanı, ${ASAMA[b-1]} aşaması">`;$('m-cub').innerHTML=cubuk(b);$('m-asama').innerHTML=asamalar(b);
+ $('m-akis').innerHTML=D.kayit.map(k=>`<li><figure>${k.f?`<img src="${esc(k.f)}" alt="Şantiyeden fotoğraf">`:k.g?`<img src="gorsel/${esc(k.g)}.webp" alt="${ASAMA[k.a-1]} aşaması" loading="lazy">`:''}</figure><div class="row"><h3>${ASAMA[k.a-1]}</h3>${k.y?'<span class="yeni">Yeni</span>':''}<span class="small soft">${esc(k.t)}</span></div><p>${esc(k.n)}</p></li>`).join('').replaceAll('<figure></figure>','');
  $('m-mesaj').innerHTML=D.soru.map(q=>`<li><p>${esc(q.m)}</p>${q.c?`<p class="cev"><strong>Firma:</strong> ${esc(q.c)}</p>`:'<p class="small soft">Cevap bekleniyor</p>'}</li>`).join('')}
 function santiyeCiz(){
  $('k-asama').innerHTML=ASAMA.map((a,i)=>`<option value="${i+1}"${i+1===D.bitti?' selected':''}>${a}</option>`).join('');
@@ -279,6 +203,12 @@ function santiyeCiz(){
  if(document.activeElement!==$('a-firma'))$('a-firma').value=D.firma}
 function ortak(){document.querySelectorAll('[data-firma]').forEach(e=>e.textContent=D.firma||'Örnek Yapı');const n=D.soru.filter(q=>!q.c).length;$('rozet').hidden=!n;$('rozet').textContent=n}
 function ciz(){ortak();siteCiz();malikCiz();santiyeCiz()}
+
+/* kaydırınca yükselen bina */
+$('y-sahne').innerHTML=ASAMA.map((a,i)=>`<img data-i="${i+1}" alt="${a}">`).join('');
+function yukselt(){const n=+$('y-kaydir').value;$('y-sahne').querySelectorAll('img').forEach(m=>{const i=+m.dataset.i;if(Math.abs(i-n)<3&&!m.src)m.src=ASG(i);m.classList.toggle('v',i===n)});
+ $('y-kaydir').style.setProperty('--y',(n-1)/11*100+'%');$('y-kaydir').setAttribute('aria-valuetext',ASAMA[n-1]);$('y-ad').textContent=ASAMA[n-1];$('y-not').textContent=NOT[n-1]}
+$('y-kaydir').addEventListener('input',yukselt);yukselt();
 
 const EKRAN=['site','proje','malik','santiye'];let simdi='';
 function git(){const h=location.hash.slice(1),pr=h.startsWith('proje-');

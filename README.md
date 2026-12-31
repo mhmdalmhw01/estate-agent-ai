@@ -6,6 +6,11 @@ Müteahhit görüşmelerinde telefonda gösterilecek çalışan demo. Firma, bel
 
 `demo/index.html` dosyasını tarayıcıda açın. Kurulum gerekmez.
 
+## Görseller
+
+`demo/gorsel/` içindeki binalar gerçek değildir, `demo/gorsel-uretim/bina.py` ile Blender kullanılarak üretildi.
+Yeniden üretmek için `pip install bpy` kurup `demo/gorsel-uretim/uret.sh CIKTI_KLASORU` çalıştırın, çıkan JPEG dosyalarını WebP yapıp `demo/gorsel/` içine koyun.
+
 ## Ekranlar
 
 - **Tanıtım sitesi:** projeler, süreç, yetki belgesi, sorular, keşif formu
