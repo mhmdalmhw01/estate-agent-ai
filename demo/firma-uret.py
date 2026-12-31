@@ -61,6 +61,6 @@ g, n3 = re.subn(r'<!-- Yayınlanan sayfa[^\n]*\n<script type="module">.*?</scrip
 assert n1 == n2 == n3 == 1
 g = g.replace(iller, f'<!--VERI-->\n<script>window.SUNUCU=1;window.FIRMA={js(acik)}</script>\n{iller}')
 (y / 'site' / 'index.html').write_text(g)
-(y / 'site' / 'site.webmanifest').write_text(json.dumps({'name': f['ad'], 'short_name': f.get('kisa', f['ad']), 'lang': 'tr', 'start_url': '/', 'display': 'standalone', 'background_color': '#0a2529', 'theme_color': '#0a2529', 'icons': [{'src': f'gorsel/firma-simge-{b}.png', 'sizes': f'{b}x{b}', 'type': 'image/png'} for b in (192, 512)]}, ensure_ascii=False))
+(y / 'site' / 'site.webmanifest').write_text(json.dumps({'name': f['ad'], 'short_name': f.get('kisa', f['ad']), 'lang': 'tr', 'start_url': '/', 'display': 'standalone', 'background_color': '#0b0a08', 'theme_color': '#0b0a08', 'icons': [{'src': f'gorsel/firma-simge-{b}.png', 'sizes': f'{b}x{b}', 'type': 'image/png'} for b in (192, 512)]}, ensure_ascii=False))
 shutil.make_archive(str(k / 'yayin-paketi'), 'zip', k, 'yayin')
 print('tamam', round(len(tek) / 1e6, 1), 'MB')

@@ -23,8 +23,8 @@ Panelde, daire sahibi ekranında, proje sayfasında ve pencerelerde geri düğme
 
 Hepsi `demo/index.html` içindedir, ek kütüphane kullanmaz.
 
-- **Zemin:** Güngören'in gerçek sokakları eğik bir düzlemde çizilir, üstünde ışıklar gezer. Veri `demo/zemin.js`, `node demo/harita-uretim/zemin.js` ile üretilir (© OpenStreetMap katkıcıları). Renk vitrinde bölüme, proje ekranlarında inşaatın aşamasına göre değişir.
-- **Çizimden binaya:** her fotoğrafın teknik çizimi tarayıcıda çıkarılır (`planCiz`), bina çizimin üstüne temelden çatıya örülür. Panelden eklenen fotoğraflarda da çalışır. Fareyle gezince mercek altında çizim görünür.
+- **Zemin:** Güngören'in gerçek sokakları eğik bir düzlemde çizilir, üstünde ışıklar gezer. Veri `demo/zemin.js`, `node demo/harita-uretim/zemin.js` ile üretilir (© OpenStreetMap katkıcıları). Siyah zeminin tonu vitrinde bölüme, proje ekranlarında inşaatın aşamasına göre değişir.
+- **Çizimden binaya:** her fotoğrafın teknik çizimi tarayıcıda çıkarılır (`planCiz`), bina çizimin üstüne temelden çatıya örülür. Panelden eklenen fotoğraflarda da çalışır.
 - Cihazında hareketi azaltmayı seçenlerde kapalıdır; yavaş cihazda ışıklar kendiliğinden durur. `index.html` dosya olarak açılırsa tarayıcı fotoğrafı okutmaz, çizim yerine sade belirme olur.
 
 ## Harita
