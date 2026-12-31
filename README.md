@@ -28,6 +28,11 @@ Dış harita hizmeti kullanılmaz, veri dosyaları depodadır:
 Veri: © OpenStreetMap katkıcıları, Overture Maps Foundation (ODbL); ana yollar Natural Earth. `demo/harita-uretim/` içindeki betiklerle yeniden üretilir.
 Gerçek üründe bütün ülkede sokak gösteren bir harita hizmeti bağlanmalı.
 
+## Daire sahibi girişi
+
+Giriş vitrinde gösterilmez, adresi `#malik`. Yönetici panelindeki **Giriş kodları** her daireye 8 haneli ayrı kod verir; kod yalnızca o projeyi ve o dairenin sorularını açar.
+Demoda kodlar tarayıcıda saklanır ve denetim de orada yapılır, yani gerçek bir güvenlik sağlamaz. Gerçek üründe kod denetimi, deneme sınırı ve yönetici şifresi sunucuda olmalı.
+
 ## Sınırlar
 
 Bu bir demodur. Kayıtlar yalnızca açıldığı tarayıcıda (localStorage) durur, başka telefona gitmez.
