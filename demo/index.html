@@ -666,7 +666,9 @@ $('gec-liste').addEventListener('click',async e=>{const b=e.target,id=+b.dataset
 /* Excel formül sanıp çalıştırmasın diye = + - @ ile başlayan hücre tırnakla açılır */
 const hucre=x=>{x=String(x??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return'"'+x.replaceAll('"','""')+'"'};
 $('gec-indir').addEventListener('click',async()=>{const l=[];try{for(let t=1;l.length<t;){const j=await gecAl(l.length,500);t=j.toplam;if(!j.olay.length)break;l.push(...j.olay)}}catch(x){return $('gec-say').textContent=x.message}
- const c='\ufeff'+[['Tarih','Proje','Olay','Ayrıntı'],...l.map(o=>{const{b,s}=GECMIS.yaz(o,ASAMA);return[gTarih(o),o.ad||'',b,s.join(' | ')]})].map(r=>r.map(hucre).join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8'}));a.download='gecmis.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+ const c='\ufeff'+[['Tarih','Proje','Olay','Ayrıntı'],...l.map(o=>{const{b,s}=GECMIS.yaz(o,ASAMA);return[gTarih(o),o.ad||'',b,s.join(' | ')]})].map(r=>r.map(hucre).join(';')).join('\r\n');
+ const ind=!SRV&&await window.claude?.use?.('downloads').catch(()=>null);if(ind)return ind.save({filename:'gecmis.csv',data:c}).catch(()=>$('gec-say').textContent='Dosya indirilmedi.');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8'}));a.download='gecmis.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
 const yedekYaz=()=>{const y=D.yedek,g=y?Math.floor((Date.now()-y.son)/864e5):0;$('k-yedek').textContent=!SRV||!y?'':!y.kurulu?'Sunucu dışına günlük yedek henüz bağlanmadı.':!y.son?'İlk yedek bekleniyor.':(g>=2?`Dikkat: ${g} gündür yedek alınamadı. Siteyi kuran kişiye haber verin. Son yedek: `:'Son günlük yedek: ')+new Date(y.son).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
 
 /* proje fotoğrafını büyüt */
