@@ -64,4 +64,17 @@ g = g.replace(iller, f'<!--VERI-->\n<script>window.SUNUCU=1;window.FIRMA={js(aci
 (y / 'site' / 'index.html').write_text(g)
 (y / 'site' / 'site.webmanifest').write_text(json.dumps({'name': f['ad'], 'short_name': f.get('kisa', f['ad']), 'lang': 'tr', 'start_url': '/', 'display': 'standalone', 'background_color': '#0b0a08', 'theme_color': '#0b0a08', 'icons': [{'src': f'gorsel/firma-simge-{b}.png', 'sizes': f'{b}x{b}', 'type': 'image/png'} for b in (192, 512)]}, ensure_ascii=False))
 shutil.make_archive(str(k / 'yayin-paketi'), 'zip', k, 'yayin')
+# ---- telefonda göstermek için önizleme: herhangi bir ücretsiz barındırmaya olduğu gibi yüklenir
+o = k / 'onizleme'
+shutil.rmtree(o, ignore_errors=True)
+shutil.copytree(s, o)
+shutil.copytree(sunucu / 'yazi', o / 'yazi')
+g = (s / 'index.html').read_text()
+g, n1 = re.subn(r'<meta name="claude:search"[^\n]*', lambda m: f'<meta name="description" content="{e(f["vit"]["metin"])}">\n<meta property="og:title" content="{e(f["ad"])}"><meta property="og:description" content="Web sitesi taslağı">\n<link rel="icon" href="gorsel/firma-simge-192.png"><link rel="apple-touch-icon" href="gorsel/firma-simge-180.png">', g)
+g, n2 = re.subn(r'<link rel="stylesheet" href="https://fonts[^\n]*', '<link rel="stylesheet" href="yazi/yazi.css">', g)
+g, n3 = re.subn(r'<!-- Yayınlanan sayfa[^\n]*\n<script type="module">.*?</script>\n', '', g, flags=re.S)
+g, n4 = re.subn(r"\n const ind=!SRV&&await window\.claude[^\n]*", '', g)
+assert n1 == n2 == n3 == n4 == 1
+(o / 'index.html').write_text(g)
+shutil.make_archive(str(k / 'onizleme'), 'zip', o)
 print('tamam', round(len(tek) / 1e6, 1), 'MB')
