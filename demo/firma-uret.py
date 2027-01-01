@@ -69,12 +69,15 @@ o = k / 'onizleme'
 shutil.rmtree(o, ignore_errors=True)
 shutil.copytree(s, o)
 shutil.copytree(sunucu / 'yazi', o / 'yazi')
+for p in (k / 'onizleme-film').glob('*.mp4'):  # varsa küçültülmüş filmler
+    shutil.copy(p, o / 'gorsel' / p.name)
 g = (s / 'index.html').read_text()
 g, n1 = re.subn(r'<meta name="claude:search"[^\n]*', lambda m: f'<meta name="description" content="{e(f["vit"]["metin"])}">\n<meta property="og:title" content="{e(f["ad"])}"><meta property="og:description" content="Web sitesi taslağı">\n<link rel="icon" href="gorsel/firma-simge-192.png"><link rel="apple-touch-icon" href="gorsel/firma-simge-180.png">', g)
 g, n2 = re.subn(r'<link rel="stylesheet" href="https://fonts[^\n]*', '<link rel="stylesheet" href="yazi/yazi.css">', g)
 g, n3 = re.subn(r'<!-- Yayınlanan sayfa[^\n]*\n<script type="module">.*?</script>\n', '', g, flags=re.S)
 g, n4 = re.subn(r"\n const ind=!SRV&&await window\.claude[^\n]*", '', g)
 assert n1 == n2 == n3 == n4 == 1
+(o / 'gorsel' / 'firma-simge-512.png').unlink(missing_ok=True)  # yalnızca yayın sürümü kullanır
 (o / 'index.html').write_text(g)
 shutil.make_archive(str(k / 'onizleme'), 'zip', o)
 print('tamam', round(len(tek) / 1e6, 1), 'MB')
