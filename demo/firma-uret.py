@@ -22,7 +22,7 @@ s = k / 'site'
 shutil.rmtree(s, ignore_errors=True)
 shutil.copytree(demo / 'gorsel', s / 'gorsel')
 shutil.copytree(k / 'gorsel', s / 'gorsel', dirs_exist_ok=True)
-for n in ('harita.js', 'turkiye.js', 'iller.js', 'zemin.js'):
+for n in ('harita.js', 'turkiye.js', 'iller.js', 'zemin.js', 'gecmis.js'):
     shutil.copy(demo / n, s / n)
 (s / 'index.html').write_text(t.replace(iller, ayar + '\n' + iller))
 
@@ -31,7 +31,7 @@ film = {f'gorsel/{p.name}': base64.b64encode(p.read_bytes()).decode() for p in s
 gom = f'''<script>{{const G={js(g)},F={js(film)},c=m=>{{const s=m.getAttribute('src');if(F[s])m.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(F[s]),x=>x.charCodeAt(0))],{{type:'video/mp4'}}));else if(G[s])m.src=G[s]}};
 new MutationObserver(l=>l.forEach(x=>{{if(x.type==='attributes')c(x.target);x.addedNodes.forEach(n=>{{if(n.tagName==='IMG'||n.tagName==='VIDEO')c(n);else n.querySelectorAll?.('img').forEach(c)}})}})).observe(document,{{subtree:true,childList:true,attributes:true,attributeFilter:['src']}})}}</script>'''
 ic = '\n'.join(f'<script>{(demo / n).read_text()}</script>' for n in ('harita.js', 'turkiye.js', 'iller.js'))
-tek = t.replace('<title>', gom + '\n<title>', 1).replace(iller, ayar + '\n' + ic).replace('<script src="zemin.js"></script>', f"<script>{(demo / 'zemin.js').read_text()}</script>")
+tek = t.replace('<title>', gom + '\n<title>', 1).replace(iller, ayar + '\n' + ic).replace('<script src="zemin.js"></script>', f"<script>{(demo / 'zemin.js').read_text()}</script>").replace('<script src="gecmis.js"></script>', f"<script>{(demo / 'gecmis.js').read_text()}</script>")
 (k / 'site.html').write_text(tek)
 
 # ---- gerçek site: kayıtlar sunucuda
@@ -40,7 +40,7 @@ y = k / 'yayin'
 shutil.rmtree(y, ignore_errors=True)
 shutil.copytree(s, y / 'site')
 shutil.copytree(sunucu / 'yazi', y / 'site' / 'yazi')
-for n in ('sunucu.js', 'Dockerfile', 'docker-compose.yml', 'Caddyfile', 'KURULUM.md'):
+for n in ('sunucu.js', 'yedek.sh', 'Dockerfile', 'docker-compose.yml', 'Caddyfile', 'KURULUM.md'):
     shutil.copy(sunucu / n, y / n)
 v = f['veri']
 asil = [p for p in v['proje'] if not p.get('or')]

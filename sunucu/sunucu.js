@@ -11,6 +11,7 @@ const scrypt = promisify(crypto.scrypt);
 const PORT = +process.env.PORT || 3000, VERI = path.resolve(process.env.VERI || path.join(__dirname, 'veri')), SITE = path.join(__dirname, 'site');
 const ADRES = (process.env.ADRES || '').replace(/\/+$/, ''), GUVENLI = ADRES.startsWith('https://'), VEKIL = process.env.VEKIL === '1', YAYIN = process.env.YAYIN === '1';
 const YUKLE = path.join(VERI, 'yukle'), YEDEK = path.join(VERI, 'yedek'), DOSYA = path.join(VERI, 'site.json'), SIFRE = path.join(VERI, 'sifre.json');
+const GECMIS = require(path.join(SITE, 'gecmis.js')), GECMIS_DOSYA = path.join(VERI, 'gecmis.jsonl'), DURUM = process.env.DURUM || '/durum';
 const SAAT = 3600e3, GUN = 24 * SAAT, ENAZ = 10, YEDEK_GUN = 14;
 for (const k of [VERI, YUKLE, YEDEK]) fs.mkdirSync(k, { recursive: true, mode: 0o700 });
 
@@ -37,6 +38,15 @@ const yedekle = () => { // günde bir yedek; süresi dolan yedek silinir, içind
   fs.readdirSync(YEDEK).filter(x => /^site-\d{4}-\d\d-\d\d\.json$/.test(x) && x < sinir).forEach(x => fs.unlinkSync(path.join(YEDEK, x)));
 };
 const kaydet = () => yaz(DOSYA, JSON.stringify(V));
+/* ---- geçmiş: her olay dosyanın sonuna eklenir, proje silinse de durur */
+let G = [];
+const gecmisOku = () => { if (fs.existsSync(GECMIS_DOSYA)) for (const s of fs.readFileSync(GECMIS_DOSYA, 'utf8').split('\n')) if (s) try { G.push(JSON.parse(s)); } catch { console.error('Geçmişte okunamayan bir satır atlandı.'); } };
+const gecmiseEkle = l => {
+  if (!l.length) return; let no = G.reduce((a, o) => Math.max(a, o.id), 0); const y = l.map(o => ({ id: ++no, z: Date.now(), ...o }));
+  const f = fs.openSync(GECMIS_DOSYA, 'a', 0o600); try { fs.writeSync(f, '\n' + y.map(o => JSON.stringify(o)).join('\n')); fs.fsyncSync(f); } finally { fs.closeSync(f); } // satır başı önce: yarım kalmış bir satıra yapışmaz
+  G.push(...y);
+};
+const disYedek = () => { try { const x = JSON.parse(fs.readFileSync(path.join(DURUM, 'yedek.json'), 'utf8')); return { kurulu: !!x.kurulu, son: x.son * 1000, hata: !!x.hata }; } catch { return { kurulu: false, son: 0, hata: false }; } };
 const temizlik = () => { // 1 yıldan eski keşif istekleri, biten oturumlar, silinen projelerin soruları, 30 gündür kullanılmayan görseller
   const s = Date.now(), once = JSON.stringify(V), var_ = new Set(V.icerik.proje.map(p => p.id));
   V.bas = V.bas.filter(x => s - x.z < 365 * GUN);
@@ -45,7 +55,7 @@ const temizlik = () => { // 1 yıldan eski keşif istekleri, biten oturumlar, si
   V.soru = V.soru.filter(q => !q.yok || s - q.yok < 30 * GUN);
   if (once !== JSON.stringify(V)) kaydet();
   yedekle();
-  const kullanilan = JSON.stringify(V.icerik);
+  const kullanilan = JSON.stringify(V.icerik) + JSON.stringify(G); // geçmişte görünen fotoğraf silinmez
   for (const d of fs.readdirSync(YUKLE)) { const y = path.join(YUKLE, d); if (!kullanilan.includes(d) && s - fs.statSync(y).mtimeMs > 30 * GUN) fs.unlinkSync(y); }
 };
 
@@ -122,8 +132,8 @@ const zorunlu = i => { if (!yonetici(i)) throw new Hata(401, 'Yönetici girişi 
 const bugun = () => new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
 
 const YOL = {
-  'GET panel': i => { zorunlu(i); const v = new Set(V.icerik.proje.map(p => p.id)); return { surum: V.surum, icerik: V.icerik, soru: V.soru.filter(q => v.has(q.p)).map(({ k, yok, ...q }) => ({ ...q, ...(k === kodIzi(q.p, q.d) ? {} : { eski: 1 }) })), bas: V.bas.map(({ z, ...x }) => x) }; },
-  'PUT panel': async i => { zorunlu(i); const g = await json(i, 4e6); if (g.surum !== V.surum) throw new Hata(409, 'Panel başka bir cihazda değişmiş.'); const y = denetle(g.icerik); if (g.surum !== V.surum) throw new Hata(409, 'Panel başka bir cihazda değişmiş.'); V.icerik = y; V.surum++; kaydet(); return { surum: V.surum }; },
+  'GET panel': i => { zorunlu(i); const v = new Set(V.icerik.proje.map(p => p.id)); return { surum: V.surum, icerik: V.icerik, soru: V.soru.filter(q => v.has(q.p)).map(({ k, yok, ...q }) => ({ ...q, ...(k === kodIzi(q.p, q.d) ? {} : { eski: 1 }) })), bas: V.bas.map(({ z, ...x }) => x), yedek: disYedek() }; },
+  'PUT panel': async i => { zorunlu(i); const g = await json(i, 4e6); if (g.surum !== V.surum) throw new Hata(409, 'Panel başka bir cihazda değişmiş.'); const y = denetle(g.icerik); if (g.surum !== V.surum) throw new Hata(409, 'Panel başka bir cihazda değişmiş.'); gecmiseEkle(GECMIS.fark(V.icerik, y)); V.icerik = y; V.surum++; kaydet(); return { surum: V.surum }; },
   'POST gorsel': async i => {
     zorunlu(i); const b = await govde(i, 5e6), x = b.toString('latin1', 0, 12);
     const u = x.startsWith('\xff\xd8\xff') ? 'jpg' : x.startsWith('\x89PNG\r\n\x1a\n') ? 'png' : x.startsWith('RIFF') && x.endsWith('WEBP') ? 'webp' : ''; if (!u) throw new Hata(400, 'Yalnızca JPEG, PNG veya WebP görsel yüklenebilir.');
@@ -134,14 +144,29 @@ const YOL = {
   'POST cikis': async (i, c) => { const { tur } = await json(i); if (tur !== 'sahip' && tur !== 'yonetici') throw new Hata(400, 'Geçersiz bilgi.'); const t = cerez(i, tur); if (t && V.oturum[ozet(t)]) { delete V.oturum[ozet(t)]; kaydet(); } cerezYaz(c, tur, '', 0); return {}; },
   'POST sahip': async (i, c) => { const { kod } = await json(i), k = 's' + kimden(i); say(k, 10, 15 * 60e3); say('S' + k, 40, GUN); say('s*', 200, SAAT); const s = typeof kod === 'string' && /^\d{8}$/.test(kod) ? kodSahibi(kod) : null; if (!s) throw new Hata(403, 'Bu kod geçerli değil. Rakamları kontrol edip yeniden deneyin.'); geriAl(k); geriAl('S' + k); geriAl('s*'); oturumAc(c, 'sahip', { tur: 'sahip', kod }, 90 * GUN); return sahipVerisi(s); },
   'GET sahip': i => { const s = sahip(i); if (!s) throw new Hata(401, 'Giriş kodunuzu yazın.'); return sahipVerisi(s); },
-  'POST soru': async i => { const s = sahip(i); if (!s) throw new Hata(401, 'Giriş kodunuzu yazın.'); const m = yazi((await json(i)).m, 400).trim(); if (!m) throw new Hata(400, 'Sorunuzu yazın.'); say(`q${s.p.id}/${s.d}`, 20, GUN); V.soru.push({ id: ++V.no, p: s.p.id, d: s.d, k: kodIzi(s.p.id, s.d), m, c: '' }); kaydet(); return sahipVerisi(s); },
+  'POST soru': async i => { const s = sahip(i); if (!s) throw new Hata(401, 'Giriş kodunuzu yazın.'); const m = yazi((await json(i)).m, 400).trim(); if (!m) throw new Hata(400, 'Sorunuzu yazın.'); say(`q${s.p.id}/${s.d}`, 20, GUN); V.soru.push({ id: ++V.no, p: s.p.id, d: s.d, k: kodIzi(s.p.id, s.d), m, c: '', z: Date.now() }); kaydet(); return sahipVerisi(s); },
   'POST cevap': async i => { zorunlu(i); const { id, c } = await json(i), q = V.soru.find(x => x.id === id), m = yazi(c, 400).trim(); if (!q || !m) throw new Hata(400, 'Soru bulunamadı.'); q.c = m; kaydet(); return {}; },
   'POST soru-sil': async i => { // yönetici hepsini, daire sahibi yalnızca kendi sorusunu siler
     const y = yonetici(i), s = sahip(i); if (!y && !s) throw new Hata(401, 'Giriş kodunuzu yazın.');
     const { id } = await json(i), q = V.soru.find(x => x.id === id); if (!q || !(y || sorusu(s)(q))) throw new Hata(404, 'Soru bulunamadı.');
     V.soru = V.soru.filter(x => x !== q); kaydet(); return {};
   },
-  'POST kesif': async i => { const g = await json(i), y = { ad: yazi(g.ad, 60).trim(), tel: yazi(g.tel, 30).trim(), mah: yazi(g.mah, 90).trim(), d: yazi(g.d, 4).trim() }; if (!y.ad || (y.tel.match(/\d/g) || []).length < 7) throw new Hata(400, 'Adınızı ve telefon numaranızı kontrol edin.'); say('k' + kimden(i), 5, SAAT); say('k*', 200, GUN); V.bas.unshift({ id: ++V.no, ...y, t: bugun(), z: Date.now() }); kaydet(); return {}; },
+  'POST kesif': async i => { const g = await json(i), y = { ad: yazi(g.ad, 60).trim(), tel: yazi(g.tel, 30).trim(), mah: yazi(g.mah, 90).trim(), d: yazi(g.d, 4).trim() }; if (!y.ad || (y.tel.match(/\d/g) || []).length < 7) throw new Hata(400, 'Adınızı ve telefon numaranızı kontrol edin.'); say('k' + kimden(i), 5, SAAT); say('k*', 200, GUN); V.bas.unshift({ id: ++V.no, ...y, t: bugun(), z: Date.now() }); gecmiseEkle([GECMIS.kesif(y)]); kaydet(); return {}; },
+  'POST gecmis': async i => { // sorular ayrı tutulur: sahibi silerse geçmişten de kalkar
+    zorunlu(i); const { p = '', yil = 0, atla = 0, adet = 50 } = await json(i), simdi = new Map(V.icerik.proje.map(x => [x.id, x.ad])), ad = new Map();
+    for (const o of G) if (o.p) ad.set(o.p, o.ad || ad.get(o.p) || ''); for (const [k, a] of simdi) ad.set(k, a);
+    const hepsi = [...G, ...V.soru.map(q => ({ id: 's' + q.id, tur: 'soru', z: q.z || 0, p: q.p, d: q.d, s: q.m, c: q.c }))].map(o => o.p ? { ...o, ad: ad.get(o.p) || o.ad || '' } : o).sort((a, b) => b.z - a.z || (+b.id || 0) - (+a.id || 0)), yilOf = o => o.z ? new Date(o.z + 3 * SAAT).getUTCFullYear() : 0;
+    const l = hepsi.filter(o => (!p || o.p === p) && (!yil || yilOf(o) === yil)), a = Math.max(0, +atla || 0);
+    return { olay: l.slice(a, a + Math.min(500, Math.max(1, +adet || 50))), toplam: l.length, yillar: [...new Set(hepsi.map(yilOf))].filter(Boolean), proje: [...ad].map(([id, a]) => ({ id, ad: a, silindi: !simdi.has(id) })) };
+  },
+  'POST gecmis-sil': async i => { // kalıcı silme: aynı kayıt her yerden gider, yerine içeriksiz bir iz kalır
+    zorunlu(i); const { id } = await json(i), o = G.find(x => x.id === id); if (!o || !o.tur.startsWith('kayit')) throw new Hata(404, 'Kayıt bulunamadı.');
+    const ayni = k => k.p === o.p && k.t === o.t && k.a === o.a && k.n === o.n && (k.f || '') === (o.f || '');
+    const g = G.map(x => x.tur.startsWith('kayit') && ayni(x) ? { id: x.id, z: x.z, tur: 'silindi', p: x.p, ad: x.ad } : x); yaz(GECMIS_DOSYA, g.map(x => JSON.stringify(x)).join('\n')); G = g;
+    const n = V.icerik.kayit.length; V.icerik.kayit = V.icerik.kayit.filter(k => !ayni(k)); if (n !== V.icerik.kayit.length) { V.surum++; kaydet(); }
+    if (o.f?.startsWith('yukle/') && !(JSON.stringify(V.icerik) + JSON.stringify(G)).includes(o.f)) fs.rmSync(path.join(YUKLE, o.f.slice(6)), { force: true });
+    return {};
+  },
   'POST kesif-sil': async i => { zorunlu(i); const { id } = await json(i); V.bas = V.bas.filter(x => x.id !== id); kaydet(); return {}; },
 };
 
@@ -203,6 +228,7 @@ async function cevapla(i, c) {
   if (process.argv[2] === 'sifre') { const s = rastgeleSifre(); await sifreKoy(s); console.log('Yeni yönetici şifresi: ' + s); return; }
   if (fs.existsSync(DOSYA)) V = JSON.parse(fs.readFileSync(DOSYA, 'utf8')); // bozuksa açılmaz, üstüne yazmaz
   else { V = { surum: 1, no: 0, icerik: denetle(JSON.parse(fs.readFileSync(path.join(__dirname, 'baslangic.json'), 'utf8'))), soru: [], bas: [], oturum: {} }; kaydet(); }
+  gecmisOku(); if (!fs.existsSync(GECMIS_DOSYA)) gecmiseEkle(GECMIS.tohum(V.icerik));
   if (!fs.existsSync(SIFRE)) {
     const s = process.env.YONETICI_SIFRE; if (s && s.length < ENAZ) throw new Error(`YONETICI_SIFRE en az ${ENAZ} karakter olmalı.`); if (s && kolaySifre(s)) throw new Error('YONETICI_SIFRE kolay tahmin edilir, harf ve rakamları karıştırın.');
     const y = s || rastgeleSifre(); await sifreKoy(y); if (!s) console.log('İlk yönetici şifresi: ' + y + '\nPanele girip değiştirin.');

@@ -2,7 +2,7 @@ FROM node:22-alpine
 WORKDIR /uygulama
 COPY sunucu.js baslangic.json ./
 COPY site ./site
-RUN mkdir /veri && chown node:node /veri
+RUN mkdir /veri /durum && chown node:node /veri /durum
 USER node
 ENV VERI=/veri PORT=3000 NODE_ENV=production
 VOLUME /veri

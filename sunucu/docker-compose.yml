@@ -6,7 +6,7 @@ services:
       ADRES: https://${ALAN_ADI:?.env dosyasına ALAN_ADI yazın}
       YAYIN: ${YAYIN:-0}
       VEKIL: "1"
-    volumes: [veri:/veri]
+    volumes: [veri:/veri, durum:/durum]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
   caddy:
@@ -17,6 +17,30 @@ services:
     ports: ["80:80", "443:443"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
     depends_on: [site]
+  yedek: &yedek
+    image: restic/restic:0.18.1
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: ["/bin/sh", "/yedek.sh"]
+    environment:
+      RESTIC_REPOSITORY: ${YEDEK_ADRES:-}
+      RESTIC_PASSWORD: ${YEDEK_SIFRE:-}
+      AWS_ACCESS_KEY_ID: ${YEDEK_KULLANICI:-}
+      AWS_SECRET_ACCESS_KEY: ${YEDEK_ANAHTAR:-}
+      YEDEK_BILDIRIM: ${YEDEK_BILDIRIM:-}
+      RESTIC_CACHE_DIR: /tmp/onbellek
+    volumes: ["./yedek.sh:/yedek.sh:ro", "veri:/veri:ro", "durum:/durum"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [site]
+  geri: # yalnızca elle çalışır: docker compose run --rm geri
+    <<: *yedek
+    restart: "no"
+    profiles: [geri]
+    command: ["geri"]
+    volumes: ["./yedek.sh:/yedek.sh:ro", "veri:/veri", "durum:/durum"]
+    depends_on: []
 volumes:
   veri:
+  durum:
   caddy:

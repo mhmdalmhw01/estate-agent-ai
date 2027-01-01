@@ -26,9 +26,33 @@ Gerekenler: Docker kurulu bir sunucu (1 GB bellek yeter) ve alan adı. KVKK aç�
 ## Sonrası
 
 - Şifre unutulursa: `docker compose exec site node sunucu.js sifre`
-- Yedek: `docker compose cp site:/veri ./yedek-$(date +%F)`. Sunucu her gün kendi içinde de yedek tutar (son 14 gün, `/veri/yedek`), ama sunucu bozulursa o da gider. Düzenli olarak başka yere kopyalayın.
+- Sunucu içinde de son 14 günün kayıtları durur (`/veri/yedek`, fotoğraflar hariç). Asıl yedek aşağıdaki dış yedektir.
 - Docker olmadan: `ADRES=https://firmaadi.com VEKIL=1 node sunucu.js` (Node 20 ve üstü), önüne HTTPS sağlayan bir vekil sunucu koyun.
 - `VEKIL=1` yalnızca önünde vekil sunucu varken kullanılmalı.
+
+## Dış yedek (her gün, şifreli)
+
+Kayıtlar, geçmiş ve fotoğraflar her gece 03:30'dan sonra sunucunun dışına kopyalanır. Son 14 günün kopyası durur, eskisi silinir.
+
+1. Firmanın adına S3 uyumlu bir depolama hesabı açın (örnek: Cloudflare R2, Backblaze B2 veya Türkiye'deki bir sağlayıcı), içinde yalnızca bu siteye ait bir depo ve ona özel bir erişim anahtarı oluşturun.
+2. `.env` dosyasına ekleyin:
+
+   ```
+   YEDEK_ADRES=s3:https://DEPOLAMA_ADRESI/DEPO_ADI
+   YEDEK_KULLANICI=erişim anahtarı kimliği
+   YEDEK_ANAHTAR=gizli erişim anahtarı
+   YEDEK_SIFRE=uzun ve rastgele bir şifre
+   ```
+3. `docker compose up -d` ve ardından `docker compose logs yedek`. "yedek alındı" yazmalı. Panelde Geçmiş başlığının altında da son yedeğin zamanı görünür.
+4. **`YEDEK_SIFRE` değerini sunucunun dışında da saklayın. Kaybolursa yedekler bir daha açılamaz.**
+
+- Hemen yedek al: `docker compose run --rm yedek al`
+- Geri yükle: `docker compose stop site`, `docker compose run --rm geri`, `docker compose start site`. Yeni bir sunucuda önce siteyi kurup bir kez açın. Yayından önce bunu bir kez deneyin.
+- İsterseniz `YEDEK_BILDIRIM` satırına healthchecks.io gibi bir hizmetin adresini yazın: yedek gelmezse size e-posta atar.
+
+## Geçmiş
+
+Panelde Geçmiş bölümü bütün şantiye kayıtlarını ve değişiklikleri ilk günden beri gösterir, Excel için indirilebilir. Proje silinse de geçmişi durur. Kişi adı, telefon ve giriş kodu içermez. Yanlış paylaşılan bir fotoğraf "Kalıcı sil" ile tamamen kaldırılır.
 
 ## Kişisel bilgiler
 
